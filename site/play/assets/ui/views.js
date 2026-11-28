@@ -1,4 +1,4 @@
-import { campaignAtlasTemplate } from "./campaign-atlas.js?v=0.1.1";
+import { campaignAtlasTemplate } from "./campaign-atlas.js?v=0.1.2";
 /** Static page composition. View templates depend only on state and shared presentation helpers. */
 import { MISSIONS } from "./missions.js";
 import { missionIcon } from "./mission-icons.js";
@@ -33,6 +33,7 @@ function stationArt() {
  */
 function missionArt(id) {
  const covers={
+   rift_lanterns:['#18383d','#5ea9a0','VELA CANYON // LANTERN NETWORK'],
    station:['#10283d','#367b87','ORBITAL STATION // ESCAPE'],
    hollow:['#1f1b35','#65517c','ASHCROFT HOUSE // HAUNTED'],
    outbreak:['#0b3032','#387d68','QUARANTINE // ANTIDOTE'],
@@ -66,7 +67,7 @@ function homeTemplate() {
     <div class="hero-copy">
       <div class="hero-kicker"><span class="live-pulse"></span> KEYSTORIA <span class="dot-separator">/</span> A WORLD OF TYPING ADVENTURES</div>
       <h1 id="hero-title">EVERY KEY<br/><em>OPENS A WORLD.</em></h1>
-      <p class="hero-lede">Step into twenty-four original story adventures, type in time with music, sharpen your speed, or master command-line skills. <strong>Choose your world. Your keyboard takes you there.</strong></p>
+      <p class="hero-lede">Step into twenty-five original story adventures, type in time with music, sharpen your speed, or master command-line skills. <strong>Choose your world. Your keyboard takes you there.</strong></p>
       <div class="hero-actions">${BROWSER_EDITION ? `<button class="btn btn-primary btn-large" data-action="speed-open">${ico("play",19)} PLAY SPEED LAB ${ico("arrow",19)}</button><button class="btn btn-outline btn-large" data-action="lyric-open">${ico("headphones",19)} PLAY LYRIC LAB</button>` : `<button class="btn btn-primary btn-large" data-action="solo">${ico("play",19)} SINGLE PLAYER / PLAY WITH ECHO <span class="button-arrow">${ico("arrow",19)}</span></button><button class="btn btn-outline btn-large" data-action="create">${ico("users",19)} TWO PLAYER / INVITE A FRIEND</button>`}</div>
       <button class="hero-join" data-action="speed-open">WANT A SOLO TYPING TEST? ENTER SPEED LAB ${ico("arrow",14)}</button><button class="hero-join lyric-hero-link" data-action="lyric-open">${ico("play",14)} MUSIC + KARAOKE TYPING? TRY LYRIC LAB ${ico("arrow",14)}</button>${BROWSER_EDITION ? `<p style="margin:12px 0;color:#ddcfed;font-size:13px">To play story missions or create co-op rooms, run the full Python game locally.</p>` : `<button class="hero-join" data-action="show-join">HAVE A CODE? JOIN A FRIEND ${ico("arrow",14)}</button>`}
       <div class="hero-footnotes"><span>${ico("keyboard",16)} KEYBOARD-FIRST GAMEPLAY</span><span>${ico("clock",16)} ~ 3 MINUTE MISSIONS</span><span>${ico("link",16)} INSTANT ROOM CODES</span></div>
@@ -80,10 +81,10 @@ function homeTemplate() {
       <div class="visual-corner vcl"></div><div class="visual-corner vcr"></div>
     </div>
   </section>
-  <div class="ticker"><div class="ticker-track"><span>24 WORLDS TO EXPLORE</span><b>✳</b><span>TYPE TO THE BEAT</span><b>✳</b><span>EVERY KEY OPENS A WORLD</span><b>✳</b><span>TRAIN · PLAY · EXPLORE</span><b>✳</b><span>24 WORLDS TO EXPLORE</span><b>✳</b></div></div>
+  <div class="ticker"><div class="ticker-track"><span>25 WORLDS TO EXPLORE</span><b>✳</b><span>TYPE TO THE BEAT</span><b>✳</b><span>EVERY KEY OPENS A WORLD</span><b>✳</b><span>TRAIN · PLAY · EXPLORE</span><b>✳</b><span>25 WORLDS TO EXPLORE</span><b>✳</b></div></div>
   <section class="operations shell ${expanded?'missions-expanded':'missions-collapsed'}" id="operations">
-    <div class="section-head"><div>${tag("PICK YOUR NEXT WORLD")}<h2>TWENTY-FOUR STORIES.<br/><span>YOUR NEXT ADVENTURE.</span></h2></div><div class="section-aside"><span>01 — 24</span><p>Pick an operation below. Expand the gallery whenever you want to explore all twenty-four stories.</p></div></div>
-    <div class="mission-gallery-toolbar"><div><strong>${expanded?'ALL 24 OPERATIONS':'FEATURED OPERATIONS'}</strong><span>${expanded?'Explore every story and select a mission.':'Three starting missions · your current selection stays visible.'}</span></div><button type="button" class="mission-gallery-toggle" data-action="toggle-missions" aria-expanded="${expanded}" aria-controls="mission-gallery">${expanded?'SHOW FEWER MISSIONS':'VIEW ALL 24 MISSIONS'} ${ico('arrow',17)}</button></div>
+    <div class="section-head"><div>${tag("PICK YOUR NEXT WORLD")}<h2>TWENTY-FIVE STORIES.<br/><span>YOUR NEXT ADVENTURE.</span></h2></div><div class="section-aside"><span>01 — 25</span><p>Pick an operation below. Expand the gallery whenever you want to explore all twenty-five stories.</p></div></div>
+    <div class="mission-gallery-toolbar"><div><strong>${expanded?'ALL 25 OPERATIONS':'FEATURED OPERATIONS'}</strong><span>${expanded?'Explore every story and select a mission.':'Three starting missions · your current selection stays visible.'}</span></div><button type="button" class="mission-gallery-toggle" data-action="toggle-missions" aria-expanded="${expanded}" aria-controls="mission-gallery">${expanded?'SHOW FEWER MISSIONS':'VIEW ALL 25 MISSIONS'} ${ico('arrow',17)}</button></div>
     <div class="mission-grid" id="mission-gallery">${Object.entries(MISSIONS).map(([id,m],i) => `<button ${!expanded && i>=3 && id!==state.selectedMission?'hidden':''} class="mission-card ${state.selectedMission === id ? "active" : ""}" style="${missionColorStyle(id)}" data-action="choose-mission" data-mission="${id}" aria-pressed="${state.selectedMission === id}"><span class="mission-card-top"><span>OPERATION / ${m.no}</span><span class="card-selector">${state.selectedMission === id ? ico("check",14) : "+"}</span></span>${missionArt(id)}<span class="mission-cover-mark">${missionIcon(id)}</span><span class="mission-card-body"><span class="mission-genre">${m.tag}</span><strong>${m.name}</strong><span class="mission-desc">${m.sub}</span>${Number(localStorage.getItem(`panic.best.${id}`)) > 0 ? `<span class="mission-best">YOUR BEST: ${Number(localStorage.getItem(`panic.best.${id}`)).toLocaleString()} PTS</span>` : ""}</span><span class="mission-card-foot"><span>${state.selectedMission === id ? "SELECTED MISSION" : "SELECT OPERATION"}</span>${ico("arrow",17)}</span></button>`).join("")}</div>
   </section>
   ${campaignAtlasTemplate({career,selectedMission:state.selectedMission,browserEdition:BROWSER_EDITION})}
@@ -114,7 +115,7 @@ ${BROWSER_EDITION ? `      <div class="welcome-ways">
         <article><span>02 / SPEED</span><strong>${ico("keyboard",17)} SPEED LAB</strong><p>Practice typing in timed 15-, 30-, 60-, or 120-second rounds. Track speed, accuracy, and personal bests as you improve.</p></article>
         <article><span>03 / SKILLS</span><strong>${ico("keyboard",17)} FIELD ACADEMY</strong><p>Practice Linux, Windows PowerShell, and macOS commands in a safe simulation. Nothing runs on your device.</p></article>
       </div>` : `      <div class="welcome-ways">
-        <article><span>01 / MOST POPULAR</span><strong>${ico("play",17)} SINGLE PLAYER</strong><p>Take on twenty-four short story missions with ECHO, your built-in automated teammate. Switch roles, respond to threats, and help the characters reach the ending.</p></article>
+        <article><span>01 / MOST POPULAR</span><strong>${ico("play",17)} SINGLE PLAYER</strong><p>Take on twenty-five short story missions with ECHO, your built-in automated teammate. Switch roles, respond to threats, and help the characters reach the ending.</p></article>
         <article><span>02 / TOGETHER</span><strong>${ico("users",17)} TWO PLAYER CO-OP</strong><p>Invite a friend with a private room code. One player advances the mission while the other keeps danger away. Halfway through, you switch.</p></article>
         <article><span>03 / PRACTICE</span><strong>${ico("keyboard",17)} SPEED LAB + ACADEMY</strong><p>Race the clock in a classic typing test, or learn practical Linux, Windows PowerShell, and macOS commands in a safe simulation.</p></article>
       </div>`}

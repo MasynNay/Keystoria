@@ -8,6 +8,7 @@ const chapters=Object.freeze([
  {title:'Beyond the frontier',detail:'From the ocean floor to distant planets and dangerous terrain.'},
  {title:'Shattered worlds',detail:'Unstable realities, elemental wards and hidden conspiracies.'},
  {title:'The final frontiers',detail:'Time fractures, dreams, dragons and worlds made of stories.'},
+ {title:'New expeditions',detail:'New rescue operations beyond the original collections.'},
 ]);
 export const CAMPAIGN_IDS=Object.freeze(Object.keys(MISSIONS).sort((a,b)=>Number(MISSIONS[a].no)-Number(MISSIONS[b].no)));
 export function campaignSummary(career={}){
@@ -21,7 +22,7 @@ export function campaignSummary(career={}){
 export function campaignAtlasTemplate({career=readCareer(),browserEdition=false,selectedMission='station'}={}){
  const atlas=campaignSummary(career), mastery=masterySummary(career);
  return `<section class="campaign-atlas shell" id="campaign-atlas" aria-labelledby="campaign-atlas-heading">
- <div class="record-head">${tag('STORY CAMPAIGN / FOUR COLLECTIONS')}<h2 id="campaign-atlas-heading" tabindex="-1">CAMPAIGN <em>ATLAS.</em></h2><p>Explore all twenty-four existing stories in operation order. Every story remains available; collections are optional goals, not locked levels. Successful extractions are remembered on this device. Older victories may be missing if their records were already discarded.</p></div>
+ <div class="record-head">${tag('STORY CAMPAIGN / CAMPAIGN COLLECTIONS')}<h2 id="campaign-atlas-heading" tabindex="-1">CAMPAIGN <em>ATLAS.</em></h2><p>Explore all twenty-five stories in operation order. Every story remains available; collections are optional goals, not locked levels. Successful extractions are remembered on this device. Older victories may be missing if their records were already discarded.</p></div>
  <div class="campaign-summary"><div><strong>${atlas.completed} / ${atlas.total}</strong><p>Distinct worlds cleared</p></div><progress aria-label="Distinct story worlds cleared" value="${atlas.completed}" max="${atlas.total}"></progress>
  ${atlas.next?`<div><strong>Suggested next: ${safe(MISSIONS[atlas.next].name)}</strong><p>First operation without a recorded win.</p>${browserEdition?'<p>Play story missions in the local Python edition.</p>':`<button type="button" class="btn btn-primary" data-action="campaign-select" data-mission="${atlas.next}">SELECT NEXT OPERATION ${ico('arrow',16)}</button>`}</div>`:'<p>Every world has a recorded victory. Replay any operation or difficulty.</p>'}
  </div>
