@@ -23,11 +23,11 @@ try {
   const welcome=page.locator('.welcome-continue');
   if(await welcome.count()&&await welcome.isVisible())await welcome.click();
   const atlas=page.locator('#campaign-atlas');
-  assert.equal(await atlas.locator('.campaign-chapter').count(),4);
-  assert.equal(await atlas.locator('[data-campaign-mission]').count(),24);
-  assert.match(await atlas.innerText(),/0 \/ 24/);
-  assert.match(await atlas.innerText(),/0 \/ 72/);
-  assert.equal(await atlas.locator('.campaign-mastery-slot').count(),72);
+  assert.equal(await atlas.locator('.campaign-chapter').count(),5);
+  assert.equal(await atlas.locator('[data-campaign-mission]').count(),25);
+  assert.match(await atlas.innerText(),/0 \/ 25/);
+  assert.match(await atlas.innerText(),/0 \/ 75/);
+  assert.equal(await atlas.locator('.campaign-mastery-slot').count(),75);
   assert.equal(await atlas.locator('.campaign-mastery-slot[data-won="true"]').count(),0);
   assert.equal(await atlas.locator('[data-action="campaign-select"]').count(),0);
   assert.ok(await atlas.evaluate(el=>el.scrollWidth<=el.clientWidth+2));

@@ -44,6 +44,28 @@ class EngineTests(unittest.TestCase):
             task = room.threat_target.copy()
             self.game.submit(room, defender, task["id"], task["text"])
 
+    def test_rift_lanterns_authoritative_content(self):
+        from server.content import MISSIONS, PUBLIC_MISSIONS
+        from server.objectives import STORY_PATHS, step_description
+        from server.field_operations import FIELD_OPERATIONS
+        from server.mechanics import public_world, is_failure
+        key = "rift_lanterns"
+        self.room, self.host = self.game.create("CARTOGRAPHER", key)
+        self.room, self.guest = self.game.join(self.room.code, "WARDEN")
+        self.assertEqual([5, 6], [len(act) for act in STORY_PATHS[key]])
+        for phrase in MISSIONS[key]["commands"] + MISSIONS[key]["defense"]:
+            self.assertTrue(step_description(key, phrase))
+        self.assertEqual(2, len(FIELD_OPERATIONS[key]))
+        self.assertEqual("RIFT INSTABILITY", public_world(key)["label"])
+        self.assertTrue(is_failure(key, 100))
+        self.assertNotIn("commands", PUBLIC_MISSIONS[key])
+        self.launch()
+        self.assertEqual(23, self.room.ambient)
+        task = self.room.hack_target.copy()
+        self.game.submit(self.room, self.host, task["id"], task["text"])
+        self.assertEqual(1, self.room.progress)
+        self.assertEqual(31, self.room.ambient)
+
     def test_room_code_and_player_private_tokens(self):
         self.assertEqual(6, len(self.room.code))
         self.assertNotEqual(self.host.token, self.guest.token)
