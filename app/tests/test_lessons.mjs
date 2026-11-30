@@ -1,5 +1,5 @@
 import { masterySummary, mergeMastery, masteryFromRuns } from '../web/ui/story-mastery.js';
-import { reachedReelStep, reelFrame } from '../web/ui/story-reel.js';
+import { reachedReelStep, reelFrame, storyReelTemplate } from '../web/ui/story-reel.js';
 import { campaignSummary, campaignAtlasTemplate, CAMPAIGN_IDS } from '../web/ui/campaign-atlas.js';
 import { readCareer, recordResult, MILESTONES } from '../web/ui/progression.js';
 import { RHYTHM_CHALLENGES, rhythmOutcome } from '../web/ui/lyric-rhythm.js';
@@ -300,3 +300,22 @@ test('unified player dossier reads existing bounded histories without writes or 
  assert.equal(frame.step,2);assert.equal(frame.limit,2);
  assert.equal(reelFrame({phase:'won',mission:'station'},11).step,11);
  });
+
+
+test('cinematic replay exposes an announced status and only enables reached-scene navigation',()=>{
+ const room={
+  phase:'lost',mission:'station',stage:0,progress:2,objectivesComplete:2,
+  role:'hacker',fieldOps:{},target:{text:'Restore the signal',explanation:'Follow the verified signal'},
+  currentObjective:'Restore the signal',worldWarning:false,crisisActive:false
+ };
+ const html=storyReelTemplate(room);
+ assert.match(html,/class="story-reel-text" role="status" aria-live="polite" aria-atomic="true"/);
+ assert.match(html,/role="group" aria-label="Jump to a reached scene"/);
+ const buttons=[...html.matchAll(/<button\\b[^>]*data-action="reel-jump"[^>]*>/g)].map(match=>match[0]);
+ assert.equal(buttons.length,12,'the replay keeps a stable twelve-scene navigation model');
+ assert.match(buttons[0],/aria-current="step"/,'the opening scene is identified as current');
+ assert.doesNotMatch(buttons[2],/\\bdisabled\\b/,'the last reached scene remains selectable');
+ assert.match(buttons[3],/aria-label="Scene 4, not reached" disabled/,'future scenes are named and unavailable after an early loss');
+ assert.match(buttons[11],/aria-label="Scene 12, not reached" disabled/,'the finale stays unavailable after an early loss');
+ assert.match(html,/Revisit only the scenes your squad reached/);
+});

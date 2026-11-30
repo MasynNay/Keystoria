@@ -14,7 +14,7 @@ import { trainingLibrary } from "./training-view.js?v=0.50.4";
 import { speedLibrary } from "./speed-view.js";
 import { readHistory, readCareer, summarizeHistory, MILESTONES } from "./progression.js?v=0.2.1";
 import { deploymentDisplay } from "./deployment.js";
-import { storyReelTemplate } from "./story-reel.js?v=0.2.0";
+import { storyReelTemplate } from "./story-reel.js?v=0.2.1";
 
 const BROWSER_EDITION = typeof document !== 'undefined' && Boolean(document.querySelector('meta[name="keystoria-browser-edition"]'));
 export function createViews(state) {

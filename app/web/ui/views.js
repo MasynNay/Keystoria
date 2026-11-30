@@ -15,7 +15,7 @@ import { speedLibrary } from "./speed-view.js";
 import { readHistory, readCareer, summarizeHistory, MILESTONES } from "./progression.js?v=0.2.1";
 import { deploymentDisplay } from "./deployment.js";
 import { sessionRecoveryPanel } from "./session-recovery.js";
-import { storyReelTemplate } from "./story-reel.js?v=0.2.0";
+import { storyReelTemplate } from "./story-reel.js?v=0.2.1";
 
 export function createViews(state) {
 function header({inGame=false} = {}) {
