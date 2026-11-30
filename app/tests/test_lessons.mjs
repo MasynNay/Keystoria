@@ -315,7 +315,9 @@ test('cinematic replay exposes an announced status and only enables reached-scen
  assert.equal(buttons.length,12,'the replay keeps a stable twelve-scene navigation model');
  assert.match(buttons[0],/aria-current="step"/,'the opening scene is identified as current');
  assert.equal(buttons[2].includes('disabled'),false,'the last reached scene remains selectable');
- assert.match(buttons[3],/aria-label="Scene 4, not reached" disabled/,'future scenes are named and unavailable after an early loss');
- assert.match(buttons[11],/aria-label="Scene 12, not reached" disabled/,'the finale stays unavailable after an early loss');
+ assert.match(buttons[3],/aria-label="Scene 4, not reached"/,'future scenes are named and unavailable after an early loss');
+ assert.match(buttons[11],/aria-label="Scene 12, not reached"/,'the finale is identified as unavailable after an early loss');
+ assert.equal(buttons[3].includes('disabled'),true,'future scene buttons are disabled');
+ assert.equal(buttons[11].includes('disabled'),true,'the finale button is disabled after an early loss');
  assert.match(html,/Revisit only the scenes your squad reached/);
 });
