@@ -1,5 +1,32 @@
 # Keystoria — current development handoff
 
+**Checkpoint:** November 30, 2026 (America/Denver) — main verified through Campaign Atlas #127; mobile hardware verification remains the release blocker.  
+**Repository:** [MasynNay/Keystoria](https://github.com/MasynNay/Keystoria)  
+**Website:** https://keystoria.masynnay.com/  
+**Playable static browser edition:** https://keystoria.masynnay.com/play/  
+**Current work tracker:** [docs/ROADMAP.md](../docs/ROADMAP.md) and [open issues](https://github.com/MasynNay/Keystoria/issues)
+
+## November 30 review and next action
+
+- Main was at `0a36642f4d60a31d9c40b77af0e2ca9e1fcfb566` after Campaign Atlas PR #127 and the November 28 screenshot refresh. Main-branch Pages deploy, Mobile Typing, Themes, Local Co-op Security, and screenshot refresh all completed successfully: [Pages](https://github.com/MasynNay/Keystoria/actions/runs/46191743152), [Mobile](https://github.com/MasynNay/Keystoria/actions/runs/46191743175), [Themes](https://github.com/MasynNay/Keystoria/actions/runs/46191743173), [Co-op Security](https://github.com/MasynNay/Keystoria/actions/runs/46191743170), and [screenshots](https://github.com/MasynNay/Keystoria/actions/runs/46191743164).
+- [Issue #82](https://github.com/MasynNay/Keystoria/issues/82) remains the urgent user-reported mobile regression: unusable lag returned on a physical phone November 22. The November 28 main deployment includes the merged performance work through PR #107. Settings → Phone Performance Check now exposes optional local-only, mode-specific responsiveness and supported slow-keyboard Event Timing diagnostics. There is still no affected-device model/OS/browser/mode or before/after trace in the issue. Do not add speculative hot-path changes or close #82 until the physical phone is retested and evidence is recorded.
+- [Issue #11](https://github.com/MasynNay/Keystoria/issues/11) was closed despite its own acceptance text still requiring real iPhone Safari/Android Chrome keyboard verification. It has been reopened. [PR #12](https://github.com/MasynNay/Keystoria/pull/12) is already merged (November 12) and must not be recreated or treated as an open draft. [PR #8](https://github.com/MasynNay/Keystoria/pull/8) is merged (November 9); the historical `integration/numpad-mobile-compatibility` branch remains for provenance, not direct merge.
+- [Issue #7](https://github.com/MasynNay/Keystoria/issues/7) is closed: six workplace vocabulary packs shipped through PR #14. Issues #1 and #2 are closed. Accessibility issue #3 remains open for actual screen-reader, zoom and physical-device validation.
+- [PR #128](https://github.com/MasynNay/Keystoria/pull/128) is the current focused accessibility follow-up: story difficulty mastery and reached-scene replay, with this follow-up's explicit polite/atomic live-region guard and unit regression. The previous head `c3d5ced` had four successful PR workflows; the new commit must receive fresh CI before merge.
+- [PR #129](https://github.com/MasynNay/Keystoria/pull/129) is stacked on #128 and adds the 25th story mission. At its reviewed head `abe11cf`, only Local Co-op Security had a completed run in the retrieved exact-commit workflow list. Do not merge it before #128, complete required CI, and full playthrough/visual/local co-op QA.
+
+## Safe continuation order
+
+1. Keep #82 open and obtain a physical-device before/after report using the existing local Phone Performance Check; no browser emulation claims substitute for it.
+2. Run fresh PR #128 CI for the new accessibility test. Review keyboard semantics and responsive scene navigation; do not merge on stale checks.
+3. Only after #128 is merged, re-evaluate #129 against current main, run every required workflow on its exact head, and complete the documented local story playthrough/visual/co-op checks.
+4. Keep #11 open until actual iPhone Safari and Android Chrome software-keyboard checks are documented. Do not claim device compatibility from Chromium.
+5. Preserve the November 9 numpad release and already-merged mobile PR history. Do not merge the integration test branch directly, duplicate PR #12, or overwrite newer roadmap/changelog entries.
+
+---
+
+# Keystoria — current development handoff
+
 **Checkpoint:** November 18, 2026 (America/Denver) — verified production through PR #60; reconnect recovery UI next.  
 **Repository:** [MasynNay/Keystoria](https://github.com/MasynNay/Keystoria)  
 **Website:** https://keystoria.masynnay.com/  

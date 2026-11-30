@@ -1,3 +1,9 @@
+## [Unreleased] — Story replay accessibility guard — 2026-11-30
+
+- Make cinematic scene changes an explicit polite, atomic live-region announcement so Previous/Next and reached-scene selection have a clear assistive-technology contract.
+- Add a Node regression for the status semantics, labeled scene-navigation group, stable twelve-button structure, current-scene marker, and disabled/unavailable future scenes after an early loss.
+- Preserve local-only replay, reached-scene spoiler limits, mission authority, scores, and app/browser-edition source parity. This change is under review and is not shipped.
+
 ## [Feature milestone] — Portable Speed Lab results restore — 2026-11-16 (America/Denver)
 
 - Add Restore Export to the local-only Practice Compass to complete export/restore portability without accounts or backend.
