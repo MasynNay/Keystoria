@@ -311,10 +311,10 @@ test('cinematic replay exposes an announced status and only enables reached-scen
  const html=storyReelTemplate(room);
  assert.match(html,/class="story-reel-text" role="status" aria-live="polite" aria-atomic="true"/);
  assert.match(html,/role="group" aria-label="Jump to a reached scene"/);
- const buttons=[...html.matchAll(/<button\\b[^>]*data-action="reel-jump"[^>]*>/g)].map(match=>match[0]);
+ const buttons=[...html.matchAll(/<button[^>]*data-action="reel-jump"[^>]*>/g)].map(match=>match[0]);
  assert.equal(buttons.length,12,'the replay keeps a stable twelve-scene navigation model');
  assert.match(buttons[0],/aria-current="step"/,'the opening scene is identified as current');
- assert.doesNotMatch(buttons[2],/\\bdisabled\\b/,'the last reached scene remains selectable');
+ assert.equal(buttons[2].includes('disabled'),false,'the last reached scene remains selectable');
  assert.match(buttons[3],/aria-label="Scene 4, not reached" disabled/,'future scenes are named and unavailable after an early loss');
  assert.match(buttons[11],/aria-label="Scene 12, not reached" disabled/,'the finale stays unavailable after an early loss');
  assert.match(html,/Revisit only the scenes your squad reached/);
