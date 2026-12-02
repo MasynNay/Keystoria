@@ -1,8 +1,10 @@
-## [Unreleased] — Story replay accessibility guard — 2026-11-30
+## [Feature milestone] — Story difficulty mastery and reached-scene replay — 2026-12-02 (America/Denver)
 
-- Make cinematic scene changes an explicit polite, atomic live-region announcement so Previous/Next and reached-scene selection have a clear assistive-technology contract.
-- Add a Node regression for the status semantics, labeled scene-navigation group, stable twelve-button structure, current-scene marker, and disabled/unavailable future scenes after an early loss.
-- Preserve local-only replay, reached-scene spoiler limits, mission authority, scores, and app/browser-edition source parity. This change is under review and is not shipped.
+- Add 72 best-confirmed-grade slots across 24 existing story missions and Cadet, Standard, and Overdrive difficulties, retaining the highest valid result in the existing local career record.
+- Migrate retained history and legacy world clears without promoting losses, unknown difficulty values, or invalid grades; historical details already evicted from the capped history cannot be reconstructed.
+- Add spoiler-safe after-action scene replay with navigation limited to scenes reached during the run, direct scene selection, and a polite, atomic live-region announcement for narrative changes.
+- Preserve the original mission rules, scores, maps, artwork, local-only story boundary, and app/browser-edition source parity.
+- [PR #128](https://github.com/MasynNay/Keystoria/pull/128) merged as [`4fad008`](https://github.com/MasynNay/Keystoria/commit/4fad0082e7d461e4d2b3b51525f1a784cacf86ba) after all four PR workflows passed on exact head [`30d648b`](https://github.com/MasynNay/Keystoria/commit/30d648bf3dc941bd686dc50a80dceb7e878c384c). Main-branch Pages, Mobile Typing, Themes, and Local Co-op Security checks are still running at this checkpoint; production deployment is not yet confirmed. Screen-reader, zoom, and physical local co-op QA remain open.
 
 ## [Feature milestone] — Portable Speed Lab results restore — 2026-11-16 (America/Denver)
 
