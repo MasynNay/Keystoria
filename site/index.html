@@ -49,27 +49,27 @@
     <section class="section wrap roadmap-section" id="roadmap" aria-labelledby="roadmap-heading">
       <div class="section-header"><div><p class="eyebrow">04 / WHAT COMES NEXT</p><h2 id="roadmap-heading">BUILT TO<br><em>KEEP GROWING.</em></h2></div><p>A public record of what has shipped, what's planned, and the engineering work behind each improvement.</p></div>
       <div class="roadmap-release" aria-label="Recently shipped">
-        <div><span class="roadmap-kicker">SHIPPED · NOVEMBER 2026</span><h3>Mobile practice, Numpad, and workplace packs live</h3><p>Numpad shipped November 9. Mobile touch-friendly practice and six curated workplace word banks followed with verified Pages deployments November 11 (Mountain Time). Real phone-keyboard verification remains open.</p></div>
-        <a href="https://github.com/MasynNay/Keystoria/commit/77f85619f3bba393d2d0838a6f6e2b68df3030cf" target="_blank" rel="noopener noreferrer" aria-label="View workplace vocabulary release commit">VIEW RELEASE COMMIT ↗</a>
+        <div><span class="roadmap-kicker">MERGED · DECEMBER 2026</span><h3>Story mastery joins mobile practice, Numpad, and workplace packs</h3><p>Numpad shipped November 9; mobile-first practice and six workplace word banks followed with verified November Pages deployments. Story Campaign Atlas, 72 difficulty mastery slots, and spoiler-safe cinematic replay merged December 2. Post-merge Pages deployment, Mobile, Themes, Local Co-op Security, and screenshot checks all passed. Physical-phone, screen-reader, and zoom QA remain open.</p></div>
+        <a href="https://github.com/MasynNay/Keystoria/commit/4fad0082e7d461e4d2b3b51525f1a784cacf86ba" target="_blank" rel="noopener noreferrer" aria-label="View story mastery and cinematic replay merge commit">VIEW STORY MASTERY COMMIT ↗</a>
       </div>
       <div class="roadmap-grid">
         <article class="roadmap-card roadmap-card--priority">
-          <div class="roadmap-top"><span class="roadmap-phase">01 / MOBILE FIRST</span><span class="roadmap-state">PHASE 1 SHIPPED</span></div>
+          <div class="roadmap-top"><span class="roadmap-phase">01 / MOBILE FIRST</span><span class="roadmap-state">DEVICE QA / LAG BLOCKER</span></div>
           <h3>Make typing feel natural on a phone.</h3>
-          <p>Input-adjacent prompts, mobile touch actions, and viewport-aware scrolling are now in the browser edition. Physical iPhone/Android keyboard checks, landscape details, and accessibility refinements remain open.</p>
-          <div class="roadmap-links"><a href="https://github.com/MasynNay/Keystoria/issues/11" target="_blank" rel="noopener noreferrer">Mobile gameplay redesign ↗</a><a href="https://github.com/MasynNay/Keystoria/issues/3" target="_blank" rel="noopener noreferrer">Accessibility companion ↗</a></div>
+          <p>Input-adjacent prompts, thumb actions, viewport recovery, keyboard assistance, and interruption recovery are shipped. The urgent physical-phone lag report still needs an on-device trace; native iPhone/Android keyboard behavior and landscape details also need hands-on verification.</p>
+          <div class="roadmap-links"><a href="https://github.com/MasynNay/Keystoria/issues/82" target="_blank" rel="noopener noreferrer">Physical-phone lag blocker ↗</a><a href="https://github.com/MasynNay/Keystoria/issues/11" target="_blank" rel="noopener noreferrer">Native keyboard verification ↗</a><a href="https://github.com/MasynNay/Keystoria/issues/3" target="_blank" rel="noopener noreferrer">Accessibility audit ↗</a></div>
         </article>
         <article class="roadmap-card">
-          <div class="roadmap-top"><span class="roadmap-phase">02 / RELIABILITY</span><span class="roadmap-state">IN PROGRESS</span></div>
+          <div class="roadmap-top"><span class="roadmap-phase">02 / RELIABILITY</span><span class="roadmap-state">SHIPPED · MONITORING</span></div>
           <h3>Make every session reliable.</h3>
-          <p>GitHub Pages blocks broken links and gameplay regressions before release, including deliberate negative-control tests. Lyric Lab now recovers from provider errors and blocked videos with silent practice. Focus stays inside open dialogs for keyboard navigation.</p>
-          <div class="roadmap-links"><a href="https://github.com/MasynNay/Keystoria/issues/1" target="_blank" rel="noopener noreferrer">CI browser tests ↗</a><a href="https://github.com/MasynNay/Keystoria/issues/2" target="_blank" rel="noopener noreferrer">Lyric Lab resilience ↗</a></div>
+          <p>GitHub Pages browser regression gates and Lyric Lab provider/video recovery are shipped. Reliability issues #1 and #2 are closed; the existing negative-control and gameplay checks remain part of the release path.</p>
+          <div class="roadmap-links"><a href="https://github.com/MasynNay/Keystoria/issues/1" target="_blank" rel="noopener noreferrer">CI browser tests · closed ↗</a><a href="https://github.com/MasynNay/Keystoria/issues/2" target="_blank" rel="noopener noreferrer">Lyric Lab resilience · closed ↗</a></div>
         </article>
         <article class="roadmap-card">
-          <div class="roadmap-top"><span class="roadmap-phase">03 / ACCESSIBILITY</span><span class="roadmap-state">IN PROGRESS</span></div>
+          <div class="roadmap-top"><span class="roadmap-phase">03 / ACCESSIBILITY</span><span class="roadmap-state">MANUAL QA OPEN</span></div>
           <h3>Remove friction. Design for scale.</h3>
-          <p>Keyboard skip navigation, accessible score announcements, dialog focus management and 15-theme contrast tests are now shipped. Real device and screen-reader checks remain; secure public co-op is still being evaluated.</p>
-          <div class="roadmap-links"><a href="https://github.com/MasynNay/Keystoria/issues/3" target="_blank" rel="noopener noreferrer">Accessibility ↗</a><a href="https://github.com/MasynNay/Keystoria/issues/4" target="_blank" rel="noopener noreferrer">Co-op feasibility ↗</a></div>
+          <p>Keyboard skip navigation, dialog focus management, 15-theme contrast checks, and polite story-replay announcements are shipped. Manual keyboard-only, screen-reader, reduced-motion, high-zoom, and real-device checks remain; public co-op hosting is a separate investigation.</p>
+          <div class="roadmap-links"><a href="https://github.com/MasynNay/Keystoria/issues/3" target="_blank" rel="noopener noreferrer">Accessibility manual QA ↗</a><a href="https://github.com/MasynNay/Keystoria/issues/4" target="_blank" rel="noopener noreferrer">Co-op feasibility ↗</a></div>
         </article>
         <article class="roadmap-card">
           <div class="roadmap-top"><span class="roadmap-phase">04 / SPEED LAB</span><span class="roadmap-state">SHIPPED</span></div>
@@ -78,9 +78,9 @@
           <div class="roadmap-links"><a href="https://github.com/MasynNay/Keystoria/issues/6" target="_blank" rel="noopener noreferrer">Numpad typing ↗</a><a href="https://github.com/MasynNay/Keystoria/issues/7" target="_blank" rel="noopener noreferrer">Industry word banks ↗</a></div>
         </article>
         <article class="roadmap-card">
-          <div class="roadmap-top"><span class="roadmap-phase">05 / LATER</span><span class="roadmap-state">CONCEPT</span></div>
+          <div class="roadmap-top"><span class="roadmap-phase">05 / LATER</span><span class="roadmap-state">FEEDBACK-LED</span></div>
           <h3>Make practice meaningful.</h3>
-          <p>Explore opt-in personal goals and useful progress insights, with privacy-first local storage and clear export controls.</p>
+          <p>Practice Compass now offers opt-in local goals, comparable-run insights, export/restore, and guided next-session suggestions. Further progression should follow real player feedback rather than adding accounts, cloud tracking, or speculative metrics.</p>
           <div class="roadmap-links"><a href="https://github.com/MasynNay/Keystoria/issues/5" target="_blank" rel="noopener noreferrer">Practice progression ↗</a></div>
         </article>
       </div>
