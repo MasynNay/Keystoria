@@ -660,6 +660,14 @@ try {
   page.once('dialog',dialog=>dialog.accept());
   await studio.locator('[data-action="studio-delete"]').click();
   assert.equal(await studio.locator('[data-action="studio-play"]').count(),0);
+  await studio.locator('summary').click();
+  await page.locator('#studio-import').fill(JSON.stringify(exported));
+  page.once('dialog',dialog=>dialog.accept());
+  await studio.locator('[data-action="studio-import"]').click();
+  assert.match(await studio.locator('#studio-status').innerText(),/Deck library imported/);
+  assert.equal(await studio.locator('[data-action="studio-play"]').count(),1);
+  page.once('dialog',dialog=>dialog.accept());
+  await studio.locator('[data-action="studio-delete"]').click();
   await page.locator('#studio-title').fill('Unsaved deck');
   await page.locator('#studio-passage').fill(deckText);
   await studio.locator('[data-action="studio-draft"]').click();

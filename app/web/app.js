@@ -1086,7 +1086,7 @@ app.addEventListener("keydown",event=>{
   }
  }
  if(event.key==='Escape'&&state.modal){event.preventDefault();dismissModal();return;}
- if (state.speed && event.ctrlKey && event.key === "Enter") {
+ if (state.speed && event.ctrlKey && event.key === "Enter" && !event.target.closest?.("#practice-studio")) {
    event.preventDefault();speedController.restart();return;
  }
  if(state.speed && event.target.id === "speed-input" && event.key === "Enter") {
