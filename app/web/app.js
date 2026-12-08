@@ -12,10 +12,11 @@ import { sound, toggleSound, isSoundOn } from "./sound.js";
 import { MISSIONS } from "./ui/missions.js";
 import { updateMissionScene } from "./ui/mission-scenes.js";
 import { setCinematicTypingProgress } from "./ui/cinematic-cuts.js?v=0.1.1";
-import { moveStoryReel, jumpStoryReel } from "./ui/story-reel.js?v=0.2.1";
+import { moveStoryReel, jumpStoryReel } from "./ui/story-reel.js?v=0.2.2";
+import { downloadStoryRecap } from "./ui/story-recap.js?v=0.1.0";
 import { deploymentDisplay } from "./ui/deployment.js";
 import { safe, norm, timeString, pad, ico, tag } from "./ui/helpers.js";
-import { createViews } from "./ui/views.js?v=0.2.8";
+import { createViews } from "./ui/views.js?v=0.2.10";
 import { describeSessionRecovery } from "./ui/session-recovery.js";
 import { recordResult } from "./ui/progression.js?v=0.2.1";
 import { loadPreferences, savePreferences, applyPreferences } from "./ui/preferences.js";
@@ -511,6 +512,10 @@ app.addEventListener("click",event=>{
   case "reel-prev":moveStoryReel(state.room,-1);break;
   case "reel-next":moveStoryReel(state.room,1);break;
   case "reel-jump":jumpStoryReel(state.room,Number(item.dataset.index));break;
+  case "reel-export":
+    if(downloadStoryRecap(state.room))toast("Story recap prepared for download.");
+    else toast("No completed mission recap is available, or this browser blocked the download.","error");
+    break;
   case "settings":showModal("settings");break;
   case "perf-start":{
     if(!performanceCheck.start())break;
