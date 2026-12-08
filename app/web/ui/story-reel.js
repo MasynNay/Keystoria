@@ -3,14 +3,9 @@ import { safe, pad } from './helpers.js';
 import { SCENE_BEATS } from './scene-narratives.js';
 import { renderSceneSVG } from './scene-illustrations.js';
 import { currentShot } from './cinematic-storyboards.js';
+import { reachedReelStep, buildStoryRecap } from './story-recap.js?v=0.1.0';
+export { reachedReelStep };
 
-export function reachedReelStep(room){
- if(room?.phase==='won')return 11;
- if(!room)return 0;
- const fallback=(room.stage===2?5:0)+(Number.isInteger(room.progress)?Math.max(0,room.progress):0);
- const count=Number.isInteger(room.objectivesComplete)?room.objectivesComplete:fallback;
- return Math.max(0,Math.min(10,count));
-}
 export function reelFrame(room,index){
  const limit=reachedReelStep(room);
  const step=Math.max(0,Math.min(limit,Number.isInteger(index)?index:0));
@@ -25,6 +20,7 @@ export function storyReelTemplate(room){
     <div class="story-reel-text" role="status" aria-live="polite" aria-atomic="true"><strong id="reel-title">${safe(frame.title)}</strong><p id="reel-narrative">${safe(frame.narrative)}</p><small id="reel-dialogue">${safe(frame.dialogue)}</small></div>
     <div class="story-reel-navigation"><button type="button" data-action="reel-prev" id="reel-prev" disabled>← PREVIOUS SCENE</button><span id="reel-act">${frame.act}</span><button type="button" data-action="reel-next" id="reel-next" ${frame.limit===0?'disabled':''}>NEXT SCENE →</button></div>
     <div class="story-reel-chapters" role="group" aria-label="Jump to a reached scene">${Array.from({length:12},(_,i)=>`<button type="button" data-action="reel-jump" data-index="${i}" aria-label="Scene ${i+1}${i>frame.limit?', not reached':''}" ${i===0?'aria-current="step"':''} ${i>frame.limit?'disabled':''}>${pad(i+1)}</button>`).join('')}</div>
+    ${buildStoryRecap(room)?'<div class="director-recap"><h3>DIRECTOR MODE / TAKE THE STORY WITH YOU</h3><p>Export only the reached, authored scenes as a plain-text file. No callsigns, room codes, typed input, or private session details are included.</p><button type="button" class="btn btn-outline" data-action="reel-export">DOWNLOAD STORY RECAP (.TXT)</button></div>':''}
   </section>`;
 }
 export function jumpStoryReel(room,index){

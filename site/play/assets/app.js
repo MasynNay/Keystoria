@@ -1,9 +1,11 @@
+import { studioPanel } from './ui/practice-studio-view.js?v=0.1.0';
+import { normalizeDeck, readStudio, writeStudio, upsertDeck, importStudio, exportStudio } from './ui/practice-studio.js?v=0.1.0';
 import { clearCalendarMarks } from "./ui/calendar-challenges.js?v=0.1.0";
 import { LESSONS, matchesCommand, saveLesson, randomizedCourseOrder, activeCommandIndex } from "./ui/lessons.js?v=0.2.2";
 import { readAcademyCheckpoint, saveAcademyCheckpoint, clearAcademyCheckpoint, readAcademyCheckpoints, clearAllAcademyCheckpoints } from "./ui/academy-checkpoint.js?v=0.1.4";
 import { trainingTemplate } from "./ui/training-view.js?v=0.50.4";
-import { speedTemplate, speedInsightsPanel, speedHistoryPanel, savedFocusPlanPanel, guidedActivityPanel, dailyPracticePanel } from "./ui/speed-view.js?v=0.48.16";
-import { createSpeedController } from "./ui/speed-controller.js?v=0.48.17";
+import { speedTemplate, speedInsightsPanel, speedHistoryPanel, savedFocusPlanPanel, guidedActivityPanel, dailyPracticePanel } from "./ui/speed-view.js?v=0.48.17";
+import { createSpeedController } from "./ui/speed-controller.js?v=0.48.18";
 import { readAccuracyGoal, saveAccuracyGoal, clearSpeedResults, exportSpeedResults, parseSpeedHistoryExport, restoreSpeedHistory, SPEED_IMPORT_MAX_BYTES, readFocusPlan, saveFocusPlan, clearFocusPlan, focusPlanFromSession, enableGuidedActivity, clearGuidedActivity, readGuidedActivity, recommendDailyPractice } from "./ui/speed-insights.js?v=0.48.14";
 import { readSpeedHistory } from "./ui/speed-engine.js?v=0.40.1";
 import { createLyricLabController } from "./ui/lyric-lab-controller.js?v=0.54.0";
@@ -12,10 +14,11 @@ import { sound, toggleSound, isSoundOn } from "./sound.js";
 import { MISSIONS } from "./ui/missions.js";
 import { updateMissionScene } from "./ui/mission-scenes.js";
 import { setCinematicTypingProgress } from "./ui/cinematic-cuts.js?v=0.1.1";
-import { moveStoryReel, jumpStoryReel } from "./ui/story-reel.js?v=0.2.1";
+import { moveStoryReel, jumpStoryReel } from "./ui/story-reel.js?v=0.2.2";
+import { downloadStoryRecap } from "./ui/story-recap.js?v=0.1.0";
 import { deploymentDisplay } from "./ui/deployment.js";
 import { safe, norm, timeString, pad, ico, tag } from "./ui/helpers.js";
-import { createViews } from "./ui/views.js?v=0.2.9";
+import { createViews } from "./ui/views.js?v=0.2.12";
 import { recordResult } from "./ui/progression.js?v=0.2.1";
 import { loadPreferences, savePreferences, applyPreferences } from "./ui/preferences.js";
 import { THEMES, THEME_IDS } from "./ui/themes.js";
@@ -492,6 +495,10 @@ app.addEventListener("click",event=>{
   case "reel-prev":moveStoryReel(state.room,-1);break;
   case "reel-next":moveStoryReel(state.room,1);break;
   case "reel-jump":jumpStoryReel(state.room,Number(item.dataset.index));break;
+  case "reel-export":
+    if(downloadStoryRecap(state.room))toast("Story recap prepared for download.");
+    else toast("No completed mission recap is available, or this browser blocked the download.","error");
+    break;
   case "settings":showModal("settings");break;
   case "perf-start":{
     if(!performanceCheck.start())break;
@@ -532,6 +539,37 @@ app.addEventListener("click",event=>{
   }
   case "lyric-open":lyricController.open();break;
   case "speed-open":speedController.open();break;
+  case "studio-play":case "studio-edit":case "studio-delete":case "studio-save":case "studio-draft":case "studio-reset":case "studio-import":case "studio-export":{
+    if(!state.speed||state.speed.studioDeck||!['idle','complete'].includes(state.speed.status)){toast("Finish or restart the current drill first.","error");break;}
+    const action=item.dataset.action, decks=readStudio(), index=Number(item.dataset.index);
+    const el=id=>document.getElementById(id);
+    const status=message=>{if(el('studio-status'))el('studio-status').textContent=message;};
+    const draft=()=>normalizeDeck({title:el('studio-title')?.value,passage:el('studio-passage')?.value,seconds:Number(el('studio-duration')?.value)});
+    const clear=()=>{el('studio-index').value='';el('studio-title').value='';el('studio-passage').value='';el('studio-duration').value='60';el('studio-title').focus();};
+    const refresh=message=>{const panel=el('practice-studio');if(panel)panel.outerHTML=studioPanel(state.speed);status(message);el('studio-heading')?.focus({preventScroll:true});};
+    if(action==='studio-reset'){clear();status('New unsaved deck.');break;}
+    if(action==='studio-play'){if(decks[index])speedController.launchStudio(decks[index]);break;}
+    if(action==='studio-edit'){const d=decks[index];if(!d)break;el('studio-index').value=String(index);el('studio-title').value=d.title;el('studio-passage').value=d.passage;el('studio-duration').value=String(d.seconds);el('studio-title').focus();status('Editing saved deck. Save to replace it.');break;}
+    if(action==='studio-delete'){if(!decks[index]||!window.confirm('Delete this saved practice deck?'))break;const next=decks.filter((_,i)=>i!==index);if(writeStudio(next))refresh('Deck deleted.');else status('Could not update local storage.');break;}
+    if(action==='studio-save'||action==='studio-draft'){
+      const d=draft();if(!d){status('Use a unique name, 20–1,200 printable ASCII characters and a supported duration.');break;}
+      if(action==='studio-draft'){speedController.launchStudio(d);break;}
+      const raw=el('studio-index').value,next=upsertDeck(decks,d,raw===''?null:Number(raw));
+      if(!next){status('Deck names must be unique; limit eight decks.');break;}
+      if(writeStudio(next))refresh('Deck saved on this device.');else status('Could not save to local storage.');break;
+    }
+    if(action==='studio-import'){
+      const next=importStudio(el('studio-import')?.value);if(!next){status('Invalid deck library. Nothing was changed.');break;}
+      if(!window.confirm('Replace all saved Practice Studio decks with the validated import?'))break;
+      if(writeStudio(next))refresh('Deck library imported.');else status('Could not save imported decks.');break;
+    }
+    if(action==='studio-export'){
+      const json=exportStudio(decks);if(!json)break;
+      const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),link=document.createElement('a');
+      link.href=url;link.download='keystoria-practice-decks.json';document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),3000);status('Deck export prepared.');break;
+    }
+    break;
+  }
   case "speed-resume":speedController.resume();break;
    case "speed-pause":speedController.pauseManually();break;
    case "speed-space":speedController.insertSpace();break;
@@ -754,7 +792,7 @@ app.addEventListener("click",event=>{
   case "accuse":send({type:"accuse",suspect:item.dataset.suspect});break;
   case "rematch":send({type:"rematch"});break;
   case "solo":{
-    if (BROWSER_EDITION) {toast("The 24 story missions need the Python game server. Lyric Lab, Speed Lab and Field Academy are playable here.", "error");break;}
+    if (BROWSER_EDITION) {toast("The 25 story missions need the Python game server. Lyric Lab, Speed Lab and Field Academy are playable here.", "error");break;}
     if (!state.online) {toast("Connecting to game server. Please try again shortly.", "error");break;}
     const name=state.nickname||"GHOST_01";
     localStorage.setItem("panic.callsign",name);
@@ -998,7 +1036,7 @@ app.addEventListener("keydown",event=>{
   }
  }
  if(event.key==='Escape'&&state.modal){event.preventDefault();dismissModal();return;}
- if (state.speed && event.ctrlKey && event.key === "Enter") {
+ if (state.speed && event.ctrlKey && event.key === "Enter" && !event.target.closest?.("#practice-studio")) {
    event.preventDefault();speedController.restart();return;
  }
  if(state.speed && event.target.id === "speed-input" && event.key === "Enter") {

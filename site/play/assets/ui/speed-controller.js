@@ -1,3 +1,4 @@
+import { normalizeDeck } from './practice-studio.js?v=0.1.0';
 import { calendarChallenge, calendarOutcome, saveCalendarMark } from './calendar-challenges.js?v=0.1.0';
 import { ghostScope, selectPaceGhost, ghostProgress, ghostMatches } from './pace-ghost.js?v=0.1.0';
 /** Lifecycle for the optional local typing test.
@@ -73,7 +74,7 @@ export function createSpeedController({ state, onRender, playSound }) {
     interval=null;
   }
 
-  function open({ pack='everyday', seconds=30, focusChoice=null, targetKeys=[], guidedGoal=null, keepRoutine=false, accuracyLadder=null, survival=null, adaptiveCircuit=null, ghostRace=null, calendarRun=null } = {}) {
+  function open({ pack='everyday', seconds=30, focusChoice=null, targetKeys=[], guidedGoal=null, keepRoutine=false, accuracyLadder=null, survival=null, adaptiveCircuit=null, ghostRace=null, calendarRun=null, studioDeck=null } = {}) {
     const enteringFromAnotherMode=!state.speed;
     const leavingResults=state.speed?.status==='complete';
     const priorSession=state.speed;
@@ -84,6 +85,8 @@ export function createSpeedController({ state, onRender, playSound }) {
     releaseLiveScore();
     focusWordSignature=null;
     lastGuidance=null;
+    studioDeck=normalizeDeck(studioDeck);
+    if(studioDeck){pack='everyday';seconds=studioDeck.seconds;targetKeys=[];guidedGoal=null;keepRoutine=false;accuracyLadder=survival=adaptiveCircuit=ghostRace=calendarRun=null;}
     const selectedPack=Object.hasOwn(PACKS,pack) ? pack : 'everyday';
     if(accuracyLadder){seconds=ACCURACY_LADDER[accuracyLadder.stage].seconds;targetKeys=[];guidedGoal=null;keepRoutine=false;}
     if(survival){seconds=SURVIVAL_SECONDS;targetKeys=[];guidedGoal=null;keepRoutine=false;accuracyLadder=null;}
@@ -108,8 +111,8 @@ export function createSpeedController({ state, onRender, playSound }) {
     state.speed={
       pack:selectedPack,
       seconds:DURATIONS.includes(seconds) ? seconds : 30,
-      reference:calendarRun?.reference??focusedDrill?.reference??createWordStream(selectedPack,adaptiveCircuit?CIRCUIT_TIERS[adaptiveCircuit.tier]:survival?SURVIVAL_WAVES[survival.wave]:700),
-      targetKeys:focusedDrill?.keys??[],previousFocusAttempt,focusRoutine:routine,accuracyLadder,survival,adaptiveCircuit,ghostRace,calendarRun,calendarResult:null,ghostInvalid:ghostRace?!ghostMatches(ghostRace,{pack:selectedPack,seconds,practiceMode:phoneLayout?(keyboardAssist?'mobile-assisted':'mobile-exact'):'standard-exact'}):false,
+      reference:studioDeck?.passage??calendarRun?.reference??focusedDrill?.reference??createWordStream(selectedPack,adaptiveCircuit?CIRCUIT_TIERS[adaptiveCircuit.tier]:survival?SURVIVAL_WAVES[survival.wave]:700),
+      targetKeys:focusedDrill?.keys??[],previousFocusAttempt,focusRoutine:routine,accuracyLadder,survival,adaptiveCircuit,ghostRace,calendarRun,studioDeck,calendarResult:null,ghostInvalid:ghostRace?!ghostMatches(ghostRace,{pack:selectedPack,seconds,practiceMode:phoneLayout?(keyboardAssist?'mobile-assisted':'mobile-exact'):'standard-exact'}):false,
       typed:'',startedAt:null,pausedAt:null,interrupted:false,status:'idle',keystrokes:0,result:null,
       keyboardAssist,keyboardAssistedEver:keyboardAssist,phoneLayout,
       focusPractice:phoneLayout && preferredFocus(),
@@ -230,9 +233,11 @@ export function createSpeedController({ state, onRender, playSound }) {
     if(saved)onRender();
     return saved;
   }
+  function launchStudio(value){const d=normalizeDeck(value);if(!d||!state.speed||!['idle','complete'].includes(state.speed.status))return false;open({studioDeck:d});return true;}
   function restart({regular=false}={}) {
     const session=state.speed;
     if(!session)return;
+    if(session.studioDeck&&!regular){open({studioDeck:session.studioDeck});return;}
     if(session.calendarRun&&!regular){const c=calendarChallenge(session.calendarRun.kind);if(c)open({pack:c.pack,seconds:c.seconds,calendarRun:c});return;}
     if(session.ghostRace&&!regular){open({pack:session.pack,seconds:session.seconds,ghostRace:session.ghostRace});return;}
     if(session.adaptiveCircuit&&!regular){open({pack:session.pack,adaptiveCircuit:restartAdaptiveCircuit(session.adaptiveCircuit)});return;}
@@ -413,7 +418,7 @@ export function createSpeedController({ state, onRender, playSound }) {
     const session=state.speed;
     if (!session || session.status==='complete') return;
     clearTimer();
-    const challenge=Boolean(session.accuracyLadder||session.survival||session.adaptiveCircuit||session.calendarRun);
+    const challenge=Boolean(session.accuracyLadder||session.survival||session.adaptiveCircuit||session.calendarRun||session.studioDeck);
     const scoredSeconds=challenge?Math.max(1,elapsed()):session.seconds;
     const metrics=scoreSpeedRun(session.reference,session.typed,scoredSeconds,session.keystrokes);
     session.result={
@@ -438,7 +443,7 @@ export function createSpeedController({ state, onRender, playSound }) {
     session.status='complete';
     // Background pauses make timed scores non-comparable; never persist them
     // or include them in personal best / Practice Compass calculations.
-    if(!session.interrupted&&!session.targetKeys?.length&&!session.accuracyLadder&&!session.survival&&!session.adaptiveCircuit&&!session.ghostRace&&!session.calendarRun)saveSpeedResult(session.result);
+    if(!session.interrupted&&!session.targetKeys?.length&&!session.accuracyLadder&&!session.survival&&!session.adaptiveCircuit&&!session.ghostRace&&!session.calendarRun&&!session.studioDeck)saveSpeedResult(session.result);
     releaseLiveScore(); // Drop transient previous input after final scoring.
     playSound('success');
     onRender();
@@ -462,7 +467,7 @@ export function createSpeedController({ state, onRender, playSound }) {
     }
     if(document.hidden){pauseForInterruption();return;}
     // Challenge submissions after the deadline cannot qualify during a delayed timer tick.
-    if((session.survival||session.accuracyLadder||session.adaptiveCircuit||session.calendarRun)&&session.status==='running'&&elapsed()>=session.seconds){finish();return;}
+    if((session.survival||session.accuracyLadder||session.adaptiveCircuit||session.calendarRun||session.studioDeck)&&session.status==='running'&&elapsed()>=session.seconds){finish();return;}
     session.typed=(session.pack==='numpad'?value.replace(/[^0-9 ]/g,''):value.replace(/[\r\n]/g,'')).slice(0,session.reference.length);
     const field=node('speed-input');
     if (field && field.value!==session.typed) field.value=session.typed;
@@ -564,5 +569,5 @@ export function createSpeedController({ state, onRender, playSound }) {
     if (state.speed?.status==='running' || state.speed?.status==='idle') state.speed.keystrokes++;
   }
 
-  return {open,close,startTargeted,launchFocusPlan,launchAccuracyLadder,advanceAccuracyLadder,launchSurvival,advanceSurvival,launchAdaptiveCircuit,advanceAdaptiveCircuit,launchPaceGhost,launchCalendar,rememberCalendar,restart,paint,updateCaretGuidance,input,keystroke,insertSpace,backWord,toggleKeyboardAssist,toggleWordFocus,onVisibilityChange,onPageHide,pauseManually,resume,finish,tick};
+  return {open,close,launchStudio,startTargeted,launchFocusPlan,launchAccuracyLadder,advanceAccuracyLadder,launchSurvival,advanceSurvival,launchAdaptiveCircuit,advanceAdaptiveCircuit,launchPaceGhost,launchCalendar,rememberCalendar,restart,paint,updateCaretGuidance,input,keystroke,insertSpace,backWord,toggleKeyboardAssist,toggleWordFocus,onVisibilityChange,onPageHide,pauseManually,resume,finish,tick};
 }
