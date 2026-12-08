@@ -86,7 +86,13 @@ test('technical specialties preserve category boundaries and have original conce
  assert.deepEqual(Object.keys(PACKS).filter(id=>PACKS[id].technical),specialtyIds);
  for(const id of specialtyIds){
   const p=TECHNICAL_PACKS[id];
-  assert.equal(PACKS[id],p);
+  // Browser cache-version query strings create distinct ESM instances in Node.
+  // Compare the complete exported content, not object identity across modules.
+  assert.deepEqual(PACKS[id],p);
+  assert.ok(Object.isFrozen(PACKS[id]));
+  assert.ok(Object.isFrozen(PACKS[id].words));
+  assert.ok(Object.isFrozen(PACKS[id].concepts));
+  assert.ok(PACKS[id].concepts.every(Object.isFrozen));
   assert.ok(!p.professional&&!p.keyboard);
   assert.ok(p.words.length>=60);
   assert.equal(new Set(p.words).size,p.words.length);
