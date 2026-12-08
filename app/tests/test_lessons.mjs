@@ -353,3 +353,22 @@ test('cinematic replay exposes an announced status and only enables reached-scen
  map.delete('panic.speed.results.v1');
  assert.equal(by('precision').next.id,'regular');
  });
+
+ test('learning paths maintain consistent next-step and eligibility invariants across retained record combinations',()=>{
+ const ids=['linux','network','git','services'];
+ for(let bits=0;bits<512;bits++){
+  const courses=ids.map((id,i)=>({id,completed:!!(bits&(1<<i)),progress:null}));
+  const d={courses,completed:courses.filter(c=>c.completed).length,learning:{textRun:!!(bits&16),exact95:!!(bits&32),technologyRun:!!(bits&64)},lyricCount:bits&128?1:0,storyWins:bits&256?1:0};
+  for(const browserEdition of [false,true])for(const path of learningPaths(d,{browserEdition})){
+   const eligible=path.steps.filter(s=>s.status!=='local');
+   assert.equal(path.total,eligible.length);
+   assert.equal(path.done,eligible.filter(s=>s.status==='met').length);
+   assert.equal(path.next?.id??null,eligible.find(s=>!s.met)?.id??null);
+   assert.equal(path.steps.filter(s=>s.status==='next').length,path.next?1:0);
+   assert.equal(path.steps.filter(s=>s.status==='local').length,browserEdition&&path.id==='explorer'?1:0);
+  }
+ }
+ const paths=learningPaths({courses:[{id:'network',completed:false,progress:2}],learning:{textRun:true}});
+ assert.equal(paths.find(p=>p.id==='explorer').next.action.os,'network');
+ assert.equal(paths.find(p=>p.id==='explorer').next.action.label,'RESUME COURSE');
+ });
