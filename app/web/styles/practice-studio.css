@@ -1,0 +1,12 @@
+.practice-studio{margin:24px 0;padding:clamp(14px,3vw,24px);border:1px solid var(--line);background:var(--panel);border-radius:10px;min-width:0}
+.practice-studio h2{color:var(--accent);margin:0 0 10px}
+.practice-studio p,.practice-studio small,.practice-studio label{color:var(--muted);font:13px/1.5 var(--body)}
+.practice-studio label{display:block;margin:8px 0 4px}
+.studio-decks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px;margin:12px 0}
+.studio-decks article{padding:10px;border:1px solid var(--line);border-radius:6px;display:grid;gap:6px;overflow-wrap:anywhere;min-width:0}
+.studio-actions,.studio-decks article>div{display:flex;flex-wrap:wrap;gap:6px}
+.practice-studio button,.practice-studio input,.practice-studio textarea,.practice-studio select{color:var(--text);background:var(--panel-2,var(--panel));border:1px solid var(--line);border-radius:6px;font:inherit;padding:9px;max-width:100%;min-height:44px}
+.practice-studio button{cursor:pointer;overflow-wrap:anywhere}
+.practice-studio textarea,.practice-studio input:not([type=hidden]){width:100%;box-sizing:border-box;resize:vertical}
+.practice-studio button:focus-visible,.practice-studio input:focus-visible,.practice-studio textarea:focus-visible,.practice-studio select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.practice-studio details{margin-top:16px}
