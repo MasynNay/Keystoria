@@ -677,6 +677,22 @@ try {
   assert.equal(await page.evaluate(()=>localStorage.getItem('keystoria.practiceStudio.v1')),'[]');
   assert.equal(await page.evaluate(()=>localStorage.getItem('panic.speed.results.v1')),recordsBefore);
   }
+  {
+   await page.locator('[data-action="speed-regular"]').click();
+   const group=page.locator('[role="group"][aria-label="IT specialty practice categories"]');
+   assert.equal(await group.locator('[data-action="speed-pack"]').count(),6);
+   await group.locator('[data-pack="network-fundamentals"]').click();
+   assert.equal(await group.locator('[data-pack="network-fundamentals"]').getAttribute('aria-pressed'),'true');
+   assert.match(await page.locator('.speed-technical-notes').innerText(),/dns/i);
+   assert.equal(await page.locator('.speed-technical-notes dt').count(),6);
+   const reference=await page.locator('#speed-letters').evaluate(el=>el.dataset.fullReference||el.textContent);
+   assert.ok(reference.trim().length>0);
+   const field=page.locator('#speed-input');
+   await field.evaluate(el=>window.__technicalField=el);
+   await field.fill(reference.slice(0,12));
+   assert.equal(await field.evaluate(el=>el===window.__technicalField),true);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=2);
+  }
   await context.close();
  }
  assert.deepEqual(errors,[],'practice progress browser actions must be error-free');
