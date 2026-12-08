@@ -39,7 +39,14 @@ try {
   assert.match(await dossier.locator('[data-dossier="academy"]').innerText(),/0 \/ 9/);
   assert.match(await dossier.locator('[data-dossier="story"]').innerText(),/local Python edition/);
   assert.ok(await dossier.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
-  await page.locator('[data-action="learn"][data-os="linux"]').click();
+  const learning=page.locator('#learning-paths');
+  assert.equal(await learning.locator('[data-learning-path]').count(),3);
+  const technical=learning.locator('[data-learning-path="technical"]');
+  assert.equal(await technical.getAttribute('data-next'),'course-linux');
+  assert.equal(await learning.locator('[data-learning-step="story"]').getAttribute('data-status'),'local');
+  await technical.locator('summary').click();
+  assert.ok(await learning.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
+  await technical.locator('[data-action="learning-course"][data-os="linux"]').click();
   const input=page.locator('#lesson-input');
   // Zoom-narrowed desktop uses the compact action layout even with a mouse.
   const compact=width<=760||(phone&&height<=520);
@@ -274,6 +281,7 @@ try {
   assert.match(await page.locator('[data-action="learn"][data-os="windows"]').innerText(),/OPEN TERMINAL/,
     'cleared course offers a fresh start');
   assert.match(await dossier.locator('[data-dossier="academy"]').innerText(),/1 \/ 9/);
+  assert.equal(await technical.getAttribute('data-next'),'course-network');
   assert.match(await dossier.locator('[data-dossier="academy"]').innerText(),/No unfinished courses/);
   // Exercise six specialist courses on the same real UI without executing commands.
   for(const courseId of ['git','network','docker','sql','python','services']){
@@ -332,6 +340,33 @@ try {
   assert.equal(await page.evaluate(()=>localStorage.getItem('panic.lyric.history')),historyBefore);
   await page.locator('[data-action="lyric-back"]').click();
   assert.equal(await rhythm.locator('[data-action="lyric-rhythm"]').count(),3);
+  {
+   const workshop=page.locator('#rhythm-workshop');
+   const text='Follow the steady signal\nEvery word lights up\nFind your quiet rhythm\nLet the story begin';
+   await page.locator('#workshop-title').fill('Workshop browser test');
+   await page.locator('#workshop-text').fill(text);
+   await page.locator('#workshop-bpm').selectOption('90');
+   await page.locator('#workshop-beats').selectOption('8');
+   await workshop.locator('[data-action="lyric-workshop-preview"]').click();
+   assert.match(await page.locator('#workshop-preview').innerText(),/16 words · 90 BPM/);
+   assert.equal(await page.locator('#workshop-preview li').count(),4);
+   await page.locator('#workshop-text').fill('invalid');
+   await workshop.locator('[data-action="lyric-workshop-play"]').click();
+   assert.match(await page.locator('#workshop-status').innerText(),/4–16/);
+   await page.locator('#workshop-text').fill(text);
+   await workshop.locator('[data-action="lyric-workshop-play"]').click();
+   assert.match(await page.locator('#lyric-rhythm-active').innerText(),/WORKSHOP · 95% ACCURACY/);
+   await page.locator('#lyric-toggle').click();
+   for(const word of text.split(/\s+/)){
+    await page.locator('#lyric-input').fill(word);
+    await page.locator('#lyric-input').press('Space');
+   }
+   assert.match(await page.locator('#lyric-finish-summary').innerText(),/Challenge passed.*No score saved/);
+   assert.equal(await page.evaluate(()=>localStorage.getItem('panic.lyric.history')),historyBefore);
+   await page.locator('[data-action="lyric-back"]').click();
+   assert.equal(await workshop.count(),1);
+   assert.equal(await page.locator('#workshop-title').inputValue(),'My rhythm chart');
+  }
   await ctx.close();
  }
  assert.deepEqual(errors,[],'no uncaught runtime errors');

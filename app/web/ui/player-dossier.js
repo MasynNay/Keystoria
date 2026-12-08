@@ -1,3 +1,4 @@
+import { learningPathsTemplate } from './learning-paths-view.js?v=0.1.0';
 import { milestoneTemplate } from './player-milestones.js?v=0.1.0';
 /** Read-only cross-mode dashboard. Existing local records only; no additional storage. */
 import { LESSONS, savedLessons } from './lessons.js?v=0.2.2';
@@ -27,6 +28,7 @@ export function summarizePlayerDossier(storage=globalThis.localStorage,now=new D
  const activity=summarizeGuidedActivity(readGuidedActivity(storage,now),now);
  return {courses,completed:courses.filter(c=>c.completed).length,
   unfinished:courses.filter(c=>c.progress!==null),speed,speedCount:records.length,
+  learning:{textRun:records.some(r=>r.pack!=='numpad'&&r.wpm>0),exact95:records.some(r=>r.pack!=='numpad'&&r.wpm>0&&r.accuracy>=95&&practiceMode(r)!=='mobile-assisted'),technologyRun:records.some(r=>r.pack==='technology'&&r.wpm>0)},
   lyric,lyricCount:lyrics.length,activity:activity.enabled?{days:activity.activeDays,total:activity.total}:null,
   focusSaved:Boolean(readFocusPlan(storage)),
   storyRuns:Number.isSafeInteger(career.runs)?career.runs:0,
@@ -64,6 +66,7 @@ export function playerDossierTemplate({storage=globalThis.localStorage,browserEd
     <a href="#career-record">View story field record</a>
    </article>
   </div>
+  ${learningPathsTemplate(d,browserEdition)}
   ${milestoneTemplate(d,browserEdition)}
  </section>`;
 }

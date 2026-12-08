@@ -1,6 +1,7 @@
 import { SCENE_BEATS } from '../web/ui/scene-narratives.js';
 import { renderFrontierScene } from '../web/ui/scene-frontier.js';
 import { currentShot } from '../web/ui/cinematic-storyboards.js';
+import { learningPaths } from '../web/ui/learning-paths.js';
 import { masterySummary, mergeMastery, masteryFromRuns } from '../web/ui/story-mastery.js';
 import { reachedReelStep, reelFrame, storyReelTemplate } from '../web/ui/story-reel.js';
 import { campaignSummary, campaignAtlasTemplate, CAMPAIGN_IDS } from '../web/ui/campaign-atlas.js';
@@ -324,6 +325,56 @@ test('cinematic replay exposes an announced status and only enables reached-scen
  assert.equal(buttons[11].includes('disabled'),true,'the finale button is disabled after an early loss');
  assert.match(html,/Revisit only the scenes your squad reached/);
 });
+
+ test('learning paths derive only eligible local records, preserve assistance and numpad boundaries',()=>{
+ const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v))};
+ const paths=(browserEdition=true)=>learningPaths(summarizePlayerDossier(storage),{browserEdition});
+ const by=(id,browserEdition=true)=>paths(browserEdition).find(p=>p.id===id);
+ assert.equal(by('precision').next.id,'regular');
+ assert.equal(by('technical').next.id,'course-linux');
+ assert.equal(by('explorer').total,3);
+ assert.equal(by('explorer',false).total,4);
+ assert.equal(by('explorer').steps.at(-1).status,'local');
+ map.set('panic.speed.results.v1',JSON.stringify([{pack:'numpad',seconds:30,wpm:60,cpm:300,accuracy:100},{pack:'everyday',seconds:30,wpm:0,accuracy:100}]));
+ assert.equal(by('precision').next.id,'regular');
+ map.set('panic.speed.results.v1',JSON.stringify([{pack:'everyday',seconds:30,wpm:40,accuracy:100,practiceMode:'mobile-assisted'}]));
+ assert.equal(by('precision').next.id,'precision');
+ map.set('panic.speed.results.v1',JSON.stringify([{pack:'everyday',seconds:30,wpm:40,accuracy:94.9,practiceMode:'standard-exact'}]));
+ assert.equal(by('precision').next.id,'precision');
+ map.set('panic.speed.results.v1',JSON.stringify([{pack:'technology',seconds:30,wpm:40,accuracy:95,practiceMode:'mobile-exact'}]));
+ assert.equal(by('precision').next.id,'lyric');
+ map.set('panic.lessons.v1',JSON.stringify({linux:true,network:true}));
+ assert.equal(by('technical').next.id,'course-git');
+ assert.equal(by('technical').done,3);
+ map.set('panic.lyric.history',JSON.stringify([{title:'demo',artist:'Keystoria',date:'2026-01-01T00:00:00Z',wpm:40,accuracy:97,points:100,skipped:0}]));
+ assert.equal(by('precision').next,null);
+ assert.equal(by('explorer').next,null);
+ assert.equal(by('explorer',false).next.id,'story');
+ const before=JSON.stringify([...map]);
+ assert.match(playerDossierTemplate({storage,browserEdition:true}),/PERSONAL LEARNING PATHS/);
+ assert.equal(JSON.stringify([...map]),before);
+ map.delete('panic.speed.results.v1');
+ assert.equal(by('precision').next.id,'regular');
+ });
+
+ test('learning paths maintain consistent next-step and eligibility invariants across retained record combinations',()=>{
+ const ids=['linux','network','git','services'];
+ for(let bits=0;bits<512;bits++){
+  const courses=ids.map((id,i)=>({id,completed:!!(bits&(1<<i)),progress:null}));
+  const d={courses,completed:courses.filter(c=>c.completed).length,learning:{textRun:!!(bits&16),exact95:!!(bits&32),technologyRun:!!(bits&64)},lyricCount:bits&128?1:0,storyWins:bits&256?1:0};
+  for(const browserEdition of [false,true])for(const path of learningPaths(d,{browserEdition})){
+   const eligible=path.steps.filter(s=>s.status!=='local');
+   assert.equal(path.total,eligible.length);
+   assert.equal(path.done,eligible.filter(s=>s.status==='met').length);
+   assert.equal(path.next?.id??null,eligible.find(s=>!s.met)?.id??null);
+   assert.equal(path.steps.filter(s=>s.status==='next').length,path.next?1:0);
+   assert.equal(path.steps.filter(s=>s.status==='local').length,browserEdition&&path.id==='explorer'?1:0);
+  }
+ }
+ const paths=learningPaths({courses:[{id:'network',completed:false,progress:2}],learning:{textRun:true}});
+ assert.equal(paths.find(p=>p.id==='explorer').next.action.os,'network');
+ assert.equal(paths.find(p=>p.id==='explorer').next.action.label,'RESUME COURSE');
+ });
 
  test('Lanterns of the Rift has twelve distinct scene descriptions and evolving canyon art',()=>{
  assert.equal(SCENE_BEATS.rift_lanterns.length,12);

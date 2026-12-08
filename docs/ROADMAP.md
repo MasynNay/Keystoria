@@ -16,6 +16,15 @@
 Acceptance: each new feature requires explicit tests, no regression to native mobile input, accessible controls, theme parity, privacy review and honest release status.
 
 
+
+## Personal Learning Paths — cross-mode guidance (development)
+
+Three optional, expandable paths derive next steps from existing retained records: Keyboard Confidence, Technical Operator and Keystoria Explorer. Exact text accuracy excludes assisted, zero-speed and Numpad scores; Technology practice requires a positive regular Technology result. Academy opens existing checkpoints, Lyric opens the existing library, and story objectives are clearly local-only in the static edition. No new persistence, combined rank, background processing or mandatory streak. Retained records may change or be cleared, so paths reflect evidence rather than permanent certification. Future ideas: user-selected IT specialty tracks, accessible printable study plans, explicit opt-in interval review, a local skills matrix based on verified course outcomes, and a content-authoring schema for community-authored paths with licensing and validation. Keep simulated training distinct from certification or real-world competence claims.
+
+## Rhythm Workshop — authored timed-text charts (development)
+
+Session-only custom charts use the existing offline Lyric Lab beat and timing engine. Seven tempos (60–180 BPM), three line lengths (4/8/16 beats), four accuracy goals, explicit timestamp preview, 4–16 lines and bounded printable ASCII. No chart upload, external matching, offset persistence or ordinary lyric history. The qualification summary is surfaced beside the final score for all offline challenges. Future roadmap: a user-triggered metronome calibration test, local chart files with versioned metadata and attribution, adjustable beat accents, and an optional rhythm-timing feedback mode distinct from existing word-completion qualification. Any local audio playback remains a separate future phase subject to licensing, privacy, browser timing and lifecycle QA.
+
 ## Practice Studio — custom local typing decks (development)
 
 First milestone: eight optional local decks, 20–1,200 printable ASCII characters after whitespace normalization, selectable 30/60/120-second time limits, edit/delete, unsaved practice, validated JSON replacement import and explicit export. Custom passages use the existing native-input renderer and timing; scores are never saved as comparable records. No command execution, cloud synchronization or user accounts. Future expansions: curated IT certification vocabulary packs, accessibility-friendly multilingual support with grapheme-aware scoring, adaptive review of user-chosen difficult phrases, and shareable deck files with licensing metadata. All future work requires isolation, mobile/assistive QA and explicit privacy controls.

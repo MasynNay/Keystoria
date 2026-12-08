@@ -8,7 +8,7 @@ import { speedTemplate, speedInsightsPanel, speedHistoryPanel, savedFocusPlanPan
 import { createSpeedController } from "./ui/speed-controller.js?v=0.48.18";
 import { readAccuracyGoal, saveAccuracyGoal, clearSpeedResults, exportSpeedResults, parseSpeedHistoryExport, restoreSpeedHistory, SPEED_IMPORT_MAX_BYTES, readFocusPlan, saveFocusPlan, clearFocusPlan, focusPlanFromSession, enableGuidedActivity, clearGuidedActivity, readGuidedActivity, recommendDailyPractice } from "./ui/speed-insights.js?v=0.48.14";
 import { readSpeedHistory } from "./ui/speed-engine.js?v=0.40.1";
-import { createLyricLabController } from "./ui/lyric-lab-controller.js?v=0.54.0";
+import { createLyricLabController } from "./ui/lyric-lab-controller.js?v=0.54.1";
 import { paintTypingFeedback } from "./ui/typing-feedback.js?v=0.2.1";
 import { sound, toggleSound, isSoundOn } from "./sound.js";
 import { MISSIONS } from "./ui/missions.js";
@@ -18,7 +18,7 @@ import { moveStoryReel, jumpStoryReel } from "./ui/story-reel.js?v=0.2.2";
 import { downloadStoryRecap } from "./ui/story-recap.js?v=0.1.0";
 import { deploymentDisplay } from "./ui/deployment.js";
 import { safe, norm, timeString, pad, ico, tag } from "./ui/helpers.js";
-import { createViews } from "./ui/views.js?v=0.2.12";
+import { createViews } from "./ui/views.js?v=0.2.13";
 import { recordResult } from "./ui/progression.js?v=0.2.1";
 import { loadPreferences, savePreferences, applyPreferences } from "./ui/preferences.js";
 import { THEMES, THEME_IDS } from "./ui/themes.js";
@@ -539,6 +539,8 @@ app.addEventListener("click",event=>{
   }
   case "lyric-open":lyricController.open();break;
   case "speed-open":speedController.open();break;
+  case "learning-speed":if(state.layout==="home"&&["everyday","technology"].includes(item.dataset.pack))speedController.open({pack:item.dataset.pack,seconds:30});break;
+  case "learning-lyric":if(state.layout==="home")lyricController.open();break;
   case "studio-play":case "studio-edit":case "studio-delete":case "studio-save":case "studio-draft":case "studio-reset":case "studio-import":case "studio-export":{
     if(!state.speed||state.speed.studioDeck||!['idle','complete'].includes(state.speed.status)){toast("Finish or restart the current drill first.","error");break;}
     const action=item.dataset.action, decks=readStudio(), index=Number(item.dataset.index);
@@ -741,9 +743,12 @@ app.addEventListener("click",event=>{
     toast("Unfinished Academy progress cleared. Completed badges kept.","success");
     break;
   }
+  case "learning-course":
+    if(state.layout!=="home")break;
+    // Fall through to the same checkpoint-aware Academy launcher.
   case "learn":{
     const os=item.dataset.os;
-    if(!LESSONS[os])break;
+    if(!Object.hasOwn(LESSONS,os))break;
     // Re-enter the same randomized course, or begin a new one if no valid
     // local checkpoint exists. We intentionally never store command drafts.
     const resumed=readAcademyCheckpoint(os);

@@ -23,3 +23,21 @@
 .dossier-milestone-state{font:11px var(--mono);color:var(--theme-muted,var(--muted))}
 .dossier-milestone[data-earned="true"] .dossier-milestone-state{color:var(--theme-accent,var(--accent));font-weight:700}
 .dossier-milestone progress{width:100%;height:8px;accent-color:var(--theme-accent,var(--accent));margin-top:auto}
+
+/* Optional learning paths live only in the home dossier. */
+.learning-paths{margin-top:24px}
+.learning-paths>p,.learning-path p{font-size:13px;line-height:1.6;color:var(--theme-muted,var(--muted))}
+.learning-path-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px;align-items:start}
+.learning-path{min-width:0;padding:14px;border:1px solid var(--theme-line,var(--line));border-radius:8px;background:var(--theme-panel,var(--panel));overflow-wrap:anywhere}
+.learning-path summary{cursor:pointer;min-height:44px;line-height:1.5}
+.learning-path summary span{display:block;font-size:12px;color:var(--theme-muted,var(--muted))}
+.learning-path progress{width:100%;height:10px;accent-color:var(--theme-accent,var(--accent))}
+.learning-path ol{padding-inline-start:20px}
+.learning-path li{margin:9px 0;padding:6px;border-left:2px solid var(--theme-line,var(--line))}
+.learning-path li[data-status="next"]{border-color:var(--theme-accent,var(--accent))}
+.learning-path li>span{display:block;font:11px/1.6 var(--mono);color:var(--theme-muted,var(--muted))}
+.learning-path li[data-status="met"]>span,.learning-path li[data-status="next"]>span{color:var(--theme-accent,var(--accent))}
+.learning-path li p{margin:4px 0}
+.learning-next button,.learning-next a{min-height:44px;max-width:100%;white-space:normal}
+.learning-next a{display:inline-flex;align-items:center;color:var(--theme-accent,var(--accent));text-decoration:underline}
+.learning-path :is(summary,button,a):focus-visible{outline:2px solid var(--theme-accent,var(--accent));outline-offset:3px}
