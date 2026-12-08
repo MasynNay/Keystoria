@@ -31,3 +31,10 @@
 .story-reel-chapters button:disabled{opacity:.45}
 .story-reel-chapters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:420px){.story-reel-chapters{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Director Mode is a post-result control, never part of the live typing layout. */
+.director-recap{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);min-width:0}
+.director-recap h3{font:700 13px/1.5 var(--mono);color:var(--accent);margin:0 0 6px}
+.director-recap p{font:13px/1.6 var(--body);color:var(--muted);margin:0 0 10px}
+.director-recap button{min-height:44px;max-width:100%;white-space:normal}
+.director-recap button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
