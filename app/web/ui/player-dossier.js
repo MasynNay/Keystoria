@@ -3,8 +3,8 @@ import { milestoneTemplate } from './player-milestones.js?v=0.1.0';
 /** Read-only cross-mode dashboard. Existing local records only; no additional storage. */
 import { LESSONS, savedLessons } from './lessons.js?v=0.2.2';
 import { readAcademyCheckpoints } from './academy-checkpoint.js?v=0.1.4';
-import { readSpeedHistory, PACKS, DURATIONS } from './speed-engine.js?v=0.40.1';
-import { practiceMode, readFocusPlan, readGuidedActivity, summarizeGuidedActivity } from './speed-insights.js?v=0.48.14';
+import { readSpeedHistory, PACKS, DURATIONS } from './speed-engine.js?v=0.41.0';
+import { practiceMode, readFocusPlan, readGuidedActivity, summarizeGuidedActivity } from './speed-insights.js?v=0.48.15';
 import { readRecentLyricResults } from './lyric-history.js';
 import { readCareer } from './progression.js';
 import { safe, tag } from './helpers.js';
