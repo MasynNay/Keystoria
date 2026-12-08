@@ -90,7 +90,7 @@ test('technical specialties preserve category boundaries and have original conce
   assert.ok(!p.professional&&!p.keyboard);
   assert.ok(p.words.length>=60);
   assert.equal(new Set(p.words).size,p.words.length);
-  assert.ok(p.words.every(w=>/^[a-z]+$/.test(w)));
+  assert.ok(p.words.every(w=>/^[a-z][a-z0-9]*$/.test(w)),id+' valid technical tokens including ext4');
   assert.equal(p.concepts.length,6);
   assert.equal(new Set(p.concepts.map(c=>c.term)).size,6);
   for(const c of p.concepts){assert.ok(p.words.includes(c.term),id+' '+c.term);assert.ok(c.definition.length>20);}
