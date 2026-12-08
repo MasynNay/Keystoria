@@ -615,6 +615,7 @@ try {
   page.once('dialog',dialog=>dialog.accept());
   await calendar.locator('[data-action="speed-calendar-clear"]').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem('keystoria.speed.calendar.v1')),null);
+  {
   // Practice Studio: explicit local storage, fixed-passage replay and history isolation.
   const studio=page.locator('#practice-studio'),deckText='verify local network status';
   const recordsBefore=await page.evaluate(()=>localStorage.getItem('panic.speed.results.v1'));
@@ -675,6 +676,7 @@ try {
   await page.locator('#speed-results-heading').waitFor();
   assert.equal(await page.evaluate(()=>localStorage.getItem('keystoria.practiceStudio.v1')),'[]');
   assert.equal(await page.evaluate(()=>localStorage.getItem('panic.speed.results.v1')),recordsBefore);
+  }
   await context.close();
  }
  assert.deepEqual(errors,[],'practice progress browser actions must be error-free');
