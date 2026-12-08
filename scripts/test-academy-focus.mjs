@@ -39,7 +39,14 @@ try {
   assert.match(await dossier.locator('[data-dossier="academy"]').innerText(),/0 \/ 9/);
   assert.match(await dossier.locator('[data-dossier="story"]').innerText(),/local Python edition/);
   assert.ok(await dossier.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
-  await page.locator('[data-action="learn"][data-os="linux"]').click();
+  const learning=page.locator('#learning-paths');
+  assert.equal(await learning.locator('[data-learning-path]').count(),3);
+  const technical=learning.locator('[data-learning-path="technical"]');
+  assert.equal(await technical.getAttribute('data-next'),'course-linux');
+  assert.equal(await learning.locator('[data-learning-step="story"]').getAttribute('data-status'),'local');
+  await technical.locator('summary').click();
+  assert.ok(await learning.evaluate(el=>el.scrollWidth<=el.clientWidth+2));
+  await technical.locator('[data-action="learning-course"][data-os="linux"]').click();
   const input=page.locator('#lesson-input');
   // Zoom-narrowed desktop uses the compact action layout even with a mouse.
   const compact=width<=760||(phone&&height<=520);
@@ -274,6 +281,7 @@ try {
   assert.match(await page.locator('[data-action="learn"][data-os="windows"]').innerText(),/OPEN TERMINAL/,
     'cleared course offers a fresh start');
   assert.match(await dossier.locator('[data-dossier="academy"]').innerText(),/1 \/ 9/);
+  assert.equal(await technical.getAttribute('data-next'),'course-network');
   assert.match(await dossier.locator('[data-dossier="academy"]').innerText(),/No unfinished courses/);
   // Exercise six specialist courses on the same real UI without executing commands.
   for(const courseId of ['git','network','docker','sql','python','services']){
