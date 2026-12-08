@@ -1,9 +1,11 @@
+import { studioPanel } from './ui/practice-studio-view.js?v=0.1.0';
+import { normalizeDeck, readStudio, writeStudio, upsertDeck, importStudio, exportStudio } from './ui/practice-studio.js?v=0.1.0';
 import { clearCalendarMarks } from "./ui/calendar-challenges.js?v=0.1.0";
 import { LESSONS, matchesCommand, saveLesson, randomizedCourseOrder, activeCommandIndex } from "./ui/lessons.js?v=0.2.2";
 import { readAcademyCheckpoint, saveAcademyCheckpoint, clearAcademyCheckpoint, readAcademyCheckpoints, clearAllAcademyCheckpoints } from "./ui/academy-checkpoint.js?v=0.1.4";
 import { trainingTemplate } from "./ui/training-view.js?v=0.50.4";
-import { speedTemplate, speedInsightsPanel, speedHistoryPanel, savedFocusPlanPanel, guidedActivityPanel, dailyPracticePanel } from "./ui/speed-view.js?v=0.48.16";
-import { createSpeedController } from "./ui/speed-controller.js?v=0.48.17";
+import { speedTemplate, speedInsightsPanel, speedHistoryPanel, savedFocusPlanPanel, guidedActivityPanel, dailyPracticePanel } from "./ui/speed-view.js?v=0.48.17";
+import { createSpeedController } from "./ui/speed-controller.js?v=0.48.18";
 import { readAccuracyGoal, saveAccuracyGoal, clearSpeedResults, exportSpeedResults, parseSpeedHistoryExport, restoreSpeedHistory, SPEED_IMPORT_MAX_BYTES, readFocusPlan, saveFocusPlan, clearFocusPlan, focusPlanFromSession, enableGuidedActivity, clearGuidedActivity, readGuidedActivity, recommendDailyPractice } from "./ui/speed-insights.js?v=0.48.14";
 import { readSpeedHistory } from "./ui/speed-engine.js?v=0.40.1";
 import { createLyricLabController } from "./ui/lyric-lab-controller.js?v=0.54.0";
@@ -556,6 +558,37 @@ app.addEventListener("click",event=>{
   }
   case "lyric-open":lyricController.open();break;
   case "speed-open":speedController.open();break;
+  case "studio-play":case "studio-edit":case "studio-delete":case "studio-save":case "studio-draft":case "studio-reset":case "studio-import":case "studio-export":{
+    if(!state.speed||state.speed.studioDeck||!['idle','complete'].includes(state.speed.status)){toast("Finish or restart the current drill first.","error");break;}
+    const action=item.dataset.action, decks=readStudio(), index=Number(item.dataset.index);
+    const el=id=>document.getElementById(id);
+    const status=message=>{if(el('studio-status'))el('studio-status').textContent=message;};
+    const draft=()=>normalizeDeck({title:el('studio-title')?.value,passage:el('studio-passage')?.value,seconds:Number(el('studio-duration')?.value)});
+    const clear=()=>{el('studio-index').value='';el('studio-title').value='';el('studio-passage').value='';el('studio-duration').value='60';el('studio-title').focus();};
+    const refresh=message=>{const panel=el('practice-studio');if(panel)panel.outerHTML=studioPanel(state.speed);status(message);el('studio-heading')?.focus({preventScroll:true});};
+    if(action==='studio-reset'){clear();status('New unsaved deck.');break;}
+    if(action==='studio-play'){if(decks[index])speedController.launchStudio(decks[index]);break;}
+    if(action==='studio-edit'){const d=decks[index];if(!d)break;el('studio-index').value=String(index);el('studio-title').value=d.title;el('studio-passage').value=d.passage;el('studio-duration').value=String(d.seconds);el('studio-title').focus();status('Editing saved deck. Save to replace it.');break;}
+    if(action==='studio-delete'){if(!decks[index]||!window.confirm('Delete this saved practice deck?'))break;const next=decks.filter((_,i)=>i!==index);if(writeStudio(next))refresh('Deck deleted.');else status('Could not update local storage.');break;}
+    if(action==='studio-save'||action==='studio-draft'){
+      const d=draft();if(!d){status('Use a unique name, 20–1,200 printable ASCII characters and a supported duration.');break;}
+      if(action==='studio-draft'){speedController.launchStudio(d);break;}
+      const raw=el('studio-index').value,next=upsertDeck(decks,d,raw===''?null:Number(raw));
+      if(!next){status('Deck names must be unique; limit eight decks.');break;}
+      if(writeStudio(next))refresh('Deck saved on this device.');else status('Could not save to local storage.');break;
+    }
+    if(action==='studio-import'){
+      const next=importStudio(el('studio-import')?.value);if(!next){status('Invalid deck library. Nothing was changed.');break;}
+      if(!window.confirm('Replace all saved Practice Studio decks with the validated import?'))break;
+      if(writeStudio(next))refresh('Deck library imported.');else status('Could not save imported decks.');break;
+    }
+    if(action==='studio-export'){
+      const json=exportStudio(decks);if(!json)break;
+      const url=URL.createObjectURL(new Blob([json],{type:'application/json'})),link=document.createElement('a');
+      link.href=url;link.download='keystoria-practice-decks.json';document.body.appendChild(link);link.click();link.remove();window.setTimeout(()=>URL.revokeObjectURL(url),3000);status('Deck export prepared.');break;
+    }
+    break;
+  }
   case "speed-resume":speedController.resume();break;
    case "speed-pause":speedController.pauseManually();break;
    case "speed-space":speedController.insertSpace();break;
@@ -1053,7 +1086,7 @@ app.addEventListener("keydown",event=>{
   }
  }
  if(event.key==='Escape'&&state.modal){event.preventDefault();dismissModal();return;}
- if (state.speed && event.ctrlKey && event.key === "Enter") {
+ if (state.speed && event.ctrlKey && event.key === "Enter" && !event.target.closest?.("#practice-studio")) {
    event.preventDefault();speedController.restart();return;
  }
  if(state.speed && event.target.id === "speed-input" && event.key === "Enter") {
