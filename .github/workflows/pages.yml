@@ -36,7 +36,7 @@ jobs:
           node --test app/tests/test_performance_check.mjs
           node --check app/web/ui/session-recovery.js
           node --test app/tests/test_session_recovery.mjs
-          node --test app/tests/test_lessons.mjs app/tests/test_story_recap.mjs app/tests/test_practice_studio.mjs
+          node --test app/tests/test_lessons.mjs app/tests/test_story_recap.mjs app/tests/test_practice_studio.mjs app/tests/test_rhythm_workshop.mjs
           diff app/web/ui/lessons.js site/play/assets/ui/lessons.js
           diff app/web/ui/lesson-output.js site/play/assets/ui/lesson-output.js
           diff app/web/ui/command-guides.js site/play/assets/ui/command-guides.js
