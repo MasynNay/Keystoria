@@ -161,6 +161,177 @@ STORIES = {
  },
 }
 
+# Chapter 25: original canyon rescue.
+STORIES['rift_lanterns'] = {
+  "title": "LANTERNS OF THE RIFT",
+  "subtitle": "The canyon city has lost its guiding lights.",
+  "location": "VELA CANYON // BRIDGE NINE",
+  "story": "A city is suspended above a shifting crystalline rift. Cartographer Iona discovers a counterfeit navigation chart sending the rescue convoy toward an unstable crossing. Restore the lantern network, uncover the false chart and guide every gondola to shelter.",
+  "attack_title": "RESTORE THE LANTERN NETWORK",
+  "defend_title": "GUARD THE CROSSING",
+  "attack_action": "CHART THE SAFE ROUTE",
+  "defend_action": "STABILIZE THE BRIDGES",
+  "goal": "Restore the route and bring the convoy safely across the rift",
+  "path": [
+    [
+      "trace the missing lantern signal",
+      "recover the canyon survey",
+      "restore the eastern lantern",
+      "compare the crossing charts",
+      "open the sheltered gondola dock"
+    ],
+    [
+      "escort the first rescue gondola",
+      "reveal the counterfeit route",
+      "seal the fractured crystal gate",
+      "align the remaining lanterns",
+      "guide the final convoy across",
+      "light the shelter beacon"
+    ]
+  ],
+  "notes": [
+    "Follow the remaining lights to locate the broken guidance network.",
+    "Recover the survey showing which crossings are stable.",
+    "Restore the eastern lantern so stranded crews can recognize their dock.",
+    "Compare the original survey with the altered chart to identify the false route.",
+    "Open the protected dock so the rescue convoy can turn around.",
+    "Guide the first gondola onto the verified safe crossing.",
+    "Recover the original map and expose the forged route.",
+    "Seal the unstable crystal gate before its fragments reach the rescue path.",
+    "Synchronize every surviving lantern to mark the sheltered route.",
+    "Escort the final convoy to the far-side shelter.",
+    "Light the shelter beacon once every gondola has reached safety."
+  ],
+  "defense": [
+    "brace the lantern bridge",
+    "shield the rescue gondola",
+    "clear the crystal debris",
+    "protect the original survey",
+    "hold the sheltered dock",
+    "steady the guide cable",
+    "reject the false beacon",
+    "reinforce the canyon anchor",
+    "guard the final convoy",
+    "protect the shelter lantern"
+  ],
+  "threats": [
+    "CRYSTAL FRACTURE",
+    "FALSE BEACON",
+    "BRIDGE STRAIN",
+    "GONDOLA DRIFT",
+    "LANTERN BLACKOUT",
+    "RIFT SURGE"
+  ],
+  "log": [
+    "A lantern flickers across the canyon.",
+    "The survey and the live lights disagree.",
+    "A gondola waits at the sheltered dock.",
+    "The rift glows beneath the empty crossing."
+  ],
+  "crisis_name": "RIFT CASCADE",
+  "crisis_phrase": "anchor the rescue crossing",
+  "crisis_intro": "The crystal crossing starts to fracture as the convoy approaches. The guardian must anchor the rescue crossing.",
+  "switch": "THE LANTERNS CHANGE HANDS",
+  "win": "EVERY LANTERN LEADS HOME",
+  "lose": "THE RIFT CLOSES THE CROSSING",
+  "chapter": "CHAPTER 25 / THE LIGHTS THAT LEAD HOME",
+  "opening": "Vela Canyon was built around a network of lanterns that guide gondolas above an impossible crystal rift. Tonight the convoy follows a chart that contradicts every working light. Cartographer Iona and warden Sef must recover the true survey and bring the passengers to safety.",
+  "hacker": "As cartographer, restore the guidance network, recover the original chart and guide the convoy along the verified route.",
+  "defender": "As rift warden, protect the gondolas and lantern bridges from crystal fractures and false beacons.",
+  "stakes": "If integrity collapses, rift instability reaches 100, or time expires, the rescue crossing closes before the convoy arrives.",
+  "stageObjectives": [
+    "Recover the original survey and open a sheltered dock",
+    "Expose the counterfeit route, restore the lanterns and evacuate the convoy"
+  ],
+  "outro": "The last gondola reaches shelter. The original survey is returned to the city, and every lantern shines along the safe crossing.",
+  "meter": "RIFT INSTABILITY",
+  "warning_text": "CRYSTAL CROSSING UNSTABLE",
+  "failure": "The crystal crossing closed before the rescue convoy reached shelter.",
+  "encounter": "THE FRACTURED GATE",
+  "encounter_intro": "A crystal gate blocks the last safe route. Choose a recovery plan for the guardian.",
+  "choices": [
+    [
+      "anchor",
+      "ANCHOR THE CRYSTAL GATE",
+      "Reduce instability sharply at the cost of ten seconds.",
+      "anchor the fractured gate",
+      {
+        "meter": -44,
+        "seconds": -10
+      },
+      "The gate steadies and the lantern route opens."
+    ],
+    [
+      "shelter",
+      "REINFORCE THE GONDOLA SHELTER",
+      "Restore integrity and reduce instability at a time cost.",
+      "reinforce the convoy shelter",
+      {
+        "integrity": 16,
+        "meter": -22,
+        "seconds": -14
+      },
+      "The gondolas settle safely behind the shelter shield."
+    ]
+  ],
+  "fields": [
+    [
+      "EASTERN LANTERNS",
+      "Two lights have failed above the canyon.",
+      [
+        [
+          "lens",
+          "RESTORE THE GUIDE LENS",
+          "Reduce instability; spend eight seconds.",
+          {
+            "meter": -28,
+            "seconds": -8
+          },
+          "The eastern lantern marks a stable passage."
+        ],
+        [
+          "dock",
+          "REINFORCE THE DOCK",
+          "Restore integrity but increase instability.",
+          {
+            "integrity": 15,
+            "meter": 10
+          },
+          "The sheltered dock holds against the surge."
+        ]
+      ]
+    ],
+    [
+      "FINAL CONVOY",
+      "The last gondola needs a clear crossing.",
+      [
+        [
+          "brace",
+          "BRACE THE CRYSTAL ARCH",
+          "Reduce instability; spend twelve seconds.",
+          {
+            "meter": -36,
+            "seconds": -12
+          },
+          "The crystal arch steadies above the convoy."
+        ],
+        [
+          "guide",
+          "SEND THE SHELTER GUIDES",
+          "Gain twelve seconds but lose nine integrity.",
+          {
+            "seconds": 12,
+            "integrity": -9
+          },
+          "The shelter guides illuminate the final landing."
+        ]
+      ]
+    ]
+  ]
+}
+STORIES['rift_lanterns']['path'] = tuple(tuple(act) for act in STORIES['rift_lanterns']['path'])
+STORIES['rift_lanterns']['beats'] = {(1,2): 'The recovered survey shows the convoy was following a counterfeit route.', (1,5): 'The sheltered dock opens and the first gondola turns toward safety.', (2,2): 'The original chart exposes the forged crossing.', (2,5): 'All remaining lanterns shine and the last gondola reaches shelter.'}
+
 FRONTIER_MISSIONS={};FRONTIER_BRIEFINGS={};FRONTIER_PATHS={};FRONTIER_DESCRIPTIONS={};FRONTIER_RULES={};FRONTIER_FIELDS={}
 for key,s in STORIES.items():
     acts=s['path']
@@ -182,3 +353,5 @@ for key,s in STORIES.items():
         FRONTIER_DESCRIPTIONS[key][phrase]=description+' '+outcome
     FRONTIER_RULES[key]={'meter':s['meter'],'direction':'high','initial':19,'hack':6,'defend':-13,'breach':19,'pulse':-13,'warning':67,'warning_text':s['warning_text'],'failure':s['failure'],'intro':s['stakes'],'encounter':s['encounter'],'encounter_intro':s['encounter_intro'],'choices':choices}
     FRONTIER_FIELDS[key]=tuple({'heading':heading,'context':context,'options':tuple({'id':ident,'label':label,'benefit':benefit,'effects':effects,'outcome':outcome} for ident,label,benefit,effects,outcome in options)} for heading,context,options in s['fields'])
+
+FRONTIER_RULES['rift_lanterns'].update(initial=23, hack=8, defend=-15, breach=20, pulse=-16, warning=65)

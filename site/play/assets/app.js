@@ -18,7 +18,7 @@ import { moveStoryReel, jumpStoryReel } from "./ui/story-reel.js?v=0.2.2";
 import { downloadStoryRecap } from "./ui/story-recap.js?v=0.1.0";
 import { deploymentDisplay } from "./ui/deployment.js";
 import { safe, norm, timeString, pad, ico, tag } from "./ui/helpers.js";
-import { createViews } from "./ui/views.js?v=0.2.11";
+import { createViews } from "./ui/views.js?v=0.2.13";
 import { recordResult } from "./ui/progression.js?v=0.2.1";
 import { loadPreferences, savePreferences, applyPreferences } from "./ui/preferences.js";
 import { THEMES, THEME_IDS } from "./ui/themes.js";
@@ -797,7 +797,7 @@ app.addEventListener("click",event=>{
   case "accuse":send({type:"accuse",suspect:item.dataset.suspect});break;
   case "rematch":send({type:"rematch"});break;
   case "solo":{
-    if (BROWSER_EDITION) {toast("The 24 story missions need the Python game server. Lyric Lab, Speed Lab and Field Academy are playable here.", "error");break;}
+    if (BROWSER_EDITION) {toast("The 25 story missions need the Python game server. Lyric Lab, Speed Lab and Field Academy are playable here.", "error");break;}
     if (!state.online) {toast("Connecting to game server. Please try again shortly.", "error");break;}
     const name=state.nickname||"GHOST_01";
     localStorage.setItem("panic.callsign",name);

@@ -360,3 +360,5 @@ Object.assign(STORYBOARDS, {
     ]
   }
 });
+
+STORYBOARDS.rift_lanterns={cast:'IONA / CARTOGRAPHER',focus:['signal','map','beacon','files','door','vehicle','map','lock','beacon','vehicle','radio'],dialogue:["Iona: The old survey should still be here.","Sef: That lantern is dark. Keep the dock safe.","Iona: The lights disagree with the chart.","Sef: I can hold the sheltered dock.","Iona: We found the original crossing.","Sef: First gondola is on the verified route.","Iona: The altered chart is not the city's survey.","Sef: Hold the gate while I steady the crossing.","Iona: The remaining lanterns are aligned.","Sef: The final convoy is almost home.","Iona: Light the shelter beacon. The final gondola is nearly home."]};

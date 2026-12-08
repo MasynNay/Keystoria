@@ -9,6 +9,7 @@ import { currentShot } from './cinematic-storyboards.js';
 import { safe } from './helpers.js';
 
 const palette = {
+  rift_lanterns:['#102a35','#31615c','#c0ffcf','VELA CANYON'],
   station: ['#101e37','#315b76','#9be4fd','ORBITAL HANGAR'],
   hollow: ['#221c35','#53405b','#ddc2ff','EAST WING'],
   outbreak: ['#102e36','#38645a','#a8ffe2','QUARANTINE LAB'],

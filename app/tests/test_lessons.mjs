@@ -1,3 +1,6 @@
+import { SCENE_BEATS } from '../web/ui/scene-narratives.js';
+import { renderFrontierScene } from '../web/ui/scene-frontier.js';
+import { currentShot } from '../web/ui/cinematic-storyboards.js';
 import { learningPaths } from '../web/ui/learning-paths.js';
 import { masterySummary, mergeMastery, masteryFromRuns } from '../web/ui/story-mastery.js';
 import { reachedReelStep, reelFrame, storyReelTemplate } from '../web/ui/story-reel.js';
@@ -250,14 +253,14 @@ test('unified player dossier reads existing bounded histories without writes or 
  }
  });
 
- test('campaign atlas covers all 24 worlds and migrates legacy wins without inventing progress',()=>{
+ test('campaign atlas covers all 25 worlds and migrates legacy wins without inventing progress',()=>{
  const map=new Map([['panic.career.v1',JSON.stringify({runs:3,wins:2,best:100,worlds:['station','inkbound','unknown']})]]);
  const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v))};
  let c=readCareer(storage);
  assert.deepEqual(c.completedMissions,['station','inkbound']);
  assert.deepEqual(c.worlds,['station']);
- assert.equal(CAMPAIGN_IDS.length,24);
- assert.equal(new Set(CAMPAIGN_IDS).size,24);
+ assert.equal(CAMPAIGN_IDS.length,25);
+ assert.equal(new Set(CAMPAIGN_IDS).size,25);
  assert.equal(campaignSummary(c).next,'hollow');
  for(let i=0;i<26;i++){
   recordResult({phase:'won',runId:'atlas-'+i,mission:i===0?'aurora_arc':'hollow',difficulty:'normal',players:[],finalScore:1},storage);
@@ -269,7 +272,7 @@ test('unified player dossier reads existing bounded histories without writes or 
  recordResult({phase:'lost',runId:'lost',mission:'outbreak',difficulty:'normal',players:[],finalScore:1},storage);
  assert.equal(readCareer(storage).completedMissions.includes('outbreak'),false);
  const full=campaignSummary({completedMissions:CAMPAIGN_IDS});
- assert.equal(full.next,null);assert.deepEqual(full.groups.map(g=>g.completed),[6,6,6,6]);
+ assert.equal(full.next,null);assert.deepEqual(full.groups.map(g=>g.completed),[6,6,6,6,1]);
  assert.match(campaignAtlasTemplate({career:c,browserEdition:true}),/local Python edition/);
  assert.doesNotMatch(campaignAtlasTemplate({career:c,browserEdition:true}),/data-action="campaign-select"/);
  });
@@ -287,7 +290,7 @@ test('unified player dossier reads existing bounded histories without writes or 
  for(let i=0;i<25;i++)submit('extra-'+i,'hollow','standard','B');
  const m=masterySummary(readCareer(storage));
  assert.equal(m.mastery.station.story,'S');assert.equal(m.mastery.station.standard,'A');assert.equal(m.mastery.station.overdrive,'B');
- assert.equal(m.mastery.hollow.overdrive,undefined);assert.equal(m.cleared,4);assert.equal(m.total,72);assert.equal(m.mastered,1);assert.equal(m.sGrades,1);
+ assert.equal(m.mastery.hollow.overdrive,undefined);assert.equal(m.cleared,4);assert.equal(m.total,75);assert.equal(m.mastered,1);assert.equal(m.sGrades,1);
  assert.deepEqual(mergeMastery({station:{story:'F',standard:'S',fake:'S'},unknown:{story:'S'}}),{station:{standard:'S'}});
  assert.deepEqual(masteryFromRuns([{won:true,mission:'station',difficulty:'story'}]),{station:{story:'cleared'}});
  assert.deepEqual(masteryFromRuns([{won:true,mission:'station',difficulty:'normal',grade:'S'}]),{});
@@ -371,4 +374,14 @@ test('cinematic replay exposes an announced status and only enables reached-scen
  const paths=learningPaths({courses:[{id:'network',completed:false,progress:2}],learning:{textRun:true}});
  assert.equal(paths.find(p=>p.id==='explorer').next.action.os,'network');
  assert.equal(paths.find(p=>p.id==='explorer').next.action.label,'RESUME COURSE');
+ });
+
+ test('Lanterns of the Rift has twelve distinct scene descriptions and evolving canyon art',()=>{
+ assert.equal(SCENE_BEATS.rift_lanterns.length,12);
+ assert.equal(new Set(SCENE_BEATS.rift_lanterns.map(b=>b[0])).size,12);
+ const room={mission:'rift_lanterns'};
+ const start=renderFrontierScene(room,0,false),end=renderFrontierScene(room,11,false);
+ assert.match(start,/data-frontier-world="rift_lanterns"/);
+ assert.notEqual(start,end);
+ assert.match(currentShot(room,10).dialogue,/shelter beacon/i);
  });

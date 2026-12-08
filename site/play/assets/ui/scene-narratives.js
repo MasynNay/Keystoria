@@ -569,3 +569,5 @@ Object.assign(SCENE_BEATS, {
     ]
   ]
 });
+
+SCENE_BEATS.rift_lanterns=[["LANTERNS LOST","The convoy waits above the glowing rift, with two guide lights dark."],["TRACE THE MISSING LANTERN SIGNAL","The remaining lights point toward the broken guidance network."],["RECOVER THE CANYON SURVEY","The survey reveals the stable crossings."],["RESTORE THE EASTERN LANTERN","Stranded crews can recognize their dock."],["COMPARE THE CROSSING CHARTS","The original survey contradicts the altered chart."],["OPEN THE SHELTERED GONDOLA DOCK","The convoy can turn toward shelter."],["ESCORT THE FIRST RESCUE GONDOLA","The first gondola follows the verified safe crossing."],["REVEAL THE COUNTERFEIT ROUTE","The original map exposes the forgery."],["SEAL THE FRACTURED CRYSTAL GATE","The fragments are held away from the rescue path."],["ALIGN THE REMAINING LANTERNS","The surviving lanterns mark a sheltered route."],["GUIDE THE FINAL CONVOY ACROSS","The final gondola approaches the far-side shelter."],["LIGHT THE SHELTER BEACON","Every gondola has reached safety."]];
