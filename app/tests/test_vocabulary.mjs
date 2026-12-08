@@ -108,3 +108,9 @@ test('technical specialties preserve category boundaries and have original conce
  }
  assert.equal(createWordStream('__proto__',1,()=>0),PACKS.everyday.words[0]);
 });
+
+test('all specialty results can be exported and imported without altering category identity',()=>{
+ const records=specialtyIds.map(pack=>({pack,seconds:60,wpm:40,accuracy:97,practiceMode:'standard-exact'}));
+ const exported=exportSpeedResults(records,new Date('2026-01-01T00:00:00Z'));
+ assert.deepEqual(parseSpeedHistoryExport(JSON.stringify(exported)),records);
+});
