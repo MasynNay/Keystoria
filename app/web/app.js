@@ -1,3 +1,4 @@
+import { studioPanel } from './ui/practice-studio-view.js?v=0.1.0';
 import { normalizeDeck, readStudio, writeStudio, upsertDeck, importStudio, exportStudio } from './ui/practice-studio.js?v=0.1.0';
 import { clearCalendarMarks } from "./ui/calendar-challenges.js?v=0.1.0";
 import { LESSONS, matchesCommand, saveLesson, randomizedCourseOrder, activeCommandIndex } from "./ui/lessons.js?v=0.2.2";
@@ -564,7 +565,7 @@ app.addEventListener("click",event=>{
     const status=message=>{if(el('studio-status'))el('studio-status').textContent=message;};
     const draft=()=>normalizeDeck({title:el('studio-title')?.value,passage:el('studio-passage')?.value,seconds:Number(el('studio-duration')?.value)});
     const clear=()=>{el('studio-index').value='';el('studio-title').value='';el('studio-passage').value='';el('studio-duration').value='60';el('studio-title').focus();};
-    const refresh=message=>{render();status(message);el('studio-heading')?.scrollIntoView({block:'nearest'});};
+    const refresh=message=>{const panel=el('practice-studio');if(panel)panel.outerHTML=studioPanel(state.speed);status(message);el('studio-heading')?.focus({preventScroll:true});};
     if(action==='studio-reset'){clear();status('New unsaved deck.');break;}
     if(action==='studio-play'){if(decks[index])speedController.launchStudio(decks[index]);break;}
     if(action==='studio-edit'){const d=decks[index];if(!d)break;el('studio-index').value=String(index);el('studio-title').value=d.title;el('studio-passage').value=d.passage;el('studio-duration').value=String(d.seconds);el('studio-title').focus();status('Editing saved deck. Save to replace it.');break;}
