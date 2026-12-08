@@ -1,3 +1,7 @@
+## Practice Studio — custom local typing decks (development)
+
+First milestone: eight optional local decks, 20–1,200 printable ASCII characters after whitespace normalization, selectable 30/60/120-second time limits, edit/delete, unsaved practice, validated JSON replacement import and explicit export. Custom passages use the existing native-input renderer and timing; scores are never saved as comparable records. No command execution, cloud synchronization or user accounts. Future expansions: curated IT certification vocabulary packs, accessibility-friendly multilingual support with grapheme-aware scoring, adaptive review of user-chosen difficult phrases, and shareable deck files with licensing metadata. All future work requires isolation, mobile/assistive QA and explicit privacy controls.
+
 ## Director Mode: private story recap export — December 7, 2026
 
 **Development branch; CI pending.** The after-action reel offers a plain-text export of only reached authored narrative, fixed result labels, difficulty and grade. No room serialization, callsigns, tokens, user-entered text, timestamps, field history, network or additional persistence. Lost runs omit unreached scenes and the finale; live rooms cannot export. Roster-wide tests validate scene, icon, palette and storyboard consistency for every registered mission and each possible reached-scene count. Physical-browser download and screen-reader verification remain open. Branch independently based on stable main; Expedition 25 is separate.
