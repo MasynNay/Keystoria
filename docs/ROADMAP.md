@@ -2,6 +2,25 @@
 
 Six distinct Speed Lab specialties: IT Support, Network Fundamentals, Windows Administration, Linux Administration, Security Fundamentals, and Cloud & DevOps. 392 curated term entries and 36 concise concept notes; the existing scoring, timing, accuracy, category-isolated history, and native keyboard controls are reused. These are general learning exercises, not official exam questions or professional certifications. Future expansion: scenario-based help-desk triage with feedback, safe simulated diagnostic trees, role-specific Academy learning routes, printable glossaries, and versioned content manifests with objective and provenance metadata. Introduce actual concept assessments separately from typing scores; review technical definitions and make any claimed exam alignment explicit and independently verified.
 
+## Expedition 25 and release hardening — December 7, 2026
+
+**In development; release gate not yet passed.** Integrate the original Lanterns of the Rift mission with the deployed Story Mastery and accessibility fixes. Eleven authoritative objectives, ten defender phrases, six threats, two tactical choices, four field decisions, twelve narrative scenes, new canyon art and 75 mastery slots. Test all difficulties, role switching, crisis recovery, failure, field choices and public/private data boundaries before release. Existing 24 missions and 15 themes remain unchanged.
+
+## Future roadmap: finish, differentiate, expand
+
+1. **Release 1.0 quality gate:** complete physical iOS/Android keyboard testing, screen reader and zoom QA, local solo/co-op acceptance, keyboard-only navigation, provider failure recovery, and verify all three practice modes and all story difficulty paths. Track remaining issues rather than claim certification.
+2. **Story Episodes:** grow New Expeditions toward 30 worlds, with meaningful branching objectives, visible consequences and an authored episode selection. First validate every mission with deterministic win/loss paths and a narrative/asset consistency check.
+3. **Director Mode:** optional cinematic story recap export as a spoiler-safe local summary; no user text or private room credentials. Reduced-motion and keyboard navigation are mandatory.
+4. **Practice Studio:** local custom vocabulary and command decks with safe text validation, opt-in imports/exports and no execution. Separate practice records from comparable built-in scores.
+5. **Rhythm Workshop:** original tracks, a timed-text editor, calibration preview and optional local-only playback for user-supplied material. No bundled third-party lyrics or unauthorized audio.
+6. **Personal learning paths:** cross-mode recommendations based on the player's own opt-in local records, explain the recommendation, and allow reset. No mandatory streaks or global ranking.
+7. **Multiplayer readiness:** local reconnect, invite expiry, server authority, input validation, abuse limits, room isolation, operational monitoring and load tests before public hosting. Keep public co-op disabled until the explicit security gate is passed.
+8. **Portfolio-quality distribution:** documented supported platforms, reproducible local setup, consistent screenshots, accessible demo, performance budget and release checklist with rollback instructions. Prioritize reliable releases over feature count.
+
+Acceptance: each new feature requires explicit tests, no regression to native mobile input, accessible controls, theme parity, privacy review and honest release status.
+
+
+
 ## Personal Learning Paths — cross-mode guidance (development)
 
 Three optional, expandable paths derive next steps from existing retained records: Keyboard Confidence, Technical Operator and Keystoria Explorer. Exact text accuracy excludes assisted, zero-speed and Numpad scores; Technology practice requires a positive regular Technology result. Academy opens existing checkpoints, Lyric opens the existing library, and story objectives are clearly local-only in the static edition. No new persistence, combined rank, background processing or mandatory streak. Retained records may change or be cleared, so paths reflect evidence rather than permanent certification. Future ideas: user-selected IT specialty tracks, accessible printable study plans, explicit opt-in interval review, a local skills matrix based on verified course outcomes, and a content-authoring schema for community-authored paths with licensing and validation. Keep simulated training distinct from certification or real-world competence claims.

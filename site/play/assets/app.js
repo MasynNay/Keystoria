@@ -797,7 +797,7 @@ app.addEventListener("click",event=>{
   case "accuse":send({type:"accuse",suspect:item.dataset.suspect});break;
   case "rematch":send({type:"rematch"});break;
   case "solo":{
-    if (BROWSER_EDITION) {toast("The 24 story missions need the Python game server. Lyric Lab, Speed Lab and Field Academy are playable here.", "error");break;}
+    if (BROWSER_EDITION) {toast("The 25 story missions need the Python game server. Lyric Lab, Speed Lab and Field Academy are playable here.", "error");break;}
     if (!state.online) {toast("Connecting to game server. Please try again shortly.", "error");break;}
     const name=state.nickname||"GHOST_01";
     localStorage.setItem("panic.callsign",name);

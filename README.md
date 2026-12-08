@@ -8,7 +8,7 @@
 
 A story-driven typing game where every keystroke moves the adventure forward.
 
-**24 cooperative adventures · Lyric Lab · Speed Lab · Field Academy**
+**25 cooperative adventures · Lyric Lab · Speed Lab · Field Academy**
 
 [Portfolio website](https://keystoria.masynnay.com/) · [Play in browser](https://keystoria.masynnay.com/play/) · [Roadmap](docs/ROADMAP.md) · [Features](#features) · [Get started](#get-started) · [How it works](#how-it-works)
 
@@ -22,7 +22,7 @@ Keystoria brings together cooperative story missions, music-inspired typing chal
 
 The project began as *Panic Protocol* and evolved into a broader collection of typing experiences. Keystoria is the new name for that expanded vision.
 
-> **Portfolio project:** The public website showcases Keystoria and links to the playable browser edition for Lyric Lab, Speed Lab, and Field Academy. The full 24-mission cooperative story experience requires the local Python/WebSocket server.
+> **Portfolio project:** The public website showcases Keystoria and links to the playable browser edition for Lyric Lab, Speed Lab, and Field Academy. The full 25-mission cooperative story experience requires the local Python/WebSocket server.
 
 ## Screenshots
 
@@ -80,7 +80,7 @@ The original built-in song, timed lyric display, playback controls, live typing 
 
 <sub>Portfolio homepage · [Visit the website](https://keystoria.masynnay.com/)</sub>
 
-**Play the app:** [Lyric Lab, Speed Lab, and Field Academy](https://keystoria.masynnay.com/play/) run in the browser. The full 24-mission story campaign and co-op rooms require the Python/WebSocket server.
+**Play the app:** [Lyric Lab, Speed Lab, and Field Academy](https://keystoria.masynnay.com/play/) run in the browser. The full 25-mission story campaign and co-op rooms require the Python/WebSocket server.
 
 <sub>Screenshot source: [automatic Chromium capture](scripts/capture-readme-screenshots.mjs) · [verified GitHub Actions run](https://github.com/MasynNay/Keystoria/actions/runs/42421318455)</sub>
 
@@ -88,7 +88,7 @@ The original built-in song, timed lyric display, playback controls, live typing 
 
 - **15 selectable visual themes.** Switch instantly between polished, high-contrast palettes in Settings. Your appearance stays saved across visits and does not change when you select another story.
 
-- **24 cooperative story adventures.** Progress through themed missions by typing under pressure, with shared objectives and real-time multiplayer gameplay.
+- **25 cooperative story adventures.** Progress through themed missions by typing under pressure, with shared objectives and real-time multiplayer gameplay.
 - **Lyric Lab.** Practice typing along with synchronized lyrics, highlighted words, letter-by-letter feedback, and a flashing next-key cue. In normal mode, punctuation—including apostrophes and parentheses—is optional; strict punctuation remains an opt-in challenge. Search timeouts and service errors show actionable fallback messages, and the original demo works offline. On GitHub Pages, third-party video connections use a manual YouTube link. If the video is blocked or absent, choose **PRACTICE WITHOUT VIDEO** to continue the same timed lyric session; progress is preserved.
 - **Speed Lab.** Try timed word drills, dedicated Numpad numbers with CPM scoring, or six curated workplace word banks (legal, education, government, healthcare administration, finance, hospitality). WPM, accuracy, and records stay local.
 - **Field Academy.** Practice useful command-line typing in a game-oriented environment.
@@ -146,7 +146,7 @@ Keystoria
 └── Full local game (app/)
     ├── JavaScript frontend
     └── Python · aiohttp + WebSockets
-        ├── 24 story missions
+        ├── 25 story missions
         ├── ECHO solo teammate
         └── Private co-op rooms
 ```

@@ -81,3 +81,5 @@ Object.assign(MISSIONS, {
   aurora_arc: {"name": "AURORA ARC", "tag": "SPACE / AURORA", "sub": "Save the orbital habitats and free a living light imprisoned for power.", "no": "23", "danger": "AURORA RING FRACTURING", "roleA": "GRID SCIENTIST", "roleB": "ORBITAL GUARD", "art": "aurora_arc", "quote": "The stars are alive—and one is asking for help."},
   inkbound: {"name": "INKBOUND KINGDOM", "tag": "STORYBOOK / FAIRY TALE", "sub": "Restore erased citizens before the royal scribe destroys their ending.", "no": "24", "danger": "THE FINAL CHAPTER IS FADING", "roleA": "PAGEKEEPER", "roleB": "MARGIN GUARD", "art": "inkbound", "quote": "Every person deserves to write their own next page."},
 });
+
+Object.assign(MISSIONS,{rift_lanterns:{"name":"LANTERNS OF THE RIFT","tag":"FANTASY / CANYON RESCUE","sub":"Recover the true chart and guide a stranded gondola convoy to safety.","no":"25","danger":"CRYSTAL CROSSING UNSTABLE","roleA":"CARTOGRAPHER","roleB":"RIFT WARDEN","art":"rift_lanterns","quote":"Not every light leads home."}});
