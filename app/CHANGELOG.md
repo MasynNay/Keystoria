@@ -1,3 +1,11 @@
+## [Feature milestone] — Story difficulty mastery and reached-scene replay — 2026-12-02 (America/Denver)
+
+- Add 72 best-confirmed-grade slots across 24 existing story missions and Cadet, Standard, and Overdrive difficulties, retaining the highest valid result in the existing local career record.
+- Migrate retained history and legacy world clears without promoting losses, unknown difficulty values, or invalid grades; historical details already evicted from the capped history cannot be reconstructed.
+- Add spoiler-safe after-action scene replay with navigation limited to scenes reached during the run, direct scene selection, and a polite, atomic live-region announcement for narrative changes.
+- Preserve the original mission rules, scores, maps, artwork, local-only story boundary, and app/browser-edition source parity.
+- [PR #128](https://github.com/MasynNay/Keystoria/pull/128) merged as [`4fad008`](https://github.com/MasynNay/Keystoria/commit/4fad0082e7d461e4d2b3b51525f1a784cacf86ba) after all four PR workflows passed on exact head [`30d648b`](https://github.com/MasynNay/Keystoria/commit/30d648bf3dc941bd686dc50a80dceb7e878c384c). The post-merge main-branch Pages deployment, Mobile Typing, Themes, Local Co-op Security, and README screenshot refresh all succeeded. The documentation PR's Pages browser gate is still in progress on its earlier head; the latest docs head has no exact-head workflow run. Screen-reader, zoom, and physical local co-op QA remain open.
+
 ## [Feature milestone] — Portable Speed Lab results restore — 2026-11-16 (America/Denver)
 
 - Add Restore Export to the local-only Practice Compass to complete export/restore portability without accounts or backend.

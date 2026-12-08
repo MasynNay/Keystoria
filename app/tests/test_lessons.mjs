@@ -2,7 +2,7 @@ import { SCENE_BEATS } from '../web/ui/scene-narratives.js';
 import { renderFrontierScene } from '../web/ui/scene-frontier.js';
 import { currentShot } from '../web/ui/cinematic-storyboards.js';
 import { masterySummary, mergeMastery, masteryFromRuns } from '../web/ui/story-mastery.js';
-import { reachedReelStep, reelFrame } from '../web/ui/story-reel.js';
+import { reachedReelStep, reelFrame, storyReelTemplate } from '../web/ui/story-reel.js';
 import { campaignSummary, campaignAtlasTemplate, CAMPAIGN_IDS } from '../web/ui/campaign-atlas.js';
 import { readCareer, recordResult, MILESTONES } from '../web/ui/progression.js';
 import { RHYTHM_CHALLENGES, rhythmOutcome } from '../web/ui/lyric-rhythm.js';
@@ -304,11 +304,33 @@ test('unified player dossier reads existing bounded histories without writes or 
  assert.equal(reelFrame({phase:'won',mission:'station'},11).step,11);
  });
 
+
+test('cinematic replay exposes an announced status and only enables reached-scene navigation',()=>{
+ const room={
+  phase:'lost',mission:'station',stage:0,progress:2,objectivesComplete:2,
+  role:'hacker',fieldOps:{},target:{text:'Restore the signal',explanation:'Follow the verified signal'},
+  currentObjective:'Restore the signal',worldWarning:false,crisisActive:false
+ };
+ const html=storyReelTemplate(room);
+ assert.match(html,/class="story-reel-text" role="status" aria-live="polite" aria-atomic="true"/);
+ assert.match(html,/role="group" aria-label="Jump to a reached scene"/);
+ const buttons=[...html.matchAll(/<button[^>]*data-action="reel-jump"[^>]*>/g)].map(match=>match[0]);
+ assert.equal(buttons.length,12,'the replay keeps a stable twelve-scene navigation model');
+ assert.match(buttons[0],/aria-current="step"/,'the opening scene is identified as current');
+ assert.equal(buttons[2].includes('disabled'),false,'the last reached scene remains selectable');
+ assert.match(buttons[3],/aria-label="Scene 4, not reached"/,'future scenes are named and unavailable after an early loss');
+ assert.match(buttons[11],/aria-label="Scene 12, not reached"/,'the finale is identified as unavailable after an early loss');
+ assert.equal(buttons[3].includes('disabled'),true,'future scene buttons are disabled');
+ assert.equal(buttons[11].includes('disabled'),true,'the finale button is disabled after an early loss');
+ assert.match(html,/Revisit only the scenes your squad reached/);
+});
+
  test('Lanterns of the Rift has twelve distinct scene descriptions and evolving canyon art',()=>{
  assert.equal(SCENE_BEATS.rift_lanterns.length,12);
+ assert.equal(new Set(SCENE_BEATS.rift_lanterns.map(b=>b[0])).size,12);
  const room={mission:'rift_lanterns'};
  const start=renderFrontierScene(room,0,false),end=renderFrontierScene(room,11,false);
  assert.match(start,/data-frontier-world="rift_lanterns"/);
  assert.notEqual(start,end);
- assert.match(currentShot(room,10).dialogue,/Shelter beacon/);
+ assert.match(currentShot(room,10).dialogue,/shelter beacon/i);
  });
