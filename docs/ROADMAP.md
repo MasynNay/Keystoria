@@ -1,3 +1,7 @@
+## Rhythm Workshop — authored timed-text charts (development)
+
+Session-only custom charts use the existing offline Lyric Lab beat and timing engine. Seven tempos (60–180 BPM), three line lengths (4/8/16 beats), four accuracy goals, explicit timestamp preview, 4–16 lines and bounded printable ASCII. No chart upload, external matching, offset persistence or ordinary lyric history. The qualification summary is surfaced beside the final score for all offline challenges. Future roadmap: a user-triggered metronome calibration test, local chart files with versioned metadata and attribution, adjustable beat accents, and an optional rhythm-timing feedback mode distinct from existing word-completion qualification. Any local audio playback remains a separate future phase subject to licensing, privacy, browser timing and lifecycle QA.
+
 ## Director Mode: private story recap export — December 7, 2026
 
 **Development branch; CI pending.** The after-action reel offers a plain-text export of only reached authored narrative, fixed result labels, difficulty and grade. No room serialization, callsigns, tokens, user-entered text, timestamps, field history, network or additional persistence. Lost runs omit unreached scenes and the finale; live rooms cannot export. Roster-wide tests validate scene, icon, palette and storyboard consistency for every registered mission and each possible reached-scene count. Physical-browser download and screen-reader verification remain open. Branch independently based on stable main; Expedition 25 is separate.
