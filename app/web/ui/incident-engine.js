@@ -609,3 +609,48 @@ export function reviewEvidence(s,index){const items=evidenceFor(s);if(!Number.is
 export function start(id){const c=INCIDENT_CASES.find(c=>c.id===id);return c?{id,step:0,attempts:0,firstTry:0,history:[],reviewed:[],feedback:null,done:false}:null}
 export function choose(s,index){const c=INCIDENT_CASES.find(c=>c.id===s?.id);if(!c||s.done||s.feedback?.correct||!Number.isInteger(index)||index<0||index>=c.steps[s.step][3].length)return s;const step=c.steps[s.step],correct=index===step[4];return {...s,attempts:s.attempts+1,firstTry:s.firstTry+(correct&&s.attempts===0?1:0),feedback:{correct,text:step[3][index][1]},history:correct?[...s.history,{phase:step[0],decision:step[3][index][0],attempts:s.attempts+1}]:s.history}}
 export function advance(s){const c=INCIDENT_CASES.find(c=>c.id===s?.id);if(!c||s.done||!s.feedback?.correct)return s;const next=s.step+1;return {...s,step:next,attempts:0,feedback:null,done:next===c.steps.length}}
+
+// Optional post-incident reconstruction, independent of decision scores.
+export const INCIDENT_TIMELINES=freeze({
+  "endpoint": [
+    "Headset stops working after docking.",
+    "Alternate port works; second headset fails on suspect dock port.",
+    "Working port is used as a reversible workaround.",
+    "Playback and microphone are tested; dock fault documented."
+  ],
+  "network": [
+    "Three wired clients lose internal connectivity.",
+    "Approved change record reveals wrong access VLAN.",
+    "Affected ports restored under approved procedure.",
+    "Leases, gateway and internal services verified."
+  ],
+  "windows": [
+    "Approved application fails after managed update.",
+    "Device comparison identifies documented compatibility fix.",
+    "Approved package tested on affected workstation.",
+    "Standard-user workflow and package version verified."
+  ],
+  "linux": [
+    "Reporting service stops while host remains reachable.",
+    "Journal identifies syntax error in changed configuration.",
+    "Known-good configuration restored and validated before restart.",
+    "Authorized health endpoint and sample report checked."
+  ],
+  "security": [
+    "Employee reports unexpected authentication prompt.",
+    "Authorized security team confirms anomalous session.",
+    "Security team follows approved containment playbook.",
+    "Verified facts, remaining questions and ownership documented."
+  ],
+  "cloud": [
+    "New staging deployment reports errors.",
+    "Comparison identifies incompatible configuration.",
+    "Approved known-good artifact restored in staging.",
+    "Smoke checks and failed-version documentation precede promotion review."
+  ]
+});
+const TIMELINE_ORDERS=freeze([[2,0,3,1],[1,3,0,2],[3,1,2,0],[2,3,1,0],[1,0,3,2],[3,2,0,1]]);
+export function startTimeline(id){const index=INCIDENT_CASES.findIndex(c=>c.id===id);return index<0?null:{id,order:[...TIMELINE_ORDERS[index]],placed:[],mistakes:0,feedback:'',done:false}}
+export function timelineEvents(s){return s&&Object.hasOwn(INCIDENT_TIMELINES,s.id)?INCIDENT_TIMELINES[s.id]:[]}
+export function placeTimeline(s,index){const events=timelineEvents(s);if(!events.length||s.done||!Number.isInteger(index)||!s.order.includes(index)||s.placed.includes(index))return s;if(index!==s.placed.length)return {...s,mistakes:s.mistakes+1,feedback:'Not yet. Consider which event must happen first.'};const placed=[...s.placed,index];return {...s,placed,done:placed.length===events.length,feedback:placed.length===events.length?'Timeline complete.':'Correct. Choose the next event.'}}
+export function incidentDebrief(s,timeline=null){const c=INCIDENT_CASES.find(c=>c.id===s?.id);if(!c||!s.done||s.history.length!==c.steps.length)return null;const lines=['KEYSTORIA / INCIDENT COMMAND','FICTIONAL TRAINING DEBRIEF — not a certification',c.area+' — '+c.title,'Impact: '+c.impact,'','First-attempt decisions: '+s.firstTry+' of '+c.steps.length,'Evidence reviewed: '+s.reviewed.length+' of '+(c.steps.length*2),'','Resolved decisions:'];for(const item of s.history)lines.push(item.phase+': '+item.decision+' ('+item.attempts+' attempt'+(item.attempts===1?'':'s')+')');if(timeline?.id===s.id&&timeline.done){lines.push('','Optional timeline: completed; '+timeline.mistakes+' incorrect placement'+(timeline.mistakes===1?'':'s')+'.','Reconstructed sequence:',...timelineEvents(timeline).map((event,i)=>(i+1)+'. '+event))}else lines.push('','Optional timeline: not completed.');lines.push('','All incidents and evidence are fictional. No actions execute on real devices.');return lines.join('\n')+'\n'}
