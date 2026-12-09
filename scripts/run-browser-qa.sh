@@ -13,6 +13,8 @@ done
 curl --fail --silent --show-error http://127.0.0.1:8765/ >/dev/null
 node scripts/test-release-browser.mjs
 node scripts/test-release-negative.mjs
+node --test app/tests/test_incident_command.mjs
+node scripts/test-incident-browser.mjs
 node scripts/test-vocabulary-browser.mjs
 node scripts/test-lyric-recovery.mjs
 node scripts/test-lyric-tick-compositor.mjs

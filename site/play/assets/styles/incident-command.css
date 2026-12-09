@@ -1,0 +1,25 @@
+.incident-shell{width:min(100%,1050px);margin:auto;padding:clamp(16px,4vw,48px);line-height:1.6;overflow-wrap:anywhere}
+.incident-shell header{padding:32px 0;border-bottom:1px solid var(--line);margin-bottom:24px}
+.incident-shell h1{font:800 clamp(36px,8vw,76px)/1.05 var(--display);letter-spacing:.02em;margin:10px 0}
+.incident-shell h1 em,.incident-kicker,.incident-card small{color:var(--accent)}
+.incident-kicker,.incident-card small{font:500 14px/1.5 var(--mono)}
+.incident-shell h2{font-size:clamp(20px,4vw,30px);margin:12px 0}
+.incident-shell p{margin:8px 0;color:var(--text)}
+.incident-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:20px 0}
+.incident-card{min-width:0;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:12px 0}
+.incident-grid .incident-card{display:flex;flex-direction:column;margin:0}
+.incident-grid .incident-button{margin-top:auto}
+.incident-button,.incident-back{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;white-space:normal;text-align:left;padding:10px 14px;border:1px solid var(--accent);border-radius:6px;background:var(--panel-2);color:var(--text);font:inherit;margin:8px 8px 0 0}
+.incident-button[hidden]{display:none}
+.incident-choices{display:grid;gap:8px;margin:12px 0}
+.incident-choices .incident-button{justify-content:flex-start;margin:0}
+.incident-button:focus-visible,.incident-back:focus-visible,.incident-shell h2:focus{outline:2px solid var(--accent);outline-offset:3px}
+.incident-feedback{min-height:1.6em;font-weight:700}
+.incident-shell ol{padding-inline-start:24px}
+body.larger-type .incident-shell{font-size:1.2rem}
+body.high-contrast .incident-card,body.high-contrast .incident-button{border-color:var(--text)}
+
+.incident-evidence{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg-alt)}
+.incident-artifact{margin:8px 0;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2)}
+.incident-artifact summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700;color:var(--accent)}
+.incident-artifact summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}

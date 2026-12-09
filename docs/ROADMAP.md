@@ -1,3 +1,7 @@
+## Incident Command — Evidence Board (development)
+
+See [Incident Command roadmap](INCIDENT-COMMAND.md). Six fictional cases, 18 stages, 36 optional evidence cards and separate debrief metrics. Integrated with technical specialties; combined CI pending. Future: branching evidence, timeline reconstruction, shift handoff, printable debrief and competency matrix.
+
 ## IT specialty practice packs (development)
 
 Six distinct Speed Lab specialties: IT Support, Network Fundamentals, Windows Administration, Linux Administration, Security Fundamentals, and Cloud & DevOps. 392 curated term entries and 36 concise concept notes; the existing scoring, timing, accuracy, category-isolated history, and native keyboard controls are reused. These are general learning exercises, not official exam questions or professional certifications. Future expansion: scenario-based help-desk triage with feedback, safe simulated diagnostic trees, role-specific Academy learning routes, printable glossaries, and versioned content manifests with objective and provenance metadata. Introduce actual concept assessments separately from typing scores; review technical definitions and make any claimed exam alignment explicit and independently verified.
