@@ -27,3 +27,9 @@ Future: incoming-ticket waves without a mandatory timer; shift handoff quality r
 PR #138 merged after four passing workflows. Advanced mode preserves classic shifts and introduces two deterministic ticket arrivals per shift (six new authored tickets), re-prioritization, lead/support team coordination, independent coordination errors, and full six-ticket handoff. No wall-clock timer or storage. Tests cover future-ticket rejection, valid ties, lead locking, wrong support, reset, completion and both editions. Exact-head CI pending.
 
 Next proposals: an authored handoff-quality challenge (facts, ownership, next action); dependency graph with explicit blocked tickets and safe escalation; optional opt-in local skills passport with versioned schema and deletion/export; guided practice across Speed Lab and Field Academy; campaign expedition 26 with original art and accessibility/performance gates. Do not conflate training outcomes with professional certification.
+
+## Skills Passport (development)
+
+Advanced Shift Queue merged as 64acd6b after three successful checks. New standalone passport shows read-only existing Academy, Speed, Lyric and Story counts; optional explicitly saved Incident Command and Shift Queue records (latest per exercise, 12 max). Explicit enable/save, versioned allowlisted schema, bounded data, no identity or timestamps, no combined rank, export and clear/disable. Clearing leaves existing mode history intact. No background recording or import. Both editions share the implementation. Exact-head CI pending.
+
+Future proposals: optional competency maps with explainable prerequisites and separate mode metrics; curated interleaved review decks; a scenario authoring validator; an offline-first accessibility walkthrough; Expedition 26 original mission with deterministic win/loss and reduced-motion checks. Prioritize user testing and mobile latency before expanding persistent data. No claims of certification.
