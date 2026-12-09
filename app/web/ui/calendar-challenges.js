@@ -1,5 +1,5 @@
 /** Local calendar challenges. Deterministic prompts; two optional completion markers only. */
-import {createWordStream,PACKS} from './speed-engine.js?v=0.40.1';
+import {createWordStream,PACKS} from './speed-engine.js?v=0.41.0';
 export const CALENDAR_KEY='keystoria.speed.calendar.v1';
 const DAY=86400000;
 const rotation=['everyday','technology','numpad','atmosphere','mixed-numbers','home-row','government'];

@@ -1,8 +1,10 @@
+import { TECHNICAL_PACKS } from './technical-packs.js?v=0.1.0';
 /** Deterministic typing metrics and bounded local record storage.
  * No browser globals are required until the caller explicitly persists data.
  */
 export const DURATIONS = Object.freeze([15, 30, 60, 120]);
 export const PACKS = Object.freeze({
+  ...TECHNICAL_PACKS,
   everyday: {
     title: 'EVERYDAY',
     description: 'Clean, common-language words to build raw speed.',
@@ -106,7 +108,7 @@ export function createWordStream(pack, count = 700, rng = Math.random) {
     }
     return groups.join(' ');
   }
-  const words = PACKS[pack]?.words || PACKS.everyday.words;
+  const words = Object.hasOwn(PACKS,pack) ? PACKS[pack].words : PACKS.everyday.words;
   const result = [];
   for (let index = 0; index < count; index++) {
     const random = Number(rng());

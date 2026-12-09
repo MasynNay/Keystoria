@@ -1,3 +1,21 @@
+## IT specialty practice packs (development)
+
+Six distinct Speed Lab specialties: IT Support, Network Fundamentals, Windows Administration, Linux Administration, Security Fundamentals, and Cloud & DevOps. 392 curated term entries and 36 concise concept notes; the existing scoring, timing, accuracy, category-isolated history, and native keyboard controls are reused. These are general learning exercises, not official exam questions or professional certifications. Future expansion: scenario-based help-desk triage with feedback, safe simulated diagnostic trees, role-specific Academy learning routes, printable glossaries, and versioned content manifests with objective and provenance metadata. Introduce actual concept assessments separately from typing scores; review technical definitions and make any claimed exam alignment explicit and independently verified.
+
+### Technical training release gate — December 8, 2026
+
+The initial specialty PR #135 passed Mobile Typing, Themes, Numpad and Local Co-op Security, but Vocabulary and Pages stopped at a strict object-identity comparison between independently loaded ESM URL variants. The follow-up compares full pack content and checks immutability, corrects the obsolete category totals (4 groups / 22 categories), and adds browser coverage for every specialty at phone and desktop widths, including native-field identity, keyboard activation, notes isolation and layout. Exact-head CI and real-device validation remain required.
+
+### Next-generation roadmap candidates (not implemented)
+
+- **Incident Command simulator:** original fictional service-desk tickets with evidence, branching diagnostic choices, reversible simulated actions, verification and a debrief. Start with six cases across the six specialties; all actions remain sandboxed and never execute real commands.
+- **Skills Passport:** a local, user-controlled map of learned concepts, Academy checkpoints and story mastery, with distinct metrics, optional printable summaries, reset/export and no claim of certification.
+- **Review Decks:** opt-in concept retrieval practice with a transparent local review schedule, no mandatory streaks or notifications; keep recall results separate from WPM.
+- **Expedition 26–30:** five distinct story environments with authored choices and consequence-aware recaps. Require deterministic success/failure coverage, accessible reduced-motion paths and original art; retain the existing atlas and missions.
+- **Accessibility challenge presets:** optional low-distraction and untimed practice, user-selected text sizing and reduced animation, keyboard-only workflows and actual assistive-technology testing.
+
+Prioritize the 1.0 release gate and collect player feedback before implementing or promising these concepts. Each must have acceptance tests, bounded persistence if any, and local/browser parity where supported.
+
 ## Expedition 25 and release hardening — December 7, 2026
 
 **In development; release gate not yet passed.** Integrate the original Lanterns of the Rift mission with the deployed Story Mastery and accessibility fixes. Eleven authoritative objectives, ten defender phrases, six threats, two tactical choices, four field decisions, twelve narrative scenes, new canyon art and 75 mastery slots. Test all difficulties, role switching, crisis recovery, failure, field choices and public/private data boundaries before release. Existing 24 missions and 15 themes remain unchanged.

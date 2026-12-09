@@ -335,3 +335,11 @@
 .speed-calendar-grid article{min-width:0;border:1px solid var(--line);border-radius:6px;padding:12px;overflow-wrap:anywhere}
 .speed-calendar button{min-height:44px;max-width:100%;margin:5px 6px 5px 0}
 @media(max-width:580px){.speed-calendar-grid{grid-template-columns:1fr}.speed-calendar button{width:100%;margin-right:0}}
+
+/* Technical vocabulary notes are static and outside the active typing surface. */
+.speed-technical-notes{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:8px;min-width:0;overflow-wrap:anywhere}
+.speed-technical-notes h3{margin:0 0 8px;color:var(--accent)}
+.speed-technical-notes dl{margin:12px 0 0}
+.speed-technical-notes dt{font-weight:700;margin-top:12px;color:var(--accent)}
+.speed-technical-notes dd{margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.speed-technical-notes p{font-size:13px;line-height:1.5}

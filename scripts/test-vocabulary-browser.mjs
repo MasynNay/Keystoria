@@ -15,8 +15,8 @@ try {
   if(await welcome.count() && await welcome.isVisible())await welcome.click();
   await page.locator('[data-action="speed-open"]').first().click();
   await page.locator('#speed-input').waitFor();
-  assert.equal(await page.locator('.speed-pack-section').count(),3);
-  assert.equal(await page.locator('[data-action="speed-pack"]').count(),16);
+  assert.equal(await page.locator('.speed-pack-section').count(),4);
+  assert.equal(await page.locator('[data-action="speed-pack"]').count(),22);
   for(const id of packs) {
    const choice=page.locator('[data-action="speed-pack"][data-pack="'+id+'"]');
    await choice.click();
@@ -62,6 +62,40 @@ try {
    assert.equal(await page.evaluate(()=>localStorage.getItem('panic.speed.results.v1')),history);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=2);
   }
+  // Exercise every specialty in both viewports, using the original native field.
+  const technicalPacks=['it-support','network-fundamentals','windows-admin','linux-admin','security-basics','cloud-devops'];
+  const specialtyGroup=page.getByRole('group',{name:'IT specialty practice categories'});
+  assert.equal(await specialtyGroup.locator('[data-action="speed-pack"]').count(),technicalPacks.length);
+  for(const id of technicalPacks){
+   const choice=specialtyGroup.locator('[data-pack="'+id+'"]');
+   await choice.click();
+   assert.equal(await choice.getAttribute('aria-pressed'),'true');
+   assert.equal(await page.locator('.speed-page').getAttribute('data-speed'),id);
+   const notes=page.getByRole('region',{name:'IT concept notes'});
+   assert.equal(await notes.locator('dt').count(),6);
+   assert.equal(await notes.locator('dd').count(),6);
+   assert.match(await notes.innerText(),/not official certification questions/);
+   const field=page.locator('#speed-input');
+   assert.equal(await field.getAttribute('inputmode'),'text');
+   const reference=await page.locator('#speed-letters').evaluate(el=>el.dataset.fullReference||el.textContent);
+   assert.equal(reference.split(' ').length,700);
+   assert.ok(reference.split(' ').every(word=>/^[a-z][a-z0-9]*$/.test(word)));
+   await field.evaluate(el=>window.__specialtyNativeField=el);
+   await field.fill(reference.slice(0,12));
+   assert.equal(await field.evaluate(el=>el===window.__specialtyNativeField),true);
+   assert.equal(await field.inputValue(),reference.slice(0,12));
+   assert.match(await page.locator('#speed-wpm').locator('xpath=following-sibling::small').innerText(),/^WPM$/);
+   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=2);
+  }
+  // Existing keyboard navigation must work for specialty buttons too.
+  for(const [id,key] of [['it-support','Enter'],['cloud-devops','Space']]){
+   const choice=specialtyGroup.locator('[data-pack="'+id+'"]');
+   await choice.focus();
+   await choice.press(key);
+   assert.equal(await choice.getAttribute('aria-pressed'),'true');
+   await page.waitForTimeout(60);
+   assert.equal(await choice.evaluate(el=>document.activeElement===el),true);
+  }
   // A keyboard activation rebuilds the practice controls. Keep the freshly
   // rendered choice focused so rapid Enter/Space cannot race an earlier
   // requestAnimationFrame that steals focus for the native typing field.
@@ -94,6 +128,7 @@ try {
     'keyboard selector navigation must not damage subsequent text input');
   await page.locator('[data-action="speed-pack"][data-pack="numpad"]').click();
   assert.equal(await page.locator('.speed-page').getAttribute('data-speed'),'numpad');
+  assert.equal(await page.locator('.speed-technical-notes').count(),0,'technical notes must not leak into Numpad');
   assert.equal(await page.locator('#speed-input').getAttribute('inputmode'),'numeric');
   assert.equal(await page.locator('#speed-wpm').locator('xpath=following-sibling::small').innerText(),'CPM');
   const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
@@ -101,7 +136,7 @@ try {
   await ctx.close();
  }
  assert.deepEqual(errors,[],'no runtime errors in career category selection');
- console.log('PASS: Six workplace and six keyboard categories, targeted practice, scoring, responsive grouping, and Numpad compatibility');
+ console.log('PASS: Six workplace, six keyboard and six IT specialty categories, native input, targeted practice, scoring, responsive grouping, and Numpad compatibility');
 } finally {
  await browser.close();
 }

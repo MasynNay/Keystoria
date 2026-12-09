@@ -1,14 +1,14 @@
 import { normalizeDeck } from './practice-studio.js?v=0.1.0';
-import { calendarChallenge, calendarOutcome, saveCalendarMark } from './calendar-challenges.js?v=0.1.0';
-import { ghostScope, selectPaceGhost, ghostProgress, ghostMatches } from './pace-ghost.js?v=0.1.0';
+import { calendarChallenge, calendarOutcome, saveCalendarMark } from './calendar-challenges.js?v=0.1.1';
+import { ghostScope, selectPaceGhost, ghostProgress, ghostMatches } from './pace-ghost.js?v=0.1.1';
 /** Lifecycle for the optional local typing test.
  *
  * This controller owns its one timer and never reaches the multiplayer socket.
  * Story missions can continue to evolve independently of personal training.
  */
-import { DURATIONS, PACKS, createWordStream, scoreSpeedRun, createIncrementalSpeedScorer, saveSpeedResult, readSpeedHistory } from './speed-engine.js?v=0.40.1';
+import { DURATIONS, PACKS, createWordStream, scoreSpeedRun, createIncrementalSpeedScorer, saveSpeedResult, readSpeedHistory } from './speed-engine.js?v=0.41.0';
 import { createSpeedFlow } from './speed-flow.js?v=0.41.4';
-import { reviewSpeedKeys, createFocusedSpeedDrill, summarizeFocusedAttempt, sameFocusScope, readAccuracyGoal, createFocusRoutine, advanceFocusRoutine, normalizeFocusPlan, recordGuidedCompletion, ACCURACY_LADDER, createAccuracyLadder, retryAccuracyLadder, nextAccuracyLadder, evaluateAccuracyLadder, SURVIVAL_WAVES, SURVIVAL_SECONDS, createSurvival, restartSurvival, nextSurvival, evaluateSurvival, CIRCUIT_TIERS, CIRCUIT_SECONDS, createAdaptiveCircuit, evaluateAdaptiveCircuit, nextAdaptiveCircuit, restartAdaptiveCircuit } from './speed-insights.js?v=0.48.14';
+import { reviewSpeedKeys, createFocusedSpeedDrill, summarizeFocusedAttempt, sameFocusScope, readAccuracyGoal, createFocusRoutine, advanceFocusRoutine, normalizeFocusPlan, recordGuidedCompletion, ACCURACY_LADDER, createAccuracyLadder, retryAccuracyLadder, nextAccuracyLadder, evaluateAccuracyLadder, SURVIVAL_WAVES, SURVIVAL_SECONDS, createSurvival, restartSurvival, nextSurvival, evaluateSurvival, CIRCUIT_TIERS, CIRCUIT_SECONDS, createAdaptiveCircuit, evaluateAdaptiveCircuit, nextAdaptiveCircuit, restartAdaptiveCircuit } from './speed-insights.js?v=0.48.15';
 import { MOBILE_TYPING_MEDIA, nextSpeedCue, previousWordRange, speedSpokenTarget, speedFocusWord, paintSpeedFocusWord } from './mobile-typing.js?v=0.50.1';
 
 const node = id => document.getElementById(id);
