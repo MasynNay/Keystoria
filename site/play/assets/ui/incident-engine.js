@@ -410,6 +410,202 @@ export const INCIDENT_CASES=freeze([
     ]
   }
 ]);
-export function start(id){const c=INCIDENT_CASES.find(c=>c.id===id);return c?{id,step:0,attempts:0,firstTry:0,history:[],feedback:null,done:false}:null}
+export const INCIDENT_EVIDENCE=freeze({
+  "endpoint": [
+    [
+      {
+        "title": "User report",
+        "detail": "Headset stopped after docking; meeting due soon."
+      },
+      {
+        "title": "Audio inventory",
+        "detail": "Built-in speakers work; USB headset listed."
+      }
+    ],
+    [
+      {
+        "title": "Port comparison",
+        "detail": "Headset works on alternate port."
+      },
+      {
+        "title": "Second peripheral test",
+        "detail": "Second headset fails on same dock port."
+      }
+    ],
+    [
+      {
+        "title": "Playback check",
+        "detail": "Audio heard on alternate port."
+      },
+      {
+        "title": "Closure checklist",
+        "detail": "Microphone capture still unverified."
+      }
+    ]
+  ],
+  "network": [
+    [
+      {
+        "title": "Scope report",
+        "detail": "Three wired clients affected; wireless unaffected."
+      },
+      {
+        "title": "Address summary",
+        "detail": "Link up; valid DHCP lease missing."
+      }
+    ],
+    [
+      {
+        "title": "Change record",
+        "detail": "Room ports changed in approved work."
+      },
+      {
+        "title": "Configuration comparison",
+        "detail": "Access VLAN differs from intended VLAN."
+      }
+    ],
+    [
+      {
+        "title": "Lease report",
+        "detail": "Valid leases restored."
+      },
+      {
+        "title": "Recovery checklist",
+        "detail": "Gateway and internal applications still need verification."
+      }
+    ]
+  ],
+  "windows": [
+    [
+      {
+        "title": "Error report",
+        "detail": "Approved application fails on one workstation."
+      },
+      {
+        "title": "Device timeline",
+        "detail": "Recent managed update; healthy comparison available."
+      }
+    ],
+    [
+      {
+        "title": "Package note",
+        "detail": "Approved compatibility fix documented."
+      },
+      {
+        "title": "Change scope",
+        "detail": "One workstation; approved channel available."
+      }
+    ],
+    [
+      {
+        "title": "Test record",
+        "detail": "Administrator launch succeeded."
+      },
+      {
+        "title": "User validation",
+        "detail": "Standard-user workflow untested."
+      }
+    ]
+  ],
+  "linux": [
+    [
+      {
+        "title": "Host report",
+        "detail": "Host reachable; other services functioning."
+      },
+      {
+        "title": "Service summary",
+        "detail": "Reporting service stopped; journal available."
+      }
+    ],
+    [
+      {
+        "title": "Journal excerpt",
+        "detail": "Parser reports invalid configuration syntax."
+      },
+      {
+        "title": "Rollback inventory",
+        "detail": "Previous approved configuration available."
+      }
+    ],
+    [
+      {
+        "title": "Service state",
+        "detail": "Running after rollback."
+      },
+      {
+        "title": "Functional checklist",
+        "detail": "Health endpoint and sample report unverified."
+      }
+    ]
+  ],
+  "security": [
+    [
+      {
+        "title": "Employee report",
+        "detail": "Unexpected prompt not initiated by employee."
+      },
+      {
+        "title": "Incident intake",
+        "detail": "Compromise unconfirmed; approved reporting channel available."
+      }
+    ],
+    [
+      {
+        "title": "Security finding",
+        "detail": "Anomalous session confirmed by authorized team."
+      },
+      {
+        "title": "Response scope",
+        "detail": "Approved account protection and evidence preservation procedures."
+      }
+    ],
+    [
+      {
+        "title": "Containment report",
+        "detail": "Security team confirms session contained."
+      },
+      {
+        "title": "Handoff",
+        "detail": "Outstanding questions and ownership require documentation."
+      }
+    ]
+  ],
+  "cloud": [
+    [
+      {
+        "title": "Deployment record",
+        "detail": "New staging build errors; previous healthy."
+      },
+      {
+        "title": "Environment status",
+        "detail": "Production unaffected; comparison logs available."
+      }
+    ],
+    [
+      {
+        "title": "Configuration comparison",
+        "detail": "New build has incompatible configuration."
+      },
+      {
+        "title": "Artifact inventory",
+        "detail": "Approved known-good rollback artifact available."
+      }
+    ],
+    [
+      {
+        "title": "Health summary",
+        "detail": "Staging healthy after rollback."
+      },
+      {
+        "title": "Promotion checklist",
+        "detail": "Smoke checks and failed-version documentation outstanding."
+      }
+    ]
+  ]
+});
+export function evidenceFor(s){return s&&!s.done&&Object.hasOwn(INCIDENT_EVIDENCE,s.id)?INCIDENT_EVIDENCE[s.id][s.step]||[]:[]}
+export function reviewEvidence(s,index){const items=evidenceFor(s);if(!Number.isInteger(index)||index<0||index>=items.length||s.feedback?.correct)return s;const key=s.step+':'+index;return s.reviewed.includes(key)?s:{...s,reviewed:[...s.reviewed,key]}}
+export function start(id){const c=INCIDENT_CASES.find(c=>c.id===id);return c?{id,step:0,attempts:0,firstTry:0,history:[],reviewed:[],feedback:null,done:false}:null}
 export function choose(s,index){const c=INCIDENT_CASES.find(c=>c.id===s?.id);if(!c||s.done||s.feedback?.correct||!Number.isInteger(index)||index<0||index>=c.steps[s.step][3].length)return s;const step=c.steps[s.step],correct=index===step[4];return {...s,attempts:s.attempts+1,firstTry:s.firstTry+(correct&&s.attempts===0?1:0),feedback:{correct,text:step[3][index][1]},history:correct?[...s.history,{phase:step[0],decision:step[3][index][0],attempts:s.attempts+1}]:s.history}}
 export function advance(s){const c=INCIDENT_CASES.find(c=>c.id===s?.id);if(!c||s.done||!s.feedback?.correct)return s;const next=s.step+1;return {...s,step:next,attempts:0,feedback:null,done:next===c.steps.length}}

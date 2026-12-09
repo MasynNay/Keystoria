@@ -1,4 +1,4 @@
-import { INCIDENT_CASES, start, choose, advance } from './incident-engine.js?v=1';
+import { INCIDENT_CASES, start, choose, advance, evidenceFor, reviewEvidence } from './incident-engine.js?v=2';
 import { loadPreferences, applyPreferences } from './preferences.js';
 try { applyPreferences(loadPreferences()); } catch { document.body.dataset.uiTheme='signal'; }
 const root=document.getElementById('incident-content');
@@ -15,12 +15,21 @@ function render(focus=false){
  const c=INCIDENT_CASES.find(x=>x.id===state.id);const h=heading(c.title);root.append(h,el('p',c.area+' · '+c.impact));
  if(state.done){
   const result=el('section',undefined,'incident-card');result.append(el('h3','Debrief: incident resolved'),el('p',state.firstTry+' of '+c.steps.length+' decisions correct on the first attempt. All stages ultimately resolved.'));
-  const list=el('ol');for(const item of state.history){list.append(el('li',item.phase+': '+item.decision+' ('+item.attempts+' attempt'+(item.attempts===1?'':'s')+')'))}result.append(list,button('Retry this incident',()=>{state=start(c.id);render(true)}),button('Choose another incident',()=>{state=null;render(true)}));root.append(result);if(focus)h.focus();return;
+  result.append(el('p',state.reviewed.length+' of '+(c.steps.length*2)+' evidence cards reviewed. Optional review does not change decision accuracy.')); const list=el('ol');for(const item of state.history){list.append(el('li',item.phase+': '+item.decision+' ('+item.attempts+' attempt'+(item.attempts===1?'':'s')+')'))}result.append(list,button('Retry this incident',()=>{state=start(c.id);render(true)}),button('Choose another incident',()=>{state=null;render(true)}));root.append(result);if(focus)h.focus();return;
  }
  const step=c.steps[state.step];const stage=heading('Stage '+(state.step+1)+' of '+c.steps.length+' · '+step[0]);
  const card=el('section',undefined,'incident-card');card.append(stage,el('p',step[1]),el('h3',step[2]));
+ const evidence=el('section',undefined,'incident-evidence');evidence.setAttribute('aria-label','Evidence board');
+ const count=el('p','Optional evidence: '+state.reviewed.filter(key=>key.startsWith(state.step+':')).length+' of 2 reviewed.');count.setAttribute('role','status');count.setAttribute('aria-label','Evidence review progress');
+ evidence.append(el('h3','Evidence board'),count);
+ for(const [i,artifact] of evidenceFor(state).entries()){
+  const stageIndex=state.step,caseId=state.id;const detail=el('details',undefined,'incident-artifact');const summary=el('summary',artifact.title);detail.append(summary,el('p',artifact.detail));detail.open=state.reviewed.includes(state.step+':'+i);
+  detail.addEventListener('toggle',()=>{if(detail.open&&detail.isConnected&&state?.id===caseId&&state.step===stageIndex){state=reviewEvidence(state,i);count.textContent='Optional evidence: '+state.reviewed.filter(key=>key.startsWith(state.step+':')).length+' of 2 reviewed.'}});
+  evidence.append(detail)
+ }
+ card.append(evidence);
  const choices=el('div',undefined,'incident-choices');
- const feedback=el('p',state.feedback?.text||'','incident-feedback');feedback.setAttribute('role','status');
+ const feedback=el('p',state.feedback?.text||'','incident-feedback');feedback.setAttribute('role','status');feedback.setAttribute('aria-label','Decision feedback');
  const next=button(state.step===c.steps.length-1?'View debrief':'Continue',()=>{state=advance(state);render(true)});next.hidden=!state.feedback?.correct;
  for(const [i,option] of step[3].entries()){
   const b=button(option[0],()=>{state=choose(state,i);feedback.textContent=(state.feedback.correct?'Correct. ':'Try again. ')+state.feedback.text;if(state.feedback.correct){next.hidden=false;next.focus();for(const choice of choices.children)choice.disabled=true}});
