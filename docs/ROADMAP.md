@@ -1,3 +1,10 @@
+
+## Virtual Shift Queue (development)
+
+Three original shifts, 12 fictional tickets, explicit priority rubric with ties, four routing teams, corrective feedback, independent priority/routing mistakes and session-only handoff. A simplified practice convention, not an actual SLA. Both editions link from Incident Command; new unit and Chromium regressions cover wrong priority, routing, ties, keyboard focus, completion and no storage changes. Full CI pending.
+
+Future: incoming-ticket waves without a mandatory timer; shift handoff quality rubric with authored options; escalation dependencies and multi-team coordination; optional private skills record with reset/export; accessibility-first keyboard-only practice. Preserve original campaign artwork and separate typing scores. Require deterministic safe paths and no real device execution.
+
 ## Incident Command — Timeline reconstruction and private debrief (development)
 
 Six optional four-event exercises (24 authored events), separate mistakes and reset, explicit local plain-text debrief export. No change to existing decision accuracy or typing records. See [Incident Command roadmap](INCIDENT-COMMAND.md). Exact-head CI pending. Next: multi-route recovery, shift queue, practice portfolio and validated scenario editor.
