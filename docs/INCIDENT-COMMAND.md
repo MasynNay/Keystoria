@@ -21,3 +21,9 @@ Future candidates: multi-route incidents with independently validated safe branc
 Three original shifts, 12 fictional tickets, explicit priority rubric with ties, four routing teams, corrective feedback, independent priority/routing mistakes and session-only handoff. A simplified practice convention, not an actual SLA. Both editions link from Incident Command; new unit and Chromium regressions cover wrong priority, routing, ties, keyboard focus, completion and no storage changes. Full CI pending.
 
 Future: incoming-ticket waves without a mandatory timer; shift handoff quality rubric with authored options; escalation dependencies and multi-team coordination; optional private skills record with reset/export; accessibility-first keyboard-only practice. Preserve original campaign artwork and separate typing scores. Require deterministic safe paths and no real device execution.
+
+## Advanced shifts: dynamic arrivals and coordination (development)
+
+PR #138 merged after four passing workflows. Advanced mode preserves classic shifts and introduces two deterministic ticket arrivals per shift (six new authored tickets), re-prioritization, lead/support team coordination, independent coordination errors, and full six-ticket handoff. No wall-clock timer or storage. Tests cover future-ticket rejection, valid ties, lead locking, wrong support, reset, completion and both editions. Exact-head CI pending.
+
+Next proposals: an authored handoff-quality challenge (facts, ownership, next action); dependency graph with explicit blocked tickets and safe escalation; optional opt-in local skills passport with versioned schema and deletion/export; guided practice across Speed Lab and Field Academy; campaign expedition 26 with original art and accessibility/performance gates. Do not conflate training outcomes with professional certification.
