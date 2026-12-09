@@ -9,3 +9,9 @@ Future roadmap proposals: (1) evidence board with optional simulated artifacts, 
 PR #135 merged as 59aedcb after six passing checks. PR #136 reconciled against that main tree. The Evidence Board introduces 36 fictional artifacts across 18 stages. Optional exploration is tracked separately from decision accuracy, session-only. No real logs, input collection, network or storage writes. Added bounds, duplicate review, stage isolation, terminal-state, keyboard and debrief regressions. Combined CI pending.
 
 Future candidates: branching evidence, incident timeline reconstruction, shift handoff checklist, explicit printable debrief export, and a competency matrix with no certification claims. Validate every safe route; never connect simulated actions to real systems.
+
+## Timeline reconstruction and private debrief — December 8, 2026
+
+PR #136 merged as 01e6f79 after all five PR workflows passed. New development adds six optional four-event chronological exercises, 24 authored events, explicit recovery feedback, independent mistake counts and reset. A user-triggered plain-text debrief export contains only authored case material and session decision/evidence/timeline outcomes; no account data, timestamps, real logs or extra storage. Unit and browser coverage checks all scenarios, ordering, incorrect placement, reset, download contents, decision-score isolation and storage stability. Exact-head CI pending.
+
+Future candidates: multi-route incidents with independently validated safe branches; a virtual shift queue with prioritization and accessibility-friendly untimed mode; a printable role-based practice portfolio; a scenario editor with versioned schema and deterministic validation; a local onboarding tutorial and keyboard navigation walkthrough. Avoid global rankings, real device execution, or mandatory tracking. Physical device and assistive-technology review remain required.

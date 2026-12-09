@@ -23,3 +23,5 @@ body.high-contrast .incident-card,body.high-contrast .incident-button{border-col
 .incident-artifact{margin:8px 0;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2)}
 .incident-artifact summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700;color:var(--accent)}
 .incident-artifact summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.incident-timeline ol{min-height:1em;padding-inline-start:24px}.incident-timeline li{margin:6px 0}.incident-timeline h3:focus{outline:2px solid var(--accent);outline-offset:3px}.incident-timeline [role=status]{font-weight:700;color:var(--accent)}

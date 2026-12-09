@@ -1,3 +1,7 @@
+## Incident Command — Timeline reconstruction and private debrief (development)
+
+Six optional four-event exercises (24 authored events), separate mistakes and reset, explicit local plain-text debrief export. No change to existing decision accuracy or typing records. See [Incident Command roadmap](INCIDENT-COMMAND.md). Exact-head CI pending. Next: multi-route recovery, shift queue, practice portfolio and validated scenario editor.
+
 ## Incident Command — Evidence Board (development)
 
 See [Incident Command roadmap](INCIDENT-COMMAND.md). Six fictional cases, 18 stages, 36 optional evidence cards and separate debrief metrics. Integrated with technical specialties; combined CI pending. Future: branching evidence, timeline reconstruction, shift handoff, printable debrief and competency matrix.
