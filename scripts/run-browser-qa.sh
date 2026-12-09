@@ -15,6 +15,8 @@ node scripts/test-release-browser.mjs
 node scripts/test-release-negative.mjs
 node --test app/tests/test_incident_command.mjs
 node scripts/test-incident-browser.mjs
+node --test app/tests/test_shift_queue.mjs
+node scripts/test-shift-browser.mjs
 node scripts/test-vocabulary-browser.mjs
 node scripts/test-lyric-recovery.mjs
 node scripts/test-lyric-tick-compositor.mjs
