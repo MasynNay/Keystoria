@@ -1,6 +1,6 @@
 /** Estimated constant pace, never a recorded replay. */
-import { practiceMode } from './speed-insights.js?v=0.48.14';
-import { PACKS, DURATIONS } from './speed-engine.js?v=0.40.1';
+import { practiceMode } from './speed-insights.js?v=0.48.15';
+import { PACKS, DURATIONS } from './speed-engine.js?v=0.41.0';
 export function ghostScope(s){return {pack:s.pack,seconds:s.seconds,practiceMode:s.phoneLayout?(s.keyboardAssist?'mobile-assisted':'mobile-exact'):'standard-exact'};}
 export function selectPaceGhost(history,scope){
  if(!scope||!Object.hasOwn(PACKS,scope.pack)||!DURATIONS.includes(scope.seconds)||!['standard-exact','mobile-exact','mobile-assisted'].includes(scope.practiceMode))return null;

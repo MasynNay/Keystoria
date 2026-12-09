@@ -1,3 +1,5 @@
+import { TECHNICAL_PACKS } from '../web/ui/technical-packs.js';
+import { exportSpeedResults, parseSpeedHistoryExport } from '../web/ui/speed-insights.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PACKS, createWordStream, scoreSpeedRun, readSpeedHistory, saveSpeedResult } from '../web/ui/speed-engine.js';
@@ -77,4 +79,44 @@ test('six keyboard packs are distinct from professional and core categories',()=
  assert.match(html,/aria-label="Keyboard practice categories"/);
  assert.match(html,/data-pack="symbols"[^>]*aria-pressed="true"/);
  assert.match(html,/SYMBOLS &amp; PUNCTUATION/);
+});
+
+const specialtyIds=['it-support','network-fundamentals','windows-admin','linux-admin','security-basics','cloud-devops'];
+test('technical specialties preserve category boundaries and have original concept notes',()=>{
+ assert.deepEqual(Object.keys(PACKS).filter(id=>PACKS[id].technical),specialtyIds);
+ for(const id of specialtyIds){
+  const p=TECHNICAL_PACKS[id];
+  // Browser cache-version query strings create distinct ESM instances in Node.
+  // Compare the complete exported content, not object identity across modules.
+  assert.deepEqual(PACKS[id],p);
+  assert.ok(Object.isFrozen(PACKS[id]));
+  assert.ok(Object.isFrozen(PACKS[id].words));
+  assert.ok(Object.isFrozen(PACKS[id].concepts));
+  assert.ok(PACKS[id].concepts.every(Object.isFrozen));
+  assert.ok(!p.professional&&!p.keyboard);
+  assert.ok(p.words.length>=60);
+  assert.equal(new Set(p.words).size,p.words.length);
+  assert.ok(p.words.every(w=>/^[a-z][a-z0-9]*$/.test(w)),id+' valid technical tokens including ext4');
+  assert.equal(p.concepts.length,6);
+  assert.equal(new Set(p.concepts.map(c=>c.term)).size,6);
+  for(const c of p.concepts){assert.ok(p.words.includes(c.term),id+' '+c.term);assert.ok(c.definition.length>20);}
+  const stream=createWordStream(id,700,()=>.73);
+  assert.equal(stream.split(' ').length,700);
+  assert.ok(stream.split(' ').every(w=>p.words.includes(w)));
+  assert.equal(scoreSpeedRun(stream,stream,60).accuracy,100);
+  assert.equal(createWordStream(id,1,()=>0),p.words[0]);
+  assert.equal(createWordStream(id,1,()=>.999),p.words.at(-1));
+  const html=speedTemplate({pack:id,seconds:30,status:'idle',reference:stream,typed:''},()=>'<header>Test</header>');
+  assert.match(html,/aria-label="IT specialty practice categories"/);
+  assert.match(html,new RegExp('data-pack="'+id+'"[^>]*aria-pressed="true"'));
+  assert.match(html,/aria-label="IT concept notes"/);
+  assert.match(html,/not official certification questions/);
+ }
+ assert.equal(createWordStream('__proto__',1,()=>0),PACKS.everyday.words[0]);
+});
+
+test('all specialty results can be exported and imported without altering category identity',()=>{
+ const records=specialtyIds.map(pack=>({pack,seconds:60,wpm:40,accuracy:97,practiceMode:'standard-exact'}));
+ const exported=exportSpeedResults(records,new Date('2026-01-01T00:00:00Z'));
+ assert.deepEqual(parseSpeedHistoryExport(JSON.stringify(exported)),records);
 });
