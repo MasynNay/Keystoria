@@ -674,6 +674,177 @@ STORIES['sunward_observatory'] = {
 STORIES['sunward_observatory']['path'] = tuple(tuple(act) for act in STORIES['sunward_observatory']['path'])
 STORIES['sunward_observatory']['beats'] = {(1,2): 'The reference plates reveal the true heading.', (1,5): 'The shaded service bay opens.', (2,2): 'The original record exposes the altered compass.', (2,5): 'The last crew members reach the meridian relay.'}
 
+# Chapter 28: mountain communications rescue.
+STORIES['stormglass_relay'] = {
+  "title": "THE STORMGLASS RELAY",
+  "subtitle": "A mountain storm has silenced three isolated settlements.",
+  "location": "KELDRIN RANGE // STORMGLASS RIDGE",
+  "story": "Signal keeper Anika and ridge engineer Sol restore an isolated weather relay during an approaching storm. Recover the survey, establish reliable communications and confirm a rescue corridor before interference overwhelms the network.",
+  "attack_title": "RESTORE THE RIDGE NETWORK",
+  "defend_title": "PROTECT THE RELAY",
+  "attack_action": "RECONNECT THE VALLEYS",
+  "defend_action": "STABILIZE THE TRANSMITTERS",
+  "goal": "Restore communications and verify the rescue corridor",
+  "path": [
+    [
+      "locate the silent ridge transmitter",
+      "recover the mountain relay survey",
+      "restore the sheltered power junction",
+      "verify the valley distress signal",
+      "open the emergency relay channel"
+    ],
+    [
+      "align the ridge antenna array",
+      "relay the isolated village reports",
+      "clear the frozen switching mast",
+      "synchronize the backup transmitters",
+      "confirm the rescue corridor",
+      "broadcast the all clear signal"
+    ]
+  ],
+  "notes": [
+    "Locate the ridge transmitter using the last verified survey.",
+    "Recover the survey to identify the remaining relay sites.",
+    "Restore protected power to the ridge network.",
+    "Verify the valley distress signal against independent reports.",
+    "Open a dedicated emergency channel for the settlements.",
+    "Align the antenna array toward the verified receiver.",
+    "Relay the isolated village reports to the response station.",
+    "Clear the frozen switching mast to recover the backup path.",
+    "Synchronize the surviving transmitters to restore redundancy.",
+    "Confirm the corridor with the receiving station before directing crews.",
+    "Broadcast the all-clear only after the network and corridor are verified."
+  ],
+  "defense": [
+    "shield the ridge antenna",
+    "brace the frozen tower",
+    "clear the sheltered intake",
+    "protect the relay survey",
+    "hold the emergency channel",
+    "steady the switching mast",
+    "reject the reflected signal",
+    "reinforce the backup junction",
+    "guard the rescue corridor",
+    "protect the valley broadcast"
+  ],
+  "threats": [
+    "ICE ACCUMULATION",
+    "SIGNAL REFLECTION",
+    "POWER SURGE",
+    "MAST STRAIN",
+    "CHANNEL FADE",
+    "STORM INTERFERENCE"
+  ],
+  "log": [
+    "The ridge antenna vanishes into cloud.",
+    "The valley report arrives in fragments.",
+    "A backup transmitter answers the survey.",
+    "The emergency channel waits for confirmation."
+  ],
+  "crisis_name": "RELAY BLACKOUT",
+  "crisis_phrase": "stabilize the ridge network",
+  "crisis_intro": "A storm-driven blackout threatens the emergency channel. The engineer must stabilize the ridge network.",
+  "switch": "THE RELAY CHANGES HANDS",
+  "win": "EVERY VALLEY CAN ANSWER",
+  "lose": "THE STORM SILENCES THE RIDGE",
+  "chapter": "CHAPTER 28 / THE VOICES BEYOND THE CLOUD",
+  "opening": "Stormglass Ridge connects three isolated settlements to the rescue service. A storm has scattered the transmissions. Signal keeper Anika must verify the reports while engineer Sol protects the relay and restores a dependable rescue channel.",
+  "hacker": "As signal keeper, recover the survey, verify reports and reconnect the settlements.",
+  "defender": "As ridge engineer, protect antennas, power junctions and switching equipment.",
+  "stakes": "If integrity collapses, interference reaches 100, or time expires, the relay fails before the rescue corridor is confirmed.",
+  "stageObjectives": [
+    "Recover the survey and open an emergency channel",
+    "Restore redundant transmitters and confirm the rescue corridor"
+  ],
+  "outro": "All three settlements answer the emergency channel. The verified corridor reaches the rescue station and Stormglass Ridge keeps watch through the storm.",
+  "meter": "SIGNAL INTERFERENCE",
+  "warning_text": "EMERGENCY CHANNEL BREAKING UP",
+  "failure": "The storm silenced the ridge before the rescue corridor was confirmed.",
+  "encounter": "THE FROZEN SWITCHING MAST",
+  "encounter_intro": "The switching mast cannot select the backup transmitter. Choose a recovery plan for the engineer.",
+  "choices": [
+    [
+      "deice",
+      "CLEAR THE SWITCHING MAST",
+      "Reduce interference sharply at the cost of twelve seconds.",
+      "clear the frozen mast",
+      {
+        "meter": -46,
+        "seconds": -12
+      },
+      "The backup channel returns to the relay."
+    ],
+    [
+      "bypass",
+      "ENABLE THE SHELTERED BYPASS",
+      "Restore integrity and reduce interference at a time cost.",
+      "enable the sheltered bypass",
+      {
+        "integrity": 17,
+        "meter": -24,
+        "seconds": -16
+      },
+      "The sheltered bypass carries the emergency traffic."
+    ]
+  ],
+  "fields": [
+    [
+      "RIDGE POWER JUNCTION",
+      "The sheltered power junction is exposed to storm interference.",
+      [
+        [
+          "shield",
+          "SHIELD THE POWER JUNCTION",
+          "Reduce interference; spend eight seconds.",
+          {
+            "meter": -27,
+            "seconds": -8
+          },
+          "The protected junction supplies stable power."
+        ],
+        [
+          "brace",
+          "BRACE THE RIDGE PLATFORM",
+          "Restore integrity but increase interference.",
+          {
+            "integrity": 14,
+            "meter": 8
+          },
+          "The ridge platform withstands the storm."
+        ]
+      ]
+    ],
+    [
+      "BACKUP TRANSMITTERS",
+      "The rescue channel needs a redundant route.",
+      [
+        [
+          "sync",
+          "SYNCHRONIZE THE BACKUP ARRAY",
+          "Reduce interference; spend twelve seconds.",
+          {
+            "meter": -35,
+            "seconds": -12
+          },
+          "The backup array restores redundancy."
+        ],
+        [
+          "relay",
+          "REQUEST THE VALLEY RELAY",
+          "Gain twelve seconds but lose eight integrity.",
+          {
+            "seconds": 12,
+            "integrity": -8
+          },
+          "The valley relay extends the response window."
+        ]
+      ]
+    ]
+  ]
+}
+STORIES['stormglass_relay']['path'] = tuple(tuple(act) for act in STORIES['stormglass_relay']['path'])
+STORIES['stormglass_relay']['beats'] = {(1,2): 'The recovered survey identifies the surviving relay sites.', (1,5): 'The emergency channel opens.', (2,2): 'The isolated settlements are heard and verified.', (2,5): 'The receiving station confirms the rescue corridor.'}
+
 FRONTIER_MISSIONS={};FRONTIER_BRIEFINGS={};FRONTIER_PATHS={};FRONTIER_DESCRIPTIONS={};FRONTIER_RULES={};FRONTIER_FIELDS={}
 for key,s in STORIES.items():
     acts=s['path']
@@ -701,3 +872,5 @@ FRONTIER_RULES['rift_lanterns'].update(initial=23, hack=8, defend=-15, breach=20
 FRONTIER_RULES['tide_archive'].update(initial=23, hack=8, defend=-15, breach=20, pulse=-16, warning=65)
 
 FRONTIER_RULES['sunward_observatory'].update(initial=18, hack=7, defend=-14, breach=22, pulse=-15, warning=62)
+
+FRONTIER_RULES['stormglass_relay'].update(initial=21, hack=7, defend=-16, breach=21, pulse=-17, warning=64)
