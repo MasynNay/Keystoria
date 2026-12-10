@@ -1,3 +1,5 @@
+import {incidentRecord} from './skills-passport.js?v=1';
+import {passportSavePanel} from './passport-save-panel.js?v=1';
 import { INCIDENT_CASES, start, choose, advance, evidenceFor, reviewEvidence, startTimeline, timelineEvents, placeTimeline, incidentDebrief } from './incident-engine.js?v=3';
 import { loadPreferences, applyPreferences } from './preferences.js';
 try { applyPreferences(loadPreferences()); } catch { document.body.dataset.uiTheme='signal'; }
@@ -30,7 +32,7 @@ function render(focus=false){
  const c=INCIDENT_CASES.find(x=>x.id===state.id);const h=heading(c.title);root.append(h,el('p',c.area+' · '+c.impact));
  if(state.done){
   const result=el('section',undefined,'incident-card');result.append(el('h3','Debrief: incident resolved'),el('p',state.firstTry+' of '+c.steps.length+' decisions correct on the first attempt. All stages ultimately resolved.'));
-  result.append(el('p',state.reviewed.length+' of '+(c.steps.length*2)+' evidence cards reviewed. Optional review does not change decision accuracy.')); const list=el('ol');for(const item of state.history){list.append(el('li',item.phase+': '+item.decision+' ('+item.attempts+' attempt'+(item.attempts===1?'':'s')+')'))}result.append(list,button('Retry this incident',()=>{state=start(c.id);timeline=null;render(true)}),button('Choose another incident',()=>{state=null;timeline=null;render(true)}));result.append(button('Download training debrief (.txt)',downloadDebrief));root.append(result,timelinePanel());if(focus)h.focus();return;
+  result.append(el('p',state.reviewed.length+' of '+(c.steps.length*2)+' evidence cards reviewed. Optional review does not change decision accuracy.')); const list=el('ol');for(const item of state.history){list.append(el('li',item.phase+': '+item.decision+' ('+item.attempts+' attempt'+(item.attempts===1?'':'s')+')'))}result.append(list,button('Retry this incident',()=>{state=start(c.id);timeline=null;render(true)}),button('Choose another incident',()=>{state=null;timeline=null;render(true)}));result.append(button('Download training debrief (.txt)',downloadDebrief));root.append(result,timelinePanel(),passportSavePanel(incidentRecord(state)));if(focus)h.focus();return;
  }
  const step=c.steps[state.step];const stage=heading('Stage '+(state.step+1)+' of '+c.steps.length+' · '+step[0]);
  const card=el('section',undefined,'incident-card');card.append(stage,el('p',step[1]),el('h3',step[2]));
