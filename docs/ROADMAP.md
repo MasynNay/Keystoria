@@ -1,3 +1,9 @@
+## Expedition 28 — The Stormglass Relay (development)
+
+Original two-act alpine communications rescue, eleven objectives, interference tuning (21 initial, +7 objective, -16 defense, +21 breach, warning 64), crisis, tactical recovery and field decisions. Anika and Sol verify reports, restore redundant channels and confirm the rescue corridor. Original scene progression, story dialogue, solo/co-op tests and mastery integration. Preserve all preceding artwork; full CI pending.
+
+Final expedition proposals: 29 botanical sanctuary with ecological life-support restoration; 30 multi-world rescue finale with a coherent shared narrative. After the 30-mission milestone: audit all campaign identifiers and scene continuity; add a spoiler-safe field journal with earned scene replay; optional tactical practice without timers; local multiplayer reconnect drills; performance budgets for mobile typing and scene animation; keyboard and reduced-motion audits across all 15 themes. These are proposals, not completed features. Keep the 1.0 gate explicit and avoid marketing a hosted story mode until a server is actually available.
+
 ## Expedition 27 — The Sunward Observatory (development)
 
 Original two-act walking-observatory rescue, eleven objectives, thermal-load tuning (18 initial, +7 objective, -14 defense, +22 breach, warning 62), crisis, two tactical choices and two field decision sets. Original desert scene progression and cast. Solo/co-op, authority, timeout, thermal failure and tradeoff tests required. Preserve existing worlds; full CI pending.
