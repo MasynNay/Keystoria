@@ -1,3 +1,15 @@
+## Expedition 29 — The Verdant Sanctuary (development)
+
+Original two-act ecological life-support rescue, eleven objectives, habitat imbalance (22 initial, +7 objective, -15 defense, +21 breach, warning 63), crisis, two recovery choices and two field decision sets. Neri and Vale restore circulation and preserve the living collection. Original botanical scenes and dialogue, solo/co-op regression and mastery integration. Full CI pending.
+
+### Expedition 30 and 1.0 acceptance gates
+
+- Finale: connect the rescue themes of Expeditions 25–29 with an original shared emergency, no mandatory unlock, coherent 11-objective progression, a new setting and meaningful two-role coordination; avoid implying that previous victories are required.
+- Campaign audit: 30 unique matching server/client IDs, consecutive operation numbers, valid objectives, 90 distinct difficulty mastery slots, scene/briefing coverage and no changes to prior render output without review.
+- Reliability: full engine suite, browser/mobile regression, reconnect and authority tests, lyric recovery, theme validation, local packaging smoke tests; require actual green CI before merging.
+- Human QA: real-device typing latency, keyboard-only navigation, screen-reader and reduced-motion review, solo and co-op manual playthroughs. Track unresolved results instead of declaring a 1.0 release early.
+- After 1.0 candidates: optional weekly offline challenge seed, accessible mission practice lab, branching story prototype, competency review decks with local-only progress and user-controlled export. Keep all existing modes and artwork intact.
+
 ## Expedition 28 — The Stormglass Relay (development)
 
 Original two-act alpine communications rescue, eleven objectives, interference tuning (21 initial, +7 objective, -16 defense, +21 breach, warning 64), crisis, tactical recovery and field decisions. Anika and Sol verify reports, restore redundant channels and confirm the rescue corridor. Original scene progression, story dialogue, solo/co-op tests and mastery integration. Preserve all preceding artwork; full CI pending.
