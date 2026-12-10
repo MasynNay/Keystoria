@@ -503,6 +503,177 @@ STORIES['tide_archive'] = {
 STORIES['tide_archive']['path'] = tuple(tuple(act) for act in STORIES['tide_archive']['path'])
 STORIES['tide_archive']['beats'] = {(1,2): 'The recovered schematics reveal a sealed evacuation route.', (1,5): 'The refuge chamber opens.', (2,2): 'The original evacuation order exposes the deliberate closure.', (2,5): 'The final caretaker approaches daylight.'}
 
+# Chapter 27: walking desert observatory rescue.
+STORIES['sunward_observatory'] = {
+  "title": "THE SUNWARD OBSERVATORY",
+  "subtitle": "A walking observatory is losing its way in the glass dunes.",
+  "location": "SAHRI EXPANSE // MERIDIAN WALKER",
+  "story": "Navigator Luma and mechanic Tarek discover a misaligned star compass. Recover its reference plates, protect the cooling system and guide the crew to a shaded relay before desert heat overwhelms the walker.",
+  "attack_title": "RESTORE THE MERIDIAN COMPASS",
+  "defend_title": "PROTECT THE WALKER",
+  "attack_action": "CHART THE SHADED ROUTE",
+  "defend_action": "STABILIZE THE COOLING SYSTEM",
+  "goal": "Restore navigation and escort the observatory to the shaded relay",
+  "path": [
+    [
+      "trace the missing meridian signal",
+      "recover the celestial reference plates",
+      "restore the western cooling loop",
+      "compare the compass alignment",
+      "open the shaded service bay"
+    ],
+    [
+      "guide the walker past the glass dunes",
+      "reveal the altered navigation record",
+      "release the seized tracking mount",
+      "synchronize the remaining radiators",
+      "escort the crew into the relay",
+      "activate the meridian beacon"
+    ]
+  ],
+  "notes": [
+    "Locate the surviving reference signal beyond the glare.",
+    "Recover the plates establishing the true alignment.",
+    "Restore the western cooling loop before the next heat wave.",
+    "Compare the measured heading against the original plates.",
+    "Open the shaded service bay so the crew can work safely.",
+    "Guide the walker along the verified route between the dunes.",
+    "Expose the altered navigation record.",
+    "Release the seized mount to restore the sky compass.",
+    "Synchronize the radiators so heat escapes evenly.",
+    "Escort the remaining crew through the shaded relay entrance.",
+    "Activate the beacon once the crew reaches safety."
+  ],
+  "defense": [
+    "shade the western radiator",
+    "steady the walker platform",
+    "clear the cooling intake",
+    "protect the reference plates",
+    "hold the shaded service bay",
+    "brace the tracking mount",
+    "reject the false meridian signal",
+    "shield the glass dune crossing",
+    "guard the relay entrance",
+    "protect the meridian beacon"
+  ],
+  "threats": [
+    "THERMAL SURGE",
+    "GLASS DUST",
+    "RADIATOR STRAIN",
+    "TRACKING DRIFT",
+    "COOLANT LOSS",
+    "FALSE MERIDIAN"
+  ],
+  "log": [
+    "Heat shimmers above the walking observatory.",
+    "The plates disagree with the compass.",
+    "The service bay waits in shadow.",
+    "The meridian relay remains dark."
+  ],
+  "crisis_name": "THERMAL CASCADE",
+  "crisis_phrase": "stabilize the walker cooling",
+  "crisis_intro": "A thermal cascade spreads through the walker. The mechanic must stabilize the walker cooling.",
+  "switch": "THE COMPASS CHANGES HANDS",
+  "win": "THE MERIDIAN SHINES AGAIN",
+  "lose": "THE DESERT HALTS THE WALKER",
+  "chapter": "CHAPTER 27 / THE STAR BEYOND THE SAND",
+  "opening": "The Meridian Walker carries Sahri's last working star atlas across glass dunes. Luma finds the compass pointing away from shelter. Tarek must keep the cooling system alive while Luma restores the true heading.",
+  "hacker": "As navigator, recover the reference plates, expose the altered heading and guide the observatory to shelter.",
+  "defender": "As mechanic, protect the walker and cooling loops against the heat.",
+  "stakes": "If integrity collapses, thermal load reaches 100, or time expires, the observatory halts before the crew reaches the relay.",
+  "stageObjectives": [
+    "Recover the reference plates and open the shaded bay",
+    "Restore the compass and reach the meridian relay"
+  ],
+  "outro": "The walker rests beneath the relay canopy. The recovered atlas is safe and the beacon guides future travelers through the dunes.",
+  "meter": "THERMAL LOAD",
+  "warning_text": "COOLING SYSTEM UNDER STRAIN",
+  "failure": "The desert heat halted the walker before it reached the relay.",
+  "encounter": "THE SEIZED TRACKING MOUNT",
+  "encounter_intro": "The sky compass cannot turn. Choose the mechanic's recovery plan.",
+  "choices": [
+    [
+      "cool",
+      "COOL THE TRACKING MOUNT",
+      "Reduce thermal load sharply at the cost of eleven seconds.",
+      "cool the seized tracking mount",
+      {
+        "meter": -42,
+        "seconds": -11
+      },
+      "The mount turns freely and the compass reacquires the true heading."
+    ],
+    [
+      "brace",
+      "BRACE THE OBSERVATORY PLATFORM",
+      "Restore integrity and reduce heat at a time cost.",
+      "brace the observatory platform",
+      {
+        "integrity": 18,
+        "meter": -23,
+        "seconds": -15
+      },
+      "The walker steadies beneath its protective canopy."
+    ]
+  ],
+  "fields": [
+    [
+      "WESTERN COOLING LOOP",
+      "The western radiator is struggling in the glare.",
+      [
+        [
+          "shade",
+          "DEPLOY THE RADIATOR SHADE",
+          "Reduce thermal load; spend nine seconds.",
+          {
+            "meter": -30,
+            "seconds": -9
+          },
+          "The radiator cools beneath the shade."
+        ],
+        [
+          "repair",
+          "REINFORCE THE WALKER PLATFORM",
+          "Restore integrity but increase thermal load.",
+          {
+            "integrity": 16,
+            "meter": 9
+          },
+          "The platform holds as heat builds."
+        ]
+      ]
+    ],
+    [
+      "MERIDIAN APPROACH",
+      "The relay canopy is visible beyond the last dune.",
+      [
+        [
+          "flush",
+          "FLUSH THE COOLING LOOP",
+          "Reduce thermal load; spend thirteen seconds.",
+          {
+            "meter": -38,
+            "seconds": -13
+          },
+          "The cooling loop stabilizes."
+        ],
+        [
+          "guide",
+          "CALL THE RELAY GUIDES",
+          "Gain ten seconds but lose eight integrity.",
+          {
+            "seconds": 10,
+            "integrity": -8
+          },
+          "The relay guides mark the last sheltered route."
+        ]
+      ]
+    ]
+  ]
+}
+STORIES['sunward_observatory']['path'] = tuple(tuple(act) for act in STORIES['sunward_observatory']['path'])
+STORIES['sunward_observatory']['beats'] = {(1,2): 'The reference plates reveal the true heading.', (1,5): 'The shaded service bay opens.', (2,2): 'The original record exposes the altered compass.', (2,5): 'The last crew members reach the meridian relay.'}
+
 FRONTIER_MISSIONS={};FRONTIER_BRIEFINGS={};FRONTIER_PATHS={};FRONTIER_DESCRIPTIONS={};FRONTIER_RULES={};FRONTIER_FIELDS={}
 for key,s in STORIES.items():
     acts=s['path']
@@ -528,3 +699,5 @@ for key,s in STORIES.items():
 FRONTIER_RULES['rift_lanterns'].update(initial=23, hack=8, defend=-15, breach=20, pulse=-16, warning=65)
 
 FRONTIER_RULES['tide_archive'].update(initial=23, hack=8, defend=-15, breach=20, pulse=-16, warning=65)
+
+FRONTIER_RULES['sunward_observatory'].update(initial=18, hack=7, defend=-14, breach=22, pulse=-15, warning=62)
