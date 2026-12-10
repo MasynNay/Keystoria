@@ -332,6 +332,177 @@ STORIES['rift_lanterns'] = {
 STORIES['rift_lanterns']['path'] = tuple(tuple(act) for act in STORIES['rift_lanterns']['path'])
 STORIES['rift_lanterns']['beats'] = {(1,2): 'The recovered survey shows the convoy was following a counterfeit route.', (1,5): 'The sheltered dock opens and the first gondola turns toward safety.', (2,2): 'The original chart exposes the forged crossing.', (2,5): 'All remaining lanterns shine and the last gondola reaches shelter.'}
 
+# Chapter 26: original submerged archive rescue.
+STORIES['tide_archive'] = {
+  "title": "THE TIDAL ARCHIVE",
+  "subtitle": "An underwater library is running out of air.",
+  "location": "NERIS BASIN // ARCHIVE SEVEN",
+  "story": "Archivist Mara and diver Ren discover that the evacuation channel has been deliberately sealed. Recover the living archive, open the pressure locks and guide the remaining caretakers to the surface before the rising water reaches the final vault.",
+  "attack_title": "RECOVER THE LIVING ARCHIVE",
+  "defend_title": "HOLD THE PRESSURE SEALS",
+  "attack_action": "RESTORE THE EVACUATION ROUTE",
+  "defend_action": "PROTECT THE ARCHIVE",
+  "goal": "Recover the archive and evacuate its caretakers",
+  "path": [
+    [
+      "trace the flooded access corridor",
+      "recover the pressure schematics",
+      "restore the eastern airlock",
+      "compare the evacuation records",
+      "open the refuge chamber"
+    ],
+    [
+      "escort the first archive capsule",
+      "reveal the sealed evacuation order",
+      "release the jammed pressure gate",
+      "synchronize the refuge pumps",
+      "guide the final caretaker upward",
+      "activate the surface recovery beacon"
+    ]
+  ],
+  "notes": [
+    "Trace the flooded corridor to locate intact access points.",
+    "Recover the schematics showing the pressure isolation system.",
+    "Restore the eastern airlock so caretakers can reach refuge.",
+    "Compare evacuation records to identify the deliberate closure.",
+    "Open the refuge chamber before the next surge.",
+    "Escort the first archive capsule into the ascent channel.",
+    "Expose the original order that sealed the evacuation path.",
+    "Release the jammed pressure gate to restore the route.",
+    "Synchronize pumps to hold the remaining air pockets.",
+    "Guide the final caretaker through the verified ascent channel.",
+    "Signal the recovery crew once everyone is safe."
+  ],
+  "defense": [
+    "brace the eastern pressure seal",
+    "shield the archive capsule",
+    "clear the flooded intake",
+    "protect the evacuation records",
+    "hold the refuge chamber",
+    "steady the ascent cable",
+    "reject the false depth signal",
+    "reinforce the pressure bulkhead",
+    "guard the final caretaker",
+    "protect the recovery beacon"
+  ],
+  "threats": [
+    "PRESSURE SURGE",
+    "SEAL FRACTURE",
+    "INTAKE BLOCKAGE",
+    "CAPSULE DRIFT",
+    "AIR POCKET LOSS",
+    "FALSE DEPTH SIGNAL"
+  ],
+  "log": [
+    "A pressure warning echoes through the vault.",
+    "The original records contradict the sealed channel.",
+    "A capsule waits in the refuge chamber.",
+    "The surface beacon remains dark."
+  ],
+  "crisis_name": "PRESSURE CASCADE",
+  "crisis_phrase": "stabilize the archive pressure",
+  "crisis_intro": "A pressure cascade threatens the refuge chamber. The diver must stabilize the archive pressure.",
+  "switch": "THE ARCHIVE CHANGES HANDS",
+  "win": "THE ARCHIVE REACHES DAYLIGHT",
+  "lose": "THE TIDE SEALS THE ARCHIVE",
+  "chapter": "CHAPTER 26 / THE MEMORY BENEATH THE TIDE",
+  "opening": "Neris Basin preserves the memories of a submerged city. Archivist Mara finds an evacuation record that contradicts the locked ascent channel. Diver Ren must hold the seals while Mara recovers the archive and evacuates its caretakers.",
+  "hacker": "As archivist, recover the schematics, expose the sealed order and guide the evacuation.",
+  "defender": "As diver, shield the refuge, capsules and pressure locks from incoming surges.",
+  "stakes": "If integrity collapses, water pressure reaches 100, or time expires, the archive seals before evacuation is complete.",
+  "stageObjectives": [
+    "Recover the schematics and open the refuge chamber",
+    "Expose the sealed order and evacuate the archive"
+  ],
+  "outro": "The final caretaker reaches daylight. The recovered records reveal why the evacuation channel was sealed, and the archive lives on.",
+  "meter": "WATER PRESSURE",
+  "warning_text": "PRESSURE SEALS UNDER STRAIN",
+  "failure": "The archive sealed before the last caretaker reached daylight.",
+  "encounter": "THE JAMMED PRESSURE GATE",
+  "encounter_intro": "A jammed gate blocks ascent. Choose the diver's recovery plan.",
+  "choices": [
+    [
+      "vent",
+      "VENT THE PRESSURE GATE",
+      "Reduce pressure sharply at the cost of ten seconds.",
+      "vent the jammed pressure gate",
+      {
+        "meter": -44,
+        "seconds": -10
+      },
+      "The gate opens and the ascent channel clears."
+    ],
+    [
+      "brace",
+      "BRACE THE REFUGE CHAMBER",
+      "Restore integrity and reduce pressure at a time cost.",
+      "brace the refuge chamber",
+      {
+        "integrity": 16,
+        "meter": -22,
+        "seconds": -14
+      },
+      "The refuge holds and caretakers prepare to ascend."
+    ]
+  ],
+  "fields": [
+    [
+      "EASTERN AIRLOCK",
+      "Pressure rises around the refuge access.",
+      [
+        [
+          "seal",
+          "RESTORE THE AIRLOCK SEAL",
+          "Reduce pressure; spend eight seconds.",
+          {
+            "meter": -28,
+            "seconds": -8
+          },
+          "The eastern airlock holds."
+        ],
+        [
+          "pump",
+          "REINFORCE THE REFUGE PUMP",
+          "Restore integrity but increase pressure.",
+          {
+            "integrity": 15,
+            "meter": 10
+          },
+          "The refuge pump holds against the tide."
+        ]
+      ]
+    ],
+    [
+      "FINAL ASCENT",
+      "The final caretaker needs an open route.",
+      [
+        [
+          "purge",
+          "PURGE THE ASCENT CHANNEL",
+          "Reduce pressure; spend twelve seconds.",
+          {
+            "meter": -36,
+            "seconds": -12
+          },
+          "The channel clears."
+        ],
+        [
+          "relay",
+          "SEND THE RECOVERY RELAY",
+          "Gain twelve seconds but lose nine integrity.",
+          {
+            "seconds": 12,
+            "integrity": -9
+          },
+          "The surface crew illuminates the ascent route."
+        ]
+      ]
+    ]
+  ]
+}
+STORIES['tide_archive']['path'] = tuple(tuple(act) for act in STORIES['tide_archive']['path'])
+STORIES['tide_archive']['beats'] = {(1,2): 'The recovered schematics reveal a sealed evacuation route.', (1,5): 'The refuge chamber opens.', (2,2): 'The original evacuation order exposes the deliberate closure.', (2,5): 'The final caretaker approaches daylight.'}
+
 FRONTIER_MISSIONS={};FRONTIER_BRIEFINGS={};FRONTIER_PATHS={};FRONTIER_DESCRIPTIONS={};FRONTIER_RULES={};FRONTIER_FIELDS={}
 for key,s in STORIES.items():
     acts=s['path']
@@ -355,3 +526,5 @@ for key,s in STORIES.items():
     FRONTIER_FIELDS[key]=tuple({'heading':heading,'context':context,'options':tuple({'id':ident,'label':label,'benefit':benefit,'effects':effects,'outcome':outcome} for ident,label,benefit,effects,outcome in options)} for heading,context,options in s['fields'])
 
 FRONTIER_RULES['rift_lanterns'].update(initial=23, hack=8, defend=-15, breach=20, pulse=-16, warning=65)
+
+FRONTIER_RULES['tide_archive'].update(initial=23, hack=8, defend=-15, breach=20, pulse=-16, warning=65)

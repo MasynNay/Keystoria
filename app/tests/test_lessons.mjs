@@ -253,14 +253,14 @@ test('unified player dossier reads existing bounded histories without writes or 
  }
  });
 
- test('campaign atlas covers all 25 worlds and migrates legacy wins without inventing progress',()=>{
+ test('campaign atlas covers all 26 worlds and migrates legacy wins without inventing progress',()=>{
  const map=new Map([['panic.career.v1',JSON.stringify({runs:3,wins:2,best:100,worlds:['station','inkbound','unknown']})]]);
  const storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v))};
  let c=readCareer(storage);
  assert.deepEqual(c.completedMissions,['station','inkbound']);
  assert.deepEqual(c.worlds,['station']);
- assert.equal(CAMPAIGN_IDS.length,25);
- assert.equal(new Set(CAMPAIGN_IDS).size,25);
+ assert.equal(CAMPAIGN_IDS.length,26);
+ assert.equal(new Set(CAMPAIGN_IDS).size,26);
  assert.equal(campaignSummary(c).next,'hollow');
  for(let i=0;i<26;i++){
   recordResult({phase:'won',runId:'atlas-'+i,mission:i===0?'aurora_arc':'hollow',difficulty:'normal',players:[],finalScore:1},storage);
@@ -272,7 +272,7 @@ test('unified player dossier reads existing bounded histories without writes or 
  recordResult({phase:'lost',runId:'lost',mission:'outbreak',difficulty:'normal',players:[],finalScore:1},storage);
  assert.equal(readCareer(storage).completedMissions.includes('outbreak'),false);
  const full=campaignSummary({completedMissions:CAMPAIGN_IDS});
- assert.equal(full.next,null);assert.deepEqual(full.groups.map(g=>g.completed),[6,6,6,6,1]);
+ assert.equal(full.next,null);assert.deepEqual(full.groups.map(g=>g.completed),[6,6,6,6,2]);
  assert.match(campaignAtlasTemplate({career:c,browserEdition:true}),/local Python edition/);
  assert.doesNotMatch(campaignAtlasTemplate({career:c,browserEdition:true}),/data-action="campaign-select"/);
  });
@@ -290,7 +290,7 @@ test('unified player dossier reads existing bounded histories without writes or 
  for(let i=0;i<25;i++)submit('extra-'+i,'hollow','standard','B');
  const m=masterySummary(readCareer(storage));
  assert.equal(m.mastery.station.story,'S');assert.equal(m.mastery.station.standard,'A');assert.equal(m.mastery.station.overdrive,'B');
- assert.equal(m.mastery.hollow.overdrive,undefined);assert.equal(m.cleared,4);assert.equal(m.total,75);assert.equal(m.mastered,1);assert.equal(m.sGrades,1);
+ assert.equal(m.mastery.hollow.overdrive,undefined);assert.equal(m.cleared,4);assert.equal(m.total,78);assert.equal(m.mastered,1);assert.equal(m.sGrades,1);
  assert.deepEqual(mergeMastery({station:{story:'F',standard:'S',fake:'S'},unknown:{story:'S'}}),{station:{standard:'S'}});
  assert.deepEqual(masteryFromRuns([{won:true,mission:'station',difficulty:'story'}]),{station:{story:'cleared'}});
  assert.deepEqual(masteryFromRuns([{won:true,mission:'station',difficulty:'normal',grade:'S'}]),{});
@@ -384,4 +384,16 @@ test('cinematic replay exposes an announced status and only enables reached-scen
  assert.match(start,/data-frontier-world="rift_lanterns"/);
  assert.notEqual(start,end);
  assert.match(currentShot(room,10).dialogue,/shelter beacon/i);
+ });
+
+ test('Tidal Archive includes twelve evolving underwater frames, original dialogue and campaign placement',()=>{
+ assert.equal(CAMPAIGN_IDS.at(-1),'tide_archive');
+ assert.equal(SCENE_BEATS.tide_archive.length,12);
+ assert.equal(new Set(SCENE_BEATS.tide_archive.map(b=>b[0])).size,12);
+ const room={mission:'tide_archive'};
+ const frames=Array.from({length:12},(_,step)=>renderFrontierScene(room,step,false));
+ assert.equal(new Set(frames).size,12);
+ assert.ok(frames.every(frame=>frame.includes('data-frontier-world="tide_archive"')));
+ assert.match(currentShot(room,10).dialogue,/surface recovery beacon/i);
+ assert.equal(campaignSummary({completedMissions:CAMPAIGN_IDS.slice(0,-1)}).next,'tide_archive');
  });

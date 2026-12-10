@@ -1,3 +1,9 @@
+## Expedition 26 — The Tidal Archive (development)
+
+Original two-act submerged archive rescue, eleven objectives, pressure meter, crisis, two tactical choices and two field decision sets. Server tests cover solo and co-op across difficulties, role exchange, authority, timeout and pressure failure. Client art, dialogue, gallery and atlas must ship together. Preserve all existing maps. Full validation pending.
+
+Future expeditions: 27 — a moving desert observatory; 28 — a mountain weather relay; 29 — a lost botanical sanctuary; 30 — a multi-world rescue finale. Each requires original authored visuals, distinct mechanics, deterministic win/loss coverage and accessible presentation. These are proposals, not released missions.
+
 
 ## Skills Passport (development)
 

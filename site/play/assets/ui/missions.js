@@ -83,3 +83,5 @@ Object.assign(MISSIONS, {
 });
 
 Object.assign(MISSIONS,{rift_lanterns:{"name":"LANTERNS OF THE RIFT","tag":"FANTASY / CANYON RESCUE","sub":"Recover the true chart and guide a stranded gondola convoy to safety.","no":"25","danger":"CRYSTAL CROSSING UNSTABLE","roleA":"CARTOGRAPHER","roleB":"RIFT WARDEN","art":"rift_lanterns","quote":"Not every light leads home."}});
+
+Object.assign(MISSIONS,{tide_archive:{name:"THE TIDAL ARCHIVE",tag:"SCI-FI / SUBMERGED RESCUE",sub:"Recover a living archive and evacuate its caretakers before the pressure seals collapse.",no:"26",danger:"PRESSURE SEALS UNDER STRAIN",roleA:"ARCHIVIST",roleB:"DIVER",art:"tide_archive",quote:"The sea can swallow a city, but not its memory."}});
