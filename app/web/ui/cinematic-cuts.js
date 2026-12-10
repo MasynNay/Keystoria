@@ -9,6 +9,7 @@ import { currentShot } from './cinematic-storyboards.js';
 import { safe } from './helpers.js';
 
 const palettes = {
+  tide_archive:['#9cf4ed','#3d9ab9'],
   rift_lanterns:['#c0ffcf','#5ea9a0'],
   station: ['#97f8d0','#4b94cf'], hollow: ['#f5c6e7','#9670bd'],
   outbreak: ['#b6ffc3','#419f83'], casefile: ['#f9d79e','#c17b75'],
@@ -329,3 +330,5 @@ Object.assign(palettes, {"clockfall": ["#7ff2eb", "#347e9b"], "nightmarket": ["#
 Object.assign(CLUES, {"clockfall": "THE AI ORDERED THE REWIND", "nightmarket": "THE NAMES WERE STOLEN", "emberwing": "THE SKYGUARD TOOK THE EGGS", "deepvault": "THE GOVERNOR HID THE COLLAPSE", "aurora_arc": "THE AURORA IS ALIVE", "inkbound": "THE SCRIBE FORGED THE THRONE"});
 
 CLUES.rift_lanterns="THE ORIGINAL CHART WAS ALTERED";
+
+CLUES.tide_archive="THE EVACUATION ORDER WAS SEALED";

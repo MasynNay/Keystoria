@@ -8,6 +8,7 @@ import { currentShot } from './cinematic-storyboards.js';
 import { safe } from './helpers.js';
 
 const THEMES = {
+  tide_archive:['#9cf4ed','#3d9ab9'],
   rift_lanterns:['#c0ffcf','#5ea9a0'],
   station: ['#b5ffe7','#68bddd'], hollow: ['#dec7ff','#b989f0'],
   outbreak: ['#c1ffd0','#7de6b8'], casefile: ['#ffe4ad','#f3b77b'],
@@ -79,6 +80,7 @@ function cueMode(room, shot) {
 }
 
 const scenes = {
+  tide_archive:(step,c)=>`<path d="M50 205h310M195 205V56m28 149V56" stroke="${c}" opacity=".55" stroke-width="3" fill="none"/><g transform="translate(209 ${196-Math.min(11,step)*11})"><rect x="-23" y="-30" width="46" height="60" rx="19" fill="#16405a" stroke="${c}" stroke-width="3"/>${blink(0,-5,c,8)}<path d="M-14 17h28" stroke="${c}" stroke-width="3"/></g>${signalWaves(320,100,c)}${runner(330,204,c)}`,
   rift_lanterns: (step,c)=>`<path d="M30 110Q200 160 385 110" stroke="${c}" stroke-width="3" fill="none"/><g transform="translate(${70+step*22} 150)"><path d="M0 -30V0M-18 0h36l-5 20h-26Z" fill="#35545a" stroke="${c}" stroke-width="3"/>${blink(0,10,c,5)}</g>${signalWaves(350,105,c)}${runner(330,204,c)}`,
   station: (step, color) => `${line('M40 184h260m-260 -14h260',color,2,'act-conduit')}<g class="act-slide"><path d="M69 150 111 122h110l41 28-41 20H111Z" fill="#517a8e" stroke="${color}" stroke-width="3"/><path d="M111 122h110l-18-17h-72Z" fill="#1d3446"/>${blink(241,149,color,7)}<path class="act-engine" d="M94 154l-60 15 62 3Z" fill="#b9ebff"/></g>${signalWaves(265,136,color)}${runner(311,194,color)}`,
   hollow: (step,color) => `<g class="act-ghost"><path d="M85 191v-65q0-30 28-34t28 34v65l-14-13-13 12-16-12Z" fill="#b5a1e4" opacity=".65"/>${blink(104,132,'#211e39',4)}${blink(123,132,'#211e39',4)}</g><circle cx="253" cy="157" r="46" fill="none" stroke="${color}" opacity=".4" stroke-width="3" class="act-ritual"/><path class="act-trace" d="M253 110 294 183h-82Z" fill="none" stroke="${color}" stroke-width="5"/>${line('M193 215Q227 202 253 215T324 215',color,3,'act-conduit')}${runner(326,208,color)}`,
