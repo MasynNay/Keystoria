@@ -87,3 +87,5 @@ Object.assign(MISSIONS,{rift_lanterns:{"name":"LANTERNS OF THE RIFT","tag":"FANT
 Object.assign(MISSIONS,{tide_archive:{name:"THE TIDAL ARCHIVE",tag:"SCI-FI / SUBMERGED RESCUE",sub:"Recover a living archive and evacuate its caretakers before the pressure seals collapse.",no:"26",danger:"PRESSURE SEALS UNDER STRAIN",roleA:"ARCHIVIST",roleB:"DIVER",art:"tide_archive",quote:"The sea can swallow a city, but not its memory."}});
 
 Object.assign(MISSIONS,{sunward_observatory:{name:"THE SUNWARD OBSERVATORY",tag:"SCI-FI / DESERT RESCUE",sub:"Restore a walking observatory's star compass and guide its crew to shelter.",no:"27",danger:"COOLING SYSTEM UNDER STRAIN",roleA:"NAVIGATOR",roleB:"MECHANIC",art:"sunward_observatory",quote:"Even in the glare, the stars remember the way."}});
+
+Object.assign(MISSIONS,{stormglass_relay:{name:"THE STORMGLASS RELAY",tag:"SCI-FI / ALPINE RESCUE",sub:"Restore the mountain communications network and verify a rescue corridor through the storm.",no:"28",danger:"EMERGENCY CHANNEL BREAKING UP",roleA:"SIGNAL KEEPER",roleB:"RIDGE ENGINEER",art:"stormglass_relay",quote:"No valley should disappear into silence."}});

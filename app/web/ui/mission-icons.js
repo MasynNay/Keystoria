@@ -5,6 +5,7 @@
  * identity without loading external icon fonts or image services.
  */
 const MARKS = {
+  stormglass_relay: `<path d="M5 54l15-20 8 10 13-30 18 40M30 54h23M41 14V7m-9 9q9-10 18 0m-24-6q15-15 30 0M41 23v23m-7-9h14"/><path d="M5 59h54"/>`,
   sunward_observatory: `<path d="M12 42h40M18 42l-6 14m34-14 6 14M24 42l-4 14m20-14 4 14M14 28h36v14H14Z M24 28v-8h16v8M32 20V8m-9 0 9 8 9-8"/><circle cx="32" cy="7" r="3"/><path d="M6 60h52"/>`,
   tide_archive: `<path d="M12 14h40v29H12Z M18 20h12v17H18Zm16 0h12v17H34Z M32 43v10m-14 0h28"/><path d="M6 57q7-7 14 0t14 0 14 0 10 0M8 8h48"/>`,
   rift_lanterns: `<path d="M8 20Q32 32 56 20M8 27Q32 39 56 27M16 24v8m16-4v12m16-16v8"/><path d="M10 35h12v14H10Zm16 9h12v13H26Zm16-9h12v14H42Z"/><path d="M32 5l5 8-5 8-5-8Z"/>`,
