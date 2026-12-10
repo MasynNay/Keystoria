@@ -5,6 +5,7 @@
  * identity without loading external icon fonts or image services.
  */
 const MARKS = {
+  sunward_observatory: `<path d="M12 42h40M18 42l-6 14m34-14 6 14M24 42l-4 14m20-14 4 14M14 28h36v14H14Z M24 28v-8h16v8M32 20V8m-9 0 9 8 9-8"/><circle cx="32" cy="7" r="3"/><path d="M6 60h52"/>`,
   tide_archive: `<path d="M12 14h40v29H12Z M18 20h12v17H18Zm16 0h12v17H34Z M32 43v10m-14 0h28"/><path d="M6 57q7-7 14 0t14 0 14 0 10 0M8 8h48"/>`,
   rift_lanterns: `<path d="M8 20Q32 32 56 20M8 27Q32 39 56 27M16 24v8m16-4v12m16-16v8"/><path d="M10 35h12v14H10Zm16 9h12v13H26Zm16-9h12v14H42Z"/><path d="M32 5l5 8-5 8-5-8Z"/>`,
   station: `<ellipse cx="32" cy="32" rx="27" ry="12" transform="rotate(-34 32 32)"/><path d="m19 37 13-17 13 17-13 10Z"/><path d="M32 20v-8m0 35v7M19 37l-8 5M45 37l8 5"/>`,
