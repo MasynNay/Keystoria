@@ -1,3 +1,9 @@
+## Expedition 27 — The Sunward Observatory (development)
+
+Original two-act walking-observatory rescue, eleven objectives, thermal-load tuning (18 initial, +7 objective, -14 defense, +22 breach, warning 62), crisis, two tactical choices and two field decision sets. Original desert scene progression and cast. Solo/co-op, authority, timeout, thermal failure and tradeoff tests required. Preserve existing worlds; full CI pending.
+
+Next original campaign proposals: Expedition 28 mountain relay with signal preservation; 29 botanical sanctuary with life-support recovery; 30 multi-world finale with meaningful optional recap. Post-30 candidates: spoiler-free chapter recaps, mission-specific accessible difficulty previews, replayable alternate tactical routes with validated outcomes, and a campaign integrity audit that checks every scene, objective and mastery record before 1.0. No locked progression or replacement of existing art.
+
 ## Expedition 26 — The Tidal Archive (development)
 
 Original two-act submerged archive rescue, eleven objectives, pressure meter, crisis, two tactical choices and two field decision sets. Server tests cover solo and co-op across difficulties, role exchange, authority, timeout and pressure failure. Client art, dialogue, gallery and atlas must ship together. Preserve all existing maps. Full validation pending.

@@ -9,6 +9,7 @@ import { currentShot } from './cinematic-storyboards.js';
 import { safe } from './helpers.js';
 
 const palettes = {
+  sunward_observatory:['#ffe2a2','#ca8548'],
   tide_archive:['#9cf4ed','#3d9ab9'],
   rift_lanterns:['#c0ffcf','#5ea9a0'],
   station: ['#97f8d0','#4b94cf'], hollow: ['#f5c6e7','#9670bd'],
@@ -332,3 +333,5 @@ Object.assign(CLUES, {"clockfall": "THE AI ORDERED THE REWIND", "nightmarket": "
 CLUES.rift_lanterns="THE ORIGINAL CHART WAS ALTERED";
 
 CLUES.tide_archive="THE EVACUATION ORDER WAS SEALED";
+
+CLUES.sunward_observatory="THE MERIDIAN HEADING WAS ALTERED";

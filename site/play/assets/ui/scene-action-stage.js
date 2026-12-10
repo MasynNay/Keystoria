@@ -8,6 +8,7 @@ import { currentShot } from './cinematic-storyboards.js';
 import { safe } from './helpers.js';
 
 const THEMES = {
+  sunward_observatory:['#ffe2a2','#ca8548'],
   tide_archive:['#9cf4ed','#3d9ab9'],
   rift_lanterns:['#c0ffcf','#5ea9a0'],
   station: ['#b5ffe7','#68bddd'], hollow: ['#dec7ff','#b989f0'],
@@ -80,6 +81,7 @@ function cueMode(room, shot) {
 }
 
 const scenes = {
+  sunward_observatory:(step,c)=>`<path d="M20 221Q190 164 400 221" stroke="${c}" opacity=".45" stroke-width="3" fill="none"/><g transform="translate(${50+Math.min(11,step)*20} 151)"><path d="M-23 20l-13 35h13l15-35M20 20l15 35h13L34 20" stroke="${c}" stroke-width="3" fill="#584443"/><rect x="-35" y="-10" width="75" height="33" rx="6" fill="#795548" stroke="${c}" stroke-width="3"/><path d="M-25 -10Q0 -52 27 -10M0 -36v-15" stroke="${c}" fill="#a77956" stroke-width="3"/>${blink(0,6,c,6)}</g>${signalWaves(350,108,c)}${runner(330,204,c)}`,
   tide_archive:(step,c)=>`<path d="M50 205h310M195 205V56m28 149V56" stroke="${c}" opacity=".55" stroke-width="3" fill="none"/><g transform="translate(209 ${196-Math.min(11,step)*11})"><rect x="-23" y="-30" width="46" height="60" rx="19" fill="#16405a" stroke="${c}" stroke-width="3"/>${blink(0,-5,c,8)}<path d="M-14 17h28" stroke="${c}" stroke-width="3"/></g>${signalWaves(320,100,c)}${runner(330,204,c)}`,
   rift_lanterns: (step,c)=>`<path d="M30 110Q200 160 385 110" stroke="${c}" stroke-width="3" fill="none"/><g transform="translate(${70+step*22} 150)"><path d="M0 -30V0M-18 0h36l-5 20h-26Z" fill="#35545a" stroke="${c}" stroke-width="3"/>${blink(0,10,c,5)}</g>${signalWaves(350,105,c)}${runner(330,204,c)}`,
   station: (step, color) => `${line('M40 184h260m-260 -14h260',color,2,'act-conduit')}<g class="act-slide"><path d="M69 150 111 122h110l41 28-41 20H111Z" fill="#517a8e" stroke="${color}" stroke-width="3"/><path d="M111 122h110l-18-17h-72Z" fill="#1d3446"/>${blink(241,149,color,7)}<path class="act-engine" d="M94 154l-60 15 62 3Z" fill="#b9ebff"/></g>${signalWaves(265,136,color)}${runner(311,194,color)}`,
