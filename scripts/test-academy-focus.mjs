@@ -24,10 +24,10 @@ try {
   if(await welcome.count()&&await welcome.isVisible())await welcome.click();
   const atlas=page.locator('#campaign-atlas');
   assert.equal(await atlas.locator('.campaign-chapter').count(),5);
-  assert.equal(await atlas.locator('[data-campaign-mission]').count(),27);
-  assert.match(await atlas.innerText(),/0 \/ 27/);
-  assert.match(await atlas.innerText(),/0 \/ 81/);
-  assert.equal(await atlas.locator('.campaign-mastery-slot').count(),81);
+  assert.equal(await atlas.locator('[data-campaign-mission]').count(),28);
+  assert.match(await atlas.innerText(),/0 \/ 28/);
+  assert.match(await atlas.innerText(),/0 \/ 84/);
+  assert.equal(await atlas.locator('.campaign-mastery-slot').count(),84);
   assert.equal(await atlas.locator('.campaign-mastery-slot[data-won="true"]').count(),0);
   assert.equal(await atlas.locator('[data-action="campaign-select"]').count(),0);
   assert.ok(await atlas.evaluate(el=>el.scrollWidth<=el.clientWidth+2));

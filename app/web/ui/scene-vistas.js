@@ -9,6 +9,7 @@ import { currentShot } from './cinematic-storyboards.js';
 import { safe } from './helpers.js';
 
 const palette = {
+  stormglass_relay:['#1c2945','#506887','#c4ecff','KELDRIN RANGE'],
   sunward_observatory:['#342839','#a8673e','#ffe2a2','SAHRI EXPANSE'],
   tide_archive:['#071d38','#235776','#9cf4ed','NERIS BASIN'],
   rift_lanterns:['#102a35','#31615c','#c0ffcf','VELA CANYON'],

@@ -9,6 +9,7 @@ import { currentShot } from './cinematic-storyboards.js';
 import { safe } from './helpers.js';
 
 const palettes = {
+  stormglass_relay:['#c4ecff','#7596d8'],
   sunward_observatory:['#ffe2a2','#ca8548'],
   tide_archive:['#9cf4ed','#3d9ab9'],
   rift_lanterns:['#c0ffcf','#5ea9a0'],
@@ -335,3 +336,5 @@ CLUES.rift_lanterns="THE ORIGINAL CHART WAS ALTERED";
 CLUES.tide_archive="THE EVACUATION ORDER WAS SEALED";
 
 CLUES.sunward_observatory="THE MERIDIAN HEADING WAS ALTERED";
+
+CLUES.stormglass_relay="THE REFLECTED SIGNAL HID THE TRUE CHANNEL";
