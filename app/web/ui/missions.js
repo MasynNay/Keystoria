@@ -89,3 +89,5 @@ Object.assign(MISSIONS,{tide_archive:{name:"THE TIDAL ARCHIVE",tag:"SCI-FI / SUB
 Object.assign(MISSIONS,{sunward_observatory:{name:"THE SUNWARD OBSERVATORY",tag:"SCI-FI / DESERT RESCUE",sub:"Restore a walking observatory's star compass and guide its crew to shelter.",no:"27",danger:"COOLING SYSTEM UNDER STRAIN",roleA:"NAVIGATOR",roleB:"MECHANIC",art:"sunward_observatory",quote:"Even in the glare, the stars remember the way."}});
 
 Object.assign(MISSIONS,{stormglass_relay:{name:"THE STORMGLASS RELAY",tag:"SCI-FI / ALPINE RESCUE",sub:"Restore the mountain communications network and verify a rescue corridor through the storm.",no:"28",danger:"EMERGENCY CHANNEL BREAKING UP",roleA:"SIGNAL KEEPER",roleB:"RIDGE ENGINEER",art:"stormglass_relay",quote:"No valley should disappear into silence."}});
+
+Object.assign(MISSIONS,{verdant_sanctuary:{name:"THE VERDANT SANCTUARY",tag:"SCI-FI / ECOLOGICAL RESCUE",sub:"Restore the sanctuary's life support and preserve its last living specimens.",no:"29",danger:"LIFE SUPPORT LOSING STABILITY",roleA:"BOTANIST",roleB:"HABITAT ENGINEER",art:"verdant_sanctuary",quote:"A living memory is worth saving."}});

@@ -8,6 +8,7 @@ import { currentShot } from './cinematic-storyboards.js';
 import { safe } from './helpers.js';
 
 const THEMES = {
+  verdant_sanctuary:['#d6f7b1','#72bb82'],
   stormglass_relay:['#c4ecff','#7596d8'],
   sunward_observatory:['#ffe2a2','#ca8548'],
   tide_archive:['#9cf4ed','#3d9ab9'],
@@ -82,6 +83,7 @@ function cueMode(room, shot) {
 }
 
 const scenes = {
+  verdant_sanctuary:(step,c)=>`<path d="M42 219V130Q207 -10 372 130v89M42 130h330M207 59v160M104 89v130M310 89v130" fill="#32534d" stroke="${c}" stroke-width="2" opacity=".65"/><g transform="translate(${48+Math.min(11,step)*26} 185)"><rect x="-18" y="-20" width="36" height="36" rx="7" fill="#2b5a4c" stroke="${c}" stroke-width="3"/><path d="M0 8v-22m0 12q-13-14-15-3q8 8 15 3m0-3q13-14 15-3q-8 8-15 3" stroke="${c}" fill="#80bb7a" stroke-width="2"/></g>${signalWaves(350,108,c)}${runner(330,204,c)}`,
   stormglass_relay:(step,c)=>`<path d="M20 218L105 104l82 114 76-91 104 91" fill="#465c7a" stroke="${c}" opacity=".6" stroke-width="3"/><g transform="translate(215 107)"><path d="M-28 101L0 0l28 101M-20 74h40M-13 48h26M-28 101l41-53m15 53L-13 48" stroke="${c}" stroke-width="3" fill="none"/><g transform="rotate(${-36+step*3})"><path d="M-24 -6Q0 25 24 -6Z" fill="#5f7798" stroke="${c}" stroke-width="3"/><path d="M0 10v17" stroke="${c}" stroke-width="3"/></g>${blink(0,26,c,6)}</g>${signalWaves(310,103,c)}${runner(330,204,c)}`,
   sunward_observatory:(step,c)=>`<path d="M20 221Q190 164 400 221" stroke="${c}" opacity=".45" stroke-width="3" fill="none"/><g transform="translate(${50+Math.min(11,step)*20} 151)"><path d="M-23 20l-13 35h13l15-35M20 20l15 35h13L34 20" stroke="${c}" stroke-width="3" fill="#584443"/><rect x="-35" y="-10" width="75" height="33" rx="6" fill="#795548" stroke="${c}" stroke-width="3"/><path d="M-25 -10Q0 -52 27 -10M0 -36v-15" stroke="${c}" fill="#a77956" stroke-width="3"/>${blink(0,6,c,6)}</g>${signalWaves(350,108,c)}${runner(330,204,c)}`,
   tide_archive:(step,c)=>`<path d="M50 205h310M195 205V56m28 149V56" stroke="${c}" opacity=".55" stroke-width="3" fill="none"/><g transform="translate(209 ${196-Math.min(11,step)*11})"><rect x="-23" y="-30" width="46" height="60" rx="19" fill="#16405a" stroke="${c}" stroke-width="3"/>${blink(0,-5,c,8)}<path d="M-14 17h28" stroke="${c}" stroke-width="3"/></g>${signalWaves(320,100,c)}${runner(330,204,c)}`,

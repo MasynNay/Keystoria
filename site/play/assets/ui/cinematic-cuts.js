@@ -9,6 +9,7 @@ import { currentShot } from './cinematic-storyboards.js';
 import { safe } from './helpers.js';
 
 const palettes = {
+  verdant_sanctuary:['#d6f7b1','#72bb82'],
   stormglass_relay:['#c4ecff','#7596d8'],
   sunward_observatory:['#ffe2a2','#ca8548'],
   tide_archive:['#9cf4ed','#3d9ab9'],
@@ -338,3 +339,5 @@ CLUES.tide_archive="THE EVACUATION ORDER WAS SEALED";
 CLUES.sunward_observatory="THE MERIDIAN HEADING WAS ALTERED";
 
 CLUES.stormglass_relay="THE REFLECTED SIGNAL HID THE TRUE CHANNEL";
+
+CLUES.verdant_sanctuary="THE CIRCULATION FAULT IS IN THE CONTROL RECORD";
