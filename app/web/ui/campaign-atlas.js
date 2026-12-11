@@ -1,7 +1,7 @@
 import { masterySummary, STORY_DIFFICULTIES } from './story-mastery.js?v=0.1.0';
 /** A spoiler-free collection of all existing operations. No mission rules or artwork change. */
 import { MISSIONS } from './missions.js';
-import { readCareer } from './progression.js?v=0.2.1';
+import { readCareer } from './progression.js?v=0.3.0';
 import { safe, tag, ico } from './helpers.js';
 const chapters=Object.freeze([
  {title:'First contact',detail:'The original operations and the first rescue assignments.'},

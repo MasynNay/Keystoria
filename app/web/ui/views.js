@@ -1,4 +1,4 @@
-import { campaignAtlasTemplate } from "./campaign-atlas.js?v=0.1.7";
+import { campaignAtlasTemplate } from "./campaign-atlas.js?v=0.1.8";
 /** Static page composition. View templates depend only on state and shared presentation helpers. */
 import { MISSIONS } from "./missions.js";
 import { missionIcon } from "./mission-icons.js";
@@ -9,10 +9,10 @@ import { renderSceneSVG } from "./scene-illustrations.js";
 import { safe, timeString, pad, ico, brand, tag } from "./helpers.js";
 import { isSoundOn } from "../sound.js";
 import { THEMES } from "./themes.js";
-import { playerDossierTemplate } from "./player-dossier.js?v=0.1.3";
+import { playerDossierTemplate } from "./player-dossier.js?v=0.1.4";
 import { trainingLibrary } from "./training-view.js?v=0.50.4";
 import { speedLibrary } from "./speed-view.js?v=0.48.18";
-import { readHistory, readCareer, summarizeHistory, MILESTONES } from "./progression.js?v=0.2.1";
+import { readHistory, readCareer, summarizeHistory, MILESTONES } from "./progression.js?v=0.3.0";
 import { deploymentDisplay } from "./deployment.js";
 import { sessionRecoveryPanel } from "./session-recovery.js";
 import { storyReelTemplate } from "./story-reel.js?v=0.2.2";
@@ -183,7 +183,7 @@ function briefingTemplate(r) {
     <div class="briefing-heading">${tag(b.chapter)}<h1>${safe(r.missionInfo.title)}<span>.</span></h1><p>CONFIDENTIAL MISSION DOSSIER // ${safe(r.missionInfo.location)}</p></div>
     <div class="briefing-splash"><span>INCOMING TRANSMISSION</span><p>${safe(b.opening)}</p><div class="briefing-static" aria-hidden="true">///  O P E R A T I O N   I S   L I V E  ///</div></div>
     <div class="briefing-stations"><article class="briefing-station ${r.role==="hacker"?"assigned":""}"><span>STATION 01 / ACCESS ${r.role==="hacker"?"— YOUR ROLE":""}</span><h2>${safe(r.missionInfo.attack_title)}</h2><p>${safe(b.hacker)}</p></article><article class="briefing-station ${r.role==="defender"?"assigned":""}"><span>STATION 02 / PROTECTION ${r.role==="defender"?"— YOUR ROLE":""}</span><h2>${safe(r.missionInfo.defend_title)}</h2><p>${safe(b.defender)}</p></article></div>
-    <div class="briefing-bottom"><div class="briefing-orders"><span>// MISSION ORDER</span><strong>${safe(b.stageObjectives[0])}</strong><small>Complete five hacker commands, coordinate a tactical decision, then switch roles for six final commands.</small><p>${safe(b.stakes)}</p></div><div class="briefing-confirm"><span>READY CHECK // ${r.readyPlayers.length} / 2 OPERATORS</span><div class="ready-list">${r.players.map(p=>`<span class="${r.readyPlayers.includes(p.id)?"is-ready":""}">${safe(p.name)} <b>${r.readyPlayers.includes(p.id)?"✓ READY":"WAITING"}</b></span>`).join("")}</div><button class="btn btn-primary btn-large" data-action="ready" ${mineReady?"disabled":""}>${mineReady?"AWAITING PARTNER":"I UNDERSTAND · READY TO DEPLOY"} ${ico("arrow",18)}</button><small>Your timer doesn't begin until both operators are ready and the countdown finishes.</small></div></div>
+    <div class="briefing-bottom"><div class="briefing-orders"><span>// MISSION ORDER</span><strong>${safe(b.stageObjectives[0])}</strong><small>Complete five hacker commands, coordinate a tactical decision, then switch roles for six final commands.</small><p>${safe(b.stakes)}</p></div><div class="briefing-confirm"><span>READY CHECK // ${r.readyPlayers.length} / 2 OPERATORS</span><div class="ready-list">${r.players.map(p=>`<span class="${r.readyPlayers.includes(p.id)?"is-ready":""}">${safe(p.name)} <b>${r.readyPlayers.includes(p.id)?"✓ READY":"WAITING"}</b></span>`).join("")}</div><button class="btn btn-primary btn-large" data-action="ready" ${mineReady||r.paused?"disabled":""}>${r.paused?"WAITING FOR RECONNECTION":mineReady?"AWAITING PARTNER":"I UNDERSTAND · READY TO DEPLOY"} ${ico("arrow",18)}</button><small>${r.paused?'Connection interrupted. The briefing is paused while your teammate reconnects.':"Your timer doesn't begin until both operators are ready and the countdown finishes."}</small></div></div>
     </main>`;
 }
 
