@@ -9,6 +9,7 @@ import { currentShot } from './cinematic-storyboards.js';
 import { safe } from './helpers.js';
 
 const palette = {
+  concord_beacon:['#161e38','#405177','#e8e2ff','CONCORD STATION'],
   verdant_sanctuary:['#132f35','#39715a','#d6f7b1','ORIEL BASIN'],
   stormglass_relay:['#1c2945','#506887','#c4ecff','KELDRIN RANGE'],
   sunward_observatory:['#342839','#a8673e','#ffe2a2','SAHRI EXPANSE'],

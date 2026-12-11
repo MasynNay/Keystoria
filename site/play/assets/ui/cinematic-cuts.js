@@ -9,6 +9,7 @@ import { currentShot } from './cinematic-storyboards.js';
 import { safe } from './helpers.js';
 
 const palettes = {
+  concord_beacon:['#e8e2ff','#a39bdf'],
   verdant_sanctuary:['#d6f7b1','#72bb82'],
   stormglass_relay:['#c4ecff','#7596d8'],
   sunward_observatory:['#ffe2a2','#ca8548'],
@@ -341,3 +342,5 @@ CLUES.sunward_observatory="THE MERIDIAN HEADING WAS ALTERED";
 CLUES.stormglass_relay="THE REFLECTED SIGNAL HID THE TRUE CHANNEL";
 
 CLUES.verdant_sanctuary="THE CIRCULATION FAULT IS IN THE CONTROL RECORD";
+
+CLUES.concord_beacon="FIVE INDEPENDENT CHANNELS MUST ANSWER";

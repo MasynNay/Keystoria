@@ -1,3 +1,23 @@
+## Expedition 30 — The Concord Beacon (development)
+
+The 30th mission connects Vela Canyon, Neris Basin, Sahri Expanse, Stormglass Ridge and Oriel Basin through an original shared emergency station. Eleven objectives, five independent world channels, new vector scenes, two-role coordination, and a new desynchronization meter. No earlier victory required. Full CI pending. The campaign content target is distinct from the 1.0 release gate.
+
+### 1.0 verification sequence (next milestone)
+
+1. Finish the 30-mission registry and parity audit; preserve prior artwork and check 90 mastery slots, dialogue/scene completeness and public metadata safety.
+2. Audit local multiplayer disconnect/reconnect, stale actions and room authority; run the existing Python and browser suites on an exact commit.
+3. Perform actual physical-device latency, keyboard-only, screen-reader and reduced-motion QA across themes; record reproducible problems and fixes.
+4. Validate clean local installs and launchers on supported operating systems, offline practice, lyric provider recovery and static portfolio deployment. Mark unavailable environments unverified.
+5. Prepare release notes, known limitations and versioned artifacts only after gates pass; no claim of hosted story availability without a server.
+
+### Post-1.0 proposals
+
+- Expedition anthology: optional independent side stories and alternate tactical outcomes, without requiring previous wins.
+- Concord field journal: spoiler-safe interconnected character/world entries unlocked through locally recorded progress, with deletion/export controls.
+- Scenario lab: untimed tactical rehearsals and opt-in seeded weekly challenges, no leaderboard or external dependency required.
+- Accessibility profiles: testable presets for motion, contrast, input assistance and time pressure without changing original assets.
+- Creator tooling: validated mission schema and scene preview, with a separate opt-in sandbox for community content.
+
 ## Expedition 29 — The Verdant Sanctuary (development)
 
 Original two-act ecological life-support rescue, eleven objectives, habitat imbalance (22 initial, +7 objective, -15 defense, +21 breach, warning 63), crisis, two recovery choices and two field decision sets. Neri and Vale restore circulation and preserve the living collection. Original botanical scenes and dialogue, solo/co-op regression and mastery integration. Full CI pending.
