@@ -759,6 +759,171 @@ class EngineTests(unittest.TestCase):
         self.assertEqual({"integrity": 20, "meter": -24, "seconds": -16}, rule["choices"]["shelter"]["effects"])
         self.assertEqual(2, len(FIELD_OPERATIONS[key]))
 
+    def test_concord_authoritative_content(self):
+        from server.content import MISSIONS, PUBLIC_MISSIONS
+        from server.objectives import STORY_PATHS, step_description
+        from server.field_operations import FIELD_OPERATIONS
+        from server.mechanics import public_world, is_failure
+        key = "concord_beacon"
+        self.room, self.host = self.game.create("COORDINATOR", key)
+        self.room, self.guest = self.game.join(self.room.code, "ENGINEER")
+        self.assertEqual([5, 6], [len(act) for act in STORY_PATHS[key]])
+        for phrase in MISSIONS[key]["commands"] + MISSIONS[key]["defense"]:
+            self.assertTrue(step_description(key, phrase))
+        self.assertEqual(2, len(FIELD_OPERATIONS[key]))
+        self.assertEqual("CHANNEL DESYNCHRONIZATION", public_world(key)["label"])
+        self.assertTrue(is_failure(key, 100))
+        self.assertNotIn("commands", PUBLIC_MISSIONS[key])
+        self.launch()
+        self.assertEqual(24, self.room.ambient)
+        task = self.room.hack_target.copy()
+        self.game.submit(self.room, self.host, task["id"], task["text"])
+        self.assertEqual(1, self.room.progress)
+        self.assertEqual(32, self.room.ambient)
+
+    def test_concord_full_coop_playthrough_all_difficulties(self):
+        from server.game import DIFFICULTIES
+        for difficulty in DIFFICULTIES:
+            with self.subTest(difficulty=difficulty):
+                self.clock = FakeTime()
+                self.game = GameEngine(self.clock)
+                self.room, self.host = self.game.create("COORDINATOR", "concord_beacon")
+                self.room, self.guest = self.game.join(self.room.code, "ENGINEER")
+                self.game.change_difficulty(self.room, self.host, difficulty)
+                self.launch()
+                room = self.room
+                self.assertEqual(DIFFICULTIES[difficulty]["seconds"], room.remaining)
+                with self.assertRaises(GameError):
+                    self.game.operate_field(room, self.host, "shield")
+                for stage, hacker, defender, goal, field in (
+                    (1, self.host, self.guest, 5, "shield"),
+                    (2, self.guest, self.host, 6, "sync"),
+                ):
+                    self.assertEqual(stage, room.stage)
+                    self.assertEqual("hacker", room.role_for(hacker.id))
+                    self.assertEqual("defender", room.role_for(defender.id))
+                    for idx in range(goal):
+                        self.clock.step(.25)
+                        if room.crisis_active:
+                            target = room.threat_target.copy()
+                            self.assertEqual("stabilize the concord network", target["text"])
+                            self.assertTrue(self.game.submit(room, defender, target["id"], target["text"]))
+                            self.assertFalse(room.crisis_active)
+                        target = room.hack_target.copy()
+                        self.assertTrue(self.game.submit(room, hacker, target["id"], target["text"]))
+                        self.assertEqual(idx + 1, room.progress)
+                        if idx == 0:
+                            self.game.operate_field(room, hacker, field)
+                            with self.assertRaises(GameError):
+                                self.game.operate_field(room, defender, field)
+                        if room.tactic_active:
+                            with self.assertRaises(GameError):
+                                self.game.choose_tactic(room, defender, "align")
+                            self.game.choose_tactic(room, hacker, "align")
+                            target = room.threat_target.copy()
+                            self.assertEqual("align the concord coupler", target["text"])
+                            self.assertTrue(self.game.submit(room, defender, target["id"], target["text"]))
+                            self.assertFalse(room.tactic_active)
+                    if stage == 1:
+                        self.assertEqual("switching", room.phase)
+                        self.clock.step(5)
+                        self.game.tick(room)
+                self.assertEqual("won", room.phase)
+                self.assertTrue(room.tactic_triggered)
+                self.assertTrue(room.crisis_triggered)
+                self.assertEqual(2, len(room.field_history))
+                self.assertGreater(room.final_score, 0)
+                self.assertIn(room.final_grade, ("S", "A", "B"))
+                public = self.game.view(room, self.host)
+                self.assertEqual(11, public["objectivesComplete"])
+                self.assertNotIn("token", public)
+                self.assertFalse(any("token" in p for p in public["players"]))
+
+    def test_concord_solo_bot_completes_both_roles(self):
+        room, human = self.game.create("SOLO", "concord_beacon", solo=True)
+        self.game.change_difficulty(room, human, "story")
+        self.game.start(room, human)
+        self.game.ready(room, human)
+        self.clock.step(10.1)
+        self.game.tick(room)
+        self.game.launch(room, human)
+        for _ in range(160):
+            if room.phase in ("won", "lost"):
+                break
+            self.clock.step(.5)
+            self.game.tick(room)
+            if room.phase != "playing":
+                continue
+            if room.role_for(human.id) == "hacker":
+                if room.tactic_active and room.tactic_choice is None:
+                    self.game.choose_tactic(room, human, "align")
+                elif room.hack_target:
+                    target = room.hack_target.copy()
+                    self.assertTrue(self.game.submit(room, human, target["id"], target["text"]))
+            elif room.threat_target:
+                target = room.threat_target.copy()
+                self.assertTrue(self.game.submit(room, human, target["id"], target["text"]))
+        self.assertEqual("won", room.phase)
+        self.assertTrue(room.tactic_triggered)
+        self.assertTrue(room.crisis_triggered)
+
+    def test_concord_timeout_and_world_failure(self):
+        for failure in ("clock", "meter"):
+            with self.subTest(failure=failure):
+                self.clock = FakeTime()
+                self.game = GameEngine(self.clock)
+                self.room, self.host = self.game.create("COORDINATOR", "concord_beacon")
+                self.room, self.guest = self.game.join(self.room.code, "ENGINEER")
+                self.launch()
+                if failure == "clock":
+                    self.clock.step(300)
+                    self.game.tick(self.room)
+                    self.assertIn("clock", self.room.finish_reason.lower())
+                else:
+                    # Let real threats expire; wait for each replacement.
+                    for _ in range(8):
+                        if self.room.phase == "lost":
+                            break
+                        self.clock.step(20)
+                        self.game.tick(self.room)
+                        self.clock.step(2)
+                        self.game.tick(self.room)
+                    self.assertEqual(100, self.room.ambient)
+                    self.assertIn("concord", self.room.finish_reason.lower())
+                self.assertEqual("lost", self.room.phase)
+                self.assertEqual("F", self.room.final_grade)
+
+    def test_concord_distinct_channel_tradeoffs(self):
+        from server.field_operations import FIELD_OPERATIONS
+        from server.mechanics import public_world, risk_level, is_failure
+        key = "concord_beacon"
+        rule = WORLD_RULES[key]
+        self.assertEqual((24, 8, -16, 21, -17, 64), tuple(rule[k] for k in ("initial", "hack", "defend", "breach", "pulse", "warning")))
+        self.assertFalse(risk_level(key, 63))
+        self.assertTrue(risk_level(key, 64))
+        self.assertFalse(is_failure(key, 99))
+        self.assertTrue(is_failure(key, 100))
+        self.assertEqual("high", public_world(key)["direction"])
+        self.assertEqual({"meter": -47, "seconds": -13}, rule["choices"]["align"]["effects"])
+        self.assertEqual({"integrity": 21, "meter": -25, "seconds": -17}, rule["choices"]["bypass"]["effects"])
+        self.assertEqual(2, len(FIELD_OPERATIONS[key]))
+
+    def test_campaign_registry_integrity(self):
+        from server.content import MISSIONS, PUBLIC_MISSIONS
+        from server.objectives import STORY_PATHS, step_description
+        from server.field_operations import FIELD_OPERATIONS
+        self.assertEqual(30, len(MISSIONS))
+        self.assertEqual(set(MISSIONS), set(PUBLIC_MISSIONS))
+        self.assertEqual(set(MISSIONS), set(STORY_PATHS))
+        self.assertEqual(set(MISSIONS), set(WORLD_RULES))
+        self.assertEqual(set(MISSIONS), set(FIELD_OPERATIONS))
+        for key in MISSIONS:
+            with self.subTest(mission=key):
+                self.assertEqual([5, 6], [len(act) for act in STORY_PATHS[key]])
+                self.assertTrue(all(step_description(key, phrase) for act in STORY_PATHS[key] for phrase in act))
+                self.assertNotIn("commands", PUBLIC_MISSIONS[key])
+                self.assertTrue(PUBLIC_MISSIONS[key]["briefing"])
+
     def test_room_code_and_player_private_tokens(self):
         self.assertEqual(6, len(self.room.code))
         self.assertNotEqual(self.host.token, self.guest.token)
