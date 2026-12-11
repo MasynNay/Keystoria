@@ -1043,6 +1043,92 @@ class EngineTests(unittest.TestCase):
         self.assertEqual("lost", self.room.phase)
         self.assertEqual("F", self.room.final_grade)
 
+    def test_reconnect_after_grace_finishes_before_periodic_tick(self):
+        for phase in ("briefing", "countdown", "armed", "playing", "switching"):
+            with self.subTest(phase=phase):
+                self.setUp()
+                self.launch()
+                self.room.phase = phase
+                self.game.disconnect(self.room, self.guest)
+                token = self.guest.token
+                self.clock.step(RECONNECT_GRACE + .01)
+                self.game.reconnect(self.room.code, token)
+                self.assertEqual("lost", self.room.phase)
+                self.assertIn("connection timeout", self.room.finish_reason.lower())
+                self.assertIsNone(self.room.paused_since)
+                self.assertTrue(self.guest.connected)
+                self.assertNotEqual(token, self.guest.token)
+
+    def test_briefing_reconnect_preserves_readiness_without_deadlock(self):
+        self.game.start(self.room, self.host)
+        self.game.ready(self.room, self.host)
+        self.game.disconnect(self.room, self.guest)
+        with self.assertRaises(GameError):
+            self.game.ready(self.room, self.host)
+        self.clock.step(12)
+        self.game.reconnect(self.room.code, self.guest.token)
+        self.assertEqual({self.host.id}, self.room.briefing_ready)
+        self.assertIsNone(self.room.paused_since)
+        self.game.ready(self.room, self.guest)
+        self.assertEqual("countdown", self.room.phase)
+
+    def test_paused_snapshots_and_deadlines_freeze(self):
+        for phase, attr, field in (("countdown", "countdown_until", "countdownSeconds"),
+                                   ("switching", "switch_until", "switchSeconds"),
+                                   ("playing", "threat_due", "threatSeconds")):
+            with self.subTest(phase=phase):
+                self.setUp()
+                self.launch()
+                self.room.phase = phase
+                setattr(self.room, attr, self.clock() + 7)
+                self.room.accusation_cooldown_until = self.clock() + 2
+                self.game.disconnect(self.room, self.guest)
+                self.clock.step(19)
+                self.assertEqual(7, self.game.view(self.room, self.host)[field])
+                self.game.reconnect(self.room.code, self.guest.token)
+                self.assertEqual(7, self.game.view(self.room, self.host)[field])
+                self.assertAlmostEqual(self.clock() + 2, self.room.accusation_cooldown_until)
+
+    def test_lobby_grace_reclaimed_without_tick_and_duplicate_disconnect_is_idempotent(self):
+        self.game.disconnect(self.room, self.guest)
+        original = self.guest.disconnected_at
+        token = self.guest.token
+        self.clock.step(20)
+        self.game.disconnect(self.room, self.guest)
+        self.assertEqual(original, self.guest.disconnected_at)
+        self.clock.step(11)
+        with self.assertRaisesRegex(GameError, "reconnect pass"):
+            self.game.reconnect(self.room.code, token)
+        self.assertNotIn(self.guest, self.room.players)
+        _, replacement = self.game.join(self.room.code, "NEW")
+        self.game.disconnect(self.room, replacement)
+        self.clock.step(31)
+        _, next_guest = self.game.join(self.room.code, "NEXT")
+        self.assertIs(self.room.players[-1], next_guest)
+
+    def test_old_target_cannot_score_again_after_rematch(self):
+        self.launch()
+        old = self.room.hack_target.copy()
+        self.clock.step(300)
+        self.game.tick(self.room)
+        self.game.rematch(self.room, self.host)
+        self.launch()
+        self.assertNotEqual(old["id"], self.room.hack_target["id"])
+        self.assertFalse(self.game.submit(self.room, self.host, old["id"], old["text"]))
+        self.assertEqual(0, self.room.progress)
+        self.assertEqual(0, self.host.correct)
+        self.assertEqual(0, self.host.mistakes)
+
+    def test_reconnect_at_grace_boundary_preserves_active_run(self):
+        self.launch()
+        self.game.disconnect(self.room, self.guest)
+        remaining = self.room.remaining
+        self.clock.step(RECONNECT_GRACE)
+        self.game.reconnect(self.room.code, self.guest.token)
+        self.assertEqual("playing", self.room.phase)
+        self.assertEqual(remaining, self.room.remaining)
+        self.assertIsNone(self.room.paused_since)
+
     def test_disconnect_pauses_and_recovers(self):
         self.launch()
         self.game.disconnect(self.room, self.guest)
