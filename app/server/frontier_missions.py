@@ -1016,6 +1016,177 @@ STORIES['verdant_sanctuary'] = {
 STORIES['verdant_sanctuary']['path'] = tuple(tuple(act) for act in STORIES['verdant_sanctuary']['path'])
 STORIES['verdant_sanctuary']['beats'] = {(1,2): 'The recovered seed catalogue identifies the surviving specimens.', (1,5): 'The protected nursery chamber opens.', (2,2): 'The original control record identifies the circulation fault.', (2,5): 'The final specimens reach the protected nursery.'}
 
+# Chapter 30: shared emergency-station finale, independently playable.
+STORIES['concord_beacon'] = {
+  "title": "THE CONCORD BEACON",
+  "subtitle": "Five restored worlds must answer one final emergency.",
+  "location": "CONCORD STATION // THE FIVE CHANNELS",
+  "story": "Coordinator Iona and engineer Sol arrive at Concord Station, the shared emergency hub connecting Vela Canyon, Neris Basin, the Sahri Expanse, Stormglass Ridge and Oriel Basin. The hub has lost its synchronization. Recover the reports, reconnect each world and verify every rescue station before the common channel fails. Previous missions are not required.",
+  "attack_title": "RESTORE THE CONCORD NETWORK",
+  "defend_title": "PROTECT THE FIVE CHANNELS",
+  "attack_action": "RECONNECT THE RECOVERY NETWORK",
+  "defend_action": "STABILIZE THE CONCORD CORE",
+  "goal": "Restore all five recovery channels and activate the verified beacon",
+  "path": [
+    [
+      "locate the silent concord station",
+      "recover the five expedition reports",
+      "restore the canyon lantern channel",
+      "verify the tidal archive transmission",
+      "open the sunward navigation link"
+    ],
+    [
+      "synchronize the stormglass relay",
+      "connect the verdant habitat signal",
+      "release the jammed concord coupler",
+      "align the five recovery channels",
+      "confirm every rescue station",
+      "activate the concord beacon"
+    ]
+  ],
+  "notes": [
+    "Locate the last known signal of the common emergency station.",
+    "Recover the independent reports from all five expedition worlds.",
+    "Reconnect the Vela Canyon lantern channel and its verified crossing report.",
+    "Confirm the Neris Basin archive transmission against the recovery report.",
+    "Restore the Sahri Expanse navigation link to the common station.",
+    "Synchronize the Stormglass Ridge emergency channel.",
+    "Connect the Oriel Basin habitat recovery signal.",
+    "Release the jammed coupler linking the common channels.",
+    "Align the five channels without losing their independent fallback paths.",
+    "Confirm each rescue station has acknowledged the shared channel.",
+    "Activate the Concord Beacon only after all five confirmations."
+  ],
+  "defense": [
+    "shield the lantern channel",
+    "brace the archive receiver",
+    "clear the navigation intake",
+    "protect the expedition reports",
+    "hold the mountain relay",
+    "steady the habitat junction",
+    "reject the reflected beacon",
+    "reinforce the concord coupler",
+    "guard the five confirmations",
+    "protect the common beacon"
+  ],
+  "threats": [
+    "CHANNEL DESYNC",
+    "RECEIVER STRAIN",
+    "SIGNAL REFLECTION",
+    "CORE SURGE",
+    "FALLBACK LOSS",
+    "BEACON FADE"
+  ],
+  "log": [
+    "Five channels appear on the silent station.",
+    "The canyon lantern report arrives first.",
+    "Independent recovery channels answer in fragments.",
+    "The Concord Beacon waits for five acknowledgements."
+  ],
+  "crisis_name": "CONCORD CASCADE",
+  "crisis_phrase": "stabilize the concord network",
+  "crisis_intro": "A synchronization cascade threatens the shared emergency station. The engineer must stabilize the concord network.",
+  "switch": "THE FIVE CHANNELS CHANGE HANDS",
+  "win": "FIVE WORLDS ONE BEACON",
+  "lose": "THE CONCORD FALLS SILENT",
+  "chapter": "CHAPTER 30 / THE LIGHT THAT CONNECTS US",
+  "opening": "A common emergency station links five expedition worlds. Iona and Sol receive reports from the canyon, archive, observatory, mountain relay and sanctuary, but the shared channel is breaking up. Restore the links while preserving independent fallback routes. This mission can be played without completing any earlier world.",
+  "hacker": "As coordinator, verify the reports, reconnect the five worlds and confirm the common channel.",
+  "defender": "As engineer, protect the receivers, coupler and independent fallback paths.",
+  "stakes": "If integrity collapses, channel desynchronization reaches 100, or time expires, Concord Station loses its shared emergency channel before every world answers.",
+  "stageObjectives": [
+    "Recover reports and reconnect the canyon, archive and observatory",
+    "Reconnect mountain and sanctuary, confirm every station and activate the beacon"
+  ],
+  "outro": "The lanterns, archive beacon, meridian signal, mountain relay and sanctuary lights all answer. The common beacon shines without replacing their independent channels. Five worlds remain connected, and every expedition leaves a light for the next traveler.",
+  "meter": "CHANNEL DESYNCHRONIZATION",
+  "warning_text": "CONCORD CHANNELS LOSING SYNC",
+  "failure": "The Concord Station fell silent before all five worlds acknowledged the beacon.",
+  "encounter": "THE JAMMED CONCORD COUPLER",
+  "encounter_intro": "The coupler cannot align the common channels. Choose a recovery plan for the engineer.",
+  "choices": [
+    [
+      "align",
+      "ALIGN THE CONCORD COUPLER",
+      "Reduce desynchronization sharply at the cost of thirteen seconds.",
+      "align the concord coupler",
+      {
+        "meter": -47,
+        "seconds": -13
+      },
+      "The coupler aligns the common channel without disabling fallback routes."
+    ],
+    [
+      "bypass",
+      "REINFORCE THE FALLBACK ROUTES",
+      "Restore integrity and reduce desynchronization at a time cost.",
+      "reinforce the fallback routes",
+      {
+        "integrity": 21,
+        "meter": -25,
+        "seconds": -17
+      },
+      "The independent channels remain available while the common station recovers."
+    ]
+  ],
+  "fields": [
+    [
+      "FIRST THREE CHANNELS",
+      "The canyon, archive and observatory links need stable reception.",
+      [
+        [
+          "shield",
+          "SHIELD THE SHARED RECEIVER",
+          "Reduce desynchronization; spend nine seconds.",
+          {
+            "meter": -30,
+            "seconds": -9
+          },
+          "The shared receiver stabilizes."
+        ],
+        [
+          "brace",
+          "BRACE THE STATION FRAME",
+          "Restore integrity but increase desynchronization.",
+          {
+            "integrity": 18,
+            "meter": 9
+          },
+          "The station frame holds while the channels drift."
+        ]
+      ]
+    ],
+    [
+      "FINAL FIVE CONFIRMATIONS",
+      "Every world must acknowledge the common beacon.",
+      [
+        [
+          "sync",
+          "SYNCHRONIZE THE FIVE CHANNELS",
+          "Reduce desynchronization; spend thirteen seconds.",
+          {
+            "meter": -38,
+            "seconds": -13
+          },
+          "The five independent channels align."
+        ],
+        [
+          "relay",
+          "REQUEST THE RESCUE RELAY",
+          "Gain twelve seconds but lose nine integrity.",
+          {
+            "seconds": 12,
+            "integrity": -9
+          },
+          "The rescue relay extends the verification window."
+        ]
+      ]
+    ]
+  ]
+}
+STORIES['concord_beacon']['path'] = tuple(tuple(act) for act in STORIES['concord_beacon']['path'])
+STORIES['concord_beacon']['beats'] = {(1,2): 'The independent reports from all five worlds arrive.', (1,5): 'The canyon, archive and observatory links answer.', (2,2): 'The mountain and sanctuary channels reconnect.', (2,5): 'All five rescue stations acknowledge the shared channel.'}
+
 FRONTIER_MISSIONS={};FRONTIER_BRIEFINGS={};FRONTIER_PATHS={};FRONTIER_DESCRIPTIONS={};FRONTIER_RULES={};FRONTIER_FIELDS={}
 for key,s in STORIES.items():
     acts=s['path']
@@ -1047,3 +1218,5 @@ FRONTIER_RULES['sunward_observatory'].update(initial=18, hack=7, defend=-14, bre
 FRONTIER_RULES['stormglass_relay'].update(initial=21, hack=7, defend=-16, breach=21, pulse=-17, warning=64)
 
 FRONTIER_RULES['verdant_sanctuary'].update(initial=22, hack=7, defend=-15, breach=21, pulse=-16, warning=63)
+
+FRONTIER_RULES['concord_beacon'].update(initial=24, hack=8, defend=-16, breach=21, pulse=-17, warning=64)
