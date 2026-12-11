@@ -24,6 +24,7 @@ export const MISSION_COLORS = Object.freeze({
   deepvault: ["#74c5ff", "#123756", "#2d7a9e"],
   aurora_arc: ["#a5ff9c", "#173e4b", "#5196aa"],
   inkbound: ["#f4d59d", "#483b54", "#a786a0"],
+  verdant_sanctuary: ["#d6f7b1","#183c37","#72bb82"],
   stormglass_relay: ["#c4ecff","#263751","#7596d8"],
   sunward_observatory: ["#ffe2a2","#483322","#ca8548"],
   tide_archive: ["#9cf4ed","#102b48","#3d9ab9"],

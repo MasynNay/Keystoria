@@ -845,6 +845,177 @@ STORIES['stormglass_relay'] = {
 STORIES['stormglass_relay']['path'] = tuple(tuple(act) for act in STORIES['stormglass_relay']['path'])
 STORIES['stormglass_relay']['beats'] = {(1,2): 'The recovered survey identifies the surviving relay sites.', (1,5): 'The emergency channel opens.', (2,2): 'The isolated settlements are heard and verified.', (2,5): 'The receiving station confirms the rescue corridor.'}
 
+# Chapter 29: botanical sanctuary rescue.
+STORIES['verdant_sanctuary'] = {
+  "title": "THE VERDANT SANCTUARY",
+  "subtitle": "A lost botanical sanctuary is on the brink of ecological collapse.",
+  "location": "ORIEL BASIN // VERDANT VAULT",
+  "story": "Botanist Neri and habitat engineer Vale discover a sealed sanctuary whose life-support network is failing. Recover its seed catalogue, restore water circulation and move the surviving specimens to protected habitats before the imbalance becomes irreversible.",
+  "attack_title": "RESTORE THE LIVING SANCTUARY",
+  "defend_title": "PROTECT THE HABITATS",
+  "attack_action": "RECOVER THE SEED COLLECTION",
+  "defend_action": "STABILIZE LIFE SUPPORT",
+  "goal": "Restore habitat circulation and preserve the living specimens",
+  "path": [
+    [
+      "trace the dormant greenhouse signal",
+      "recover the living seed catalogue",
+      "restore the eastern water circuit",
+      "verify the failing habitat sensors",
+      "open the protected nursery chamber"
+    ],
+    [
+      "transfer the first seed capsule",
+      "reveal the damaged control record",
+      "release the jammed irrigation valve",
+      "synchronize the remaining habitats",
+      "escort the last living specimens",
+      "activate the sanctuary renewal beacon"
+    ]
+  ],
+  "notes": [
+    "Locate the last functioning greenhouse signal.",
+    "Recover the catalogue so viable specimens can be identified.",
+    "Restore circulation to the eastern greenhouse.",
+    "Verify sensor readings against the protected reference instruments.",
+    "Open the nursery chamber to protect the first specimens.",
+    "Transfer the first viable seed capsule into the nursery.",
+    "Recover the damaged control record to identify the circulation fault.",
+    "Release the jammed valve so irrigation can resume.",
+    "Synchronize the surviving habitats to restore balanced conditions.",
+    "Escort the last viable specimens to the protected nursery.",
+    "Activate the renewal beacon once the sanctuary is stable."
+  ],
+  "defense": [
+    "shield the nursery chamber",
+    "brace the greenhouse canopy",
+    "clear the blocked water intake",
+    "protect the living catalogue",
+    "hold the protected habitat",
+    "steady the irrigation valve",
+    "reject the faulty sensor reading",
+    "reinforce the nutrient junction",
+    "guard the specimen transfer",
+    "protect the renewal beacon"
+  ],
+  "threats": [
+    "WATER LOSS",
+    "SENSOR DRIFT",
+    "CANOPY STRAIN",
+    "ROOT STRESS",
+    "CIRCULATION FAILURE",
+    "HABITAT IMBALANCE"
+  ],
+  "log": [
+    "A dormant greenhouse answers the beacon.",
+    "The reference instruments contradict the habitat sensors.",
+    "A seed capsule waits at the protected nursery.",
+    "The renewal beacon remains dark."
+  ],
+  "crisis_name": "HABITAT CASCADE",
+  "crisis_phrase": "stabilize the sanctuary habitats",
+  "crisis_intro": "A circulation failure threatens multiple habitats. The engineer must stabilize the sanctuary habitats.",
+  "switch": "THE SANCTUARY CHANGES HANDS",
+  "win": "THE SANCTUARY LIVES AGAIN",
+  "lose": "THE SANCTUARY FALLS DORMANT",
+  "chapter": "CHAPTER 29 / THE GARDEN THAT REMEMBERS",
+  "opening": "Oriel Basin once preserved living specimens from a lost ecosystem. Botanist Neri finds the nursery isolated by a circulation fault. Habitat engineer Vale must preserve the fragile collection while Neri restores the life-support network.",
+  "hacker": "As botanist, recover the catalogue, verify the sensors and transfer viable specimens.",
+  "defender": "As habitat engineer, protect circulation, greenhouse structures and nursery conditions.",
+  "stakes": "If integrity collapses, habitat imbalance reaches 100, or time expires, the sanctuary becomes dormant before its collection reaches safety.",
+  "stageObjectives": [
+    "Recover the catalogue and open a protected nursery",
+    "Restore circulation and preserve the living collection"
+  ],
+  "outro": "The nursery lights return and the final specimen reaches shelter. The catalogue preserves the garden's memory while the restored habitats begin to recover.",
+  "meter": "HABITAT IMBALANCE",
+  "warning_text": "LIFE SUPPORT LOSING STABILITY",
+  "failure": "The sanctuary fell dormant before its living collection reached safety.",
+  "encounter": "THE JAMMED IRRIGATION VALVE",
+  "encounter_intro": "The irrigation valve cannot restore circulation. Choose a recovery plan for the habitat engineer.",
+  "choices": [
+    [
+      "circulate",
+      "RESTORE THE IRRIGATION VALVE",
+      "Reduce imbalance sharply at the cost of twelve seconds.",
+      "restore the irrigation valve",
+      {
+        "meter": -45,
+        "seconds": -12
+      },
+      "The valve opens and the nursery receives stable circulation."
+    ],
+    [
+      "shelter",
+      "REINFORCE THE NURSERY CHAMBER",
+      "Restore integrity and reduce imbalance at a time cost.",
+      "reinforce the nursery chamber",
+      {
+        "integrity": 20,
+        "meter": -24,
+        "seconds": -16
+      },
+      "The nursery stabilizes behind its protected barrier."
+    ]
+  ],
+  "fields": [
+    [
+      "EASTERN WATER CIRCUIT",
+      "The first greenhouse is losing circulation.",
+      [
+        [
+          "restore",
+          "RESTORE THE WATER CIRCUIT",
+          "Reduce imbalance; spend nine seconds.",
+          {
+            "meter": -29,
+            "seconds": -9
+          },
+          "The eastern greenhouse receives stable circulation."
+        ],
+        [
+          "brace",
+          "BRACE THE GREENHOUSE CANOPY",
+          "Restore integrity but increase imbalance.",
+          {
+            "integrity": 17,
+            "meter": 10
+          },
+          "The canopy protects the collection while circulation remains strained."
+        ]
+      ]
+    ],
+    [
+      "FINAL HABITAT TRANSFER",
+      "The last specimens need stable nursery conditions.",
+      [
+        [
+          "balance",
+          "BALANCE THE NURSERY CIRCUITS",
+          "Reduce imbalance; spend thirteen seconds.",
+          {
+            "meter": -37,
+            "seconds": -13
+          },
+          "The nursery conditions stabilize."
+        ],
+        [
+          "relay",
+          "REQUEST THE TRANSFER TEAM",
+          "Gain eleven seconds but lose eight integrity.",
+          {
+            "seconds": 11,
+            "integrity": -8
+          },
+          "The transfer team opens the last protected route."
+        ]
+      ]
+    ]
+  ]
+}
+STORIES['verdant_sanctuary']['path'] = tuple(tuple(act) for act in STORIES['verdant_sanctuary']['path'])
+STORIES['verdant_sanctuary']['beats'] = {(1,2): 'The recovered seed catalogue identifies the surviving specimens.', (1,5): 'The protected nursery chamber opens.', (2,2): 'The original control record identifies the circulation fault.', (2,5): 'The final specimens reach the protected nursery.'}
+
 FRONTIER_MISSIONS={};FRONTIER_BRIEFINGS={};FRONTIER_PATHS={};FRONTIER_DESCRIPTIONS={};FRONTIER_RULES={};FRONTIER_FIELDS={}
 for key,s in STORIES.items():
     acts=s['path']
@@ -874,3 +1045,5 @@ FRONTIER_RULES['tide_archive'].update(initial=23, hack=8, defend=-15, breach=20,
 FRONTIER_RULES['sunward_observatory'].update(initial=18, hack=7, defend=-14, breach=22, pulse=-15, warning=62)
 
 FRONTIER_RULES['stormglass_relay'].update(initial=21, hack=7, defend=-16, breach=21, pulse=-17, warning=64)
+
+FRONTIER_RULES['verdant_sanctuary'].update(initial=22, hack=7, defend=-15, breach=21, pulse=-16, warning=63)
