@@ -1,4 +1,4 @@
-import { campaignAtlasTemplate } from "./campaign-atlas.js?v=0.1.6";
+import { campaignAtlasTemplate } from "./campaign-atlas.js?v=0.1.7";
 /** Static page composition. View templates depend only on state and shared presentation helpers. */
 import { MISSIONS } from "./missions.js";
 import { missionIcon } from "./mission-icons.js";
@@ -33,6 +33,7 @@ function stationArt() {
  */
 function missionArt(id) {
  const covers={
+   concord_beacon:['#25304d','#a39bdf','CONCORD STATION // THE FIVE CHANNELS'],
    verdant_sanctuary:['#183c37','#72bb82','ORIEL BASIN // VERDANT VAULT'],
    stormglass_relay:['#263751','#7596d8','KELDRIN RANGE // STORMGLASS RIDGE'],
    sunward_observatory:['#483322','#ca8548','SAHRI EXPANSE // MERIDIAN WALKER'],
@@ -72,7 +73,7 @@ function homeTemplate() {
     <div class="hero-copy">
       <div class="hero-kicker"><span class="live-pulse"></span> KEYSTORIA <span class="dot-separator">/</span> A WORLD OF TYPING ADVENTURES</div>
       <h1 id="hero-title">EVERY KEY<br/><em>OPENS A WORLD.</em></h1>
-      <p class="hero-lede">Step into twenty-nine original story adventures, type in time with music, sharpen your speed, or master command-line skills. <strong>Choose your world. Your keyboard takes you there.</strong></p>
+      <p class="hero-lede">Step into thirty original story adventures, type in time with music, sharpen your speed, or master command-line skills. <strong>Choose your world. Your keyboard takes you there.</strong></p>
       <div class="hero-actions"><button class="btn btn-primary btn-large" data-action="solo">${ico("play",19)} SINGLE PLAYER / PLAY WITH ECHO <span class="button-arrow">${ico("arrow",19)}</span></button><button class="btn btn-outline btn-large" data-action="create">${ico("users",19)} TWO PLAYER / INVITE A FRIEND</button></div>
       <button class="hero-join" data-action="speed-open">WANT A SOLO TYPING TEST? ENTER SPEED LAB ${ico("arrow",14)}</button><button class="hero-join lyric-hero-link" data-action="lyric-open">${ico("play",14)} MUSIC + KARAOKE TYPING? TRY LYRIC LAB ${ico("arrow",14)}</button><button class="hero-join" data-action="show-join">HAVE A CODE? JOIN A FRIEND ${ico("arrow",14)}</button>
       <div class="hero-footnotes"><span>${ico("keyboard",16)} KEYBOARD-FIRST GAMEPLAY</span><span>${ico("clock",16)} ~ 3 MINUTE MISSIONS</span><span>${ico("link",16)} INSTANT ROOM CODES</span></div>
@@ -86,10 +87,10 @@ function homeTemplate() {
       <div class="visual-corner vcl"></div><div class="visual-corner vcr"></div>
     </div>
   </section>
-  <div class="ticker"><div class="ticker-track"><span>29 WORLDS TO EXPLORE</span><b>✳</b><span>TYPE TO THE BEAT</span><b>✳</b><span>EVERY KEY OPENS A WORLD</span><b>✳</b><span>TRAIN · PLAY · EXPLORE</span><b>✳</b><span>29 WORLDS TO EXPLORE</span><b>✳</b></div></div>
+  <div class="ticker"><div class="ticker-track"><span>30 WORLDS TO EXPLORE</span><b>✳</b><span>TYPE TO THE BEAT</span><b>✳</b><span>EVERY KEY OPENS A WORLD</span><b>✳</b><span>TRAIN · PLAY · EXPLORE</span><b>✳</b><span>30 WORLDS TO EXPLORE</span><b>✳</b></div></div>
   <section class="operations shell ${expanded?'missions-expanded':'missions-collapsed'}" id="operations">
-    <div class="section-head"><div>${tag("PICK YOUR NEXT WORLD")}<h2>TWENTY-NINE STORIES.<br/><span>YOUR NEXT ADVENTURE.</span></h2></div><div class="section-aside"><span>01 — 29</span><p>Pick an operation below. Expand the gallery whenever you want to explore all twenty-nine stories.</p></div></div>
-    <div class="mission-gallery-toolbar"><div><strong>${expanded?'ALL 29 OPERATIONS':'FEATURED OPERATIONS'}</strong><span>${expanded?'Explore every story and select a mission.':'Three starting missions · your current selection stays visible.'}</span></div><button type="button" class="mission-gallery-toggle" data-action="toggle-missions" aria-expanded="${expanded}" aria-controls="mission-gallery">${expanded?'SHOW FEWER MISSIONS':'VIEW ALL 29 MISSIONS'} ${ico('arrow',17)}</button></div>
+    <div class="section-head"><div>${tag("PICK YOUR NEXT WORLD")}<h2>THIRTY STORIES.<br/><span>YOUR NEXT ADVENTURE.</span></h2></div><div class="section-aside"><span>01 — 30</span><p>Pick an operation below. Expand the gallery whenever you want to explore all thirty stories.</p></div></div>
+    <div class="mission-gallery-toolbar"><div><strong>${expanded?'ALL 30 OPERATIONS':'FEATURED OPERATIONS'}</strong><span>${expanded?'Explore every story and select a mission.':'Three starting missions · your current selection stays visible.'}</span></div><button type="button" class="mission-gallery-toggle" data-action="toggle-missions" aria-expanded="${expanded}" aria-controls="mission-gallery">${expanded?'SHOW FEWER MISSIONS':'VIEW ALL 30 MISSIONS'} ${ico('arrow',17)}</button></div>
     <div class="mission-grid" id="mission-gallery">${Object.entries(MISSIONS).map(([id,m],i) => `<button ${!expanded && i>=3 && id!==state.selectedMission?'hidden':''} class="mission-card ${state.selectedMission === id ? "active" : ""}" style="${missionColorStyle(id)}" data-action="choose-mission" data-mission="${id}" aria-pressed="${state.selectedMission === id}"><span class="mission-card-top"><span>OPERATION / ${m.no}</span><span class="card-selector">${state.selectedMission === id ? ico("check",14) : "+"}</span></span>${missionArt(id)}<span class="mission-cover-mark">${missionIcon(id)}</span><span class="mission-card-body"><span class="mission-genre">${m.tag}</span><strong>${m.name}</strong><span class="mission-desc">${m.sub}</span>${Number(localStorage.getItem(`panic.best.${id}`)) > 0 ? `<span class="mission-best">YOUR BEST: ${Number(localStorage.getItem(`panic.best.${id}`)).toLocaleString()} PTS</span>` : ""}</span><span class="mission-card-foot"><span>${state.selectedMission === id ? "SELECTED MISSION" : "SELECT OPERATION"}</span>${ico("arrow",17)}</span></button>`).join("")}</div>
   </section>
   ${campaignAtlasTemplate({career,selectedMission:state.selectedMission})}
@@ -118,7 +119,7 @@ function modalTemplate() {
       <h2 id="modal-title">EVERY KEYSTROKE<br><em>CHANGES THE STORY.</em></h2>
       <p id="welcome-description">KEYSTORIA is a collection of typing adventures for curious players, music lovers, keyboard enthusiasts, and friends who want to learn and play together. Explore a story, follow a song, challenge your speed, or practice real-world commands.</p>
       <div class="welcome-ways">
-        <article><span>01 / MOST POPULAR</span><strong>${ico("play",17)} SINGLE PLAYER</strong><p>Take on twenty-nine short story missions with ECHO, your built-in automated teammate. Switch roles, respond to threats, and help the characters reach the ending.</p></article>
+        <article><span>01 / MOST POPULAR</span><strong>${ico("play",17)} SINGLE PLAYER</strong><p>Take on thirty short story missions with ECHO, your built-in automated teammate. Switch roles, respond to threats, and help the characters reach the ending.</p></article>
         <article><span>02 / TOGETHER</span><strong>${ico("users",17)} TWO PLAYER CO-OP</strong><p>Invite a friend with a private room code. One player advances the mission while the other keeps danger away. Halfway through, you switch.</p></article>
         <article><span>03 / PRACTICE</span><strong>${ico("keyboard",17)} SPEED LAB + ACADEMY</strong><p>Race the clock in a classic typing test, or learn practical Linux, Windows PowerShell, and macOS commands in a safe simulation.</p></article>
       </div>
