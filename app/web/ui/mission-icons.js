@@ -5,6 +5,7 @@
  * identity without loading external icon fonts or image services.
  */
 const MARKS = {
+  concord_beacon: `<circle cx="32" cy="32" r="11"/><path d="M32 21V8m10 21 13-4M39 41l8 12M25 41l-8 12M22 29 9 25"/><circle cx="32" cy="6" r="4"/><circle cx="57" cy="24" r="4"/><circle cx="49" cy="56" r="4"/><circle cx="15" cy="56" r="4"/><circle cx="7" cy="24" r="4"/>`,
   verdant_sanctuary: `<path d="M7 48V29Q32 2 57 29v19Z M5 54h54M32 48V18M16 48V24m32 24V24M11 35h42"/><path d="M32 46c-14-1-17-12-13-15 8 0 13 6 13 15Zm0 0c14-1 17-12 13-15-8 0-13 6-13 15Z"/>`,
   stormglass_relay: `<path d="M5 54l15-20 8 10 13-30 18 40M30 54h23M41 14V7m-9 9q9-10 18 0m-24-6q15-15 30 0M41 23v23m-7-9h14"/><path d="M5 59h54"/>`,
   sunward_observatory: `<path d="M12 42h40M18 42l-6 14m34-14 6 14M24 42l-4 14m20-14 4 14M14 28h36v14H14Z M24 28v-8h16v8M32 20V8m-9 0 9 8 9-8"/><circle cx="32" cy="7" r="3"/><path d="M6 60h52"/>`,

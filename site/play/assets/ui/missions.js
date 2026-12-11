@@ -91,3 +91,5 @@ Object.assign(MISSIONS,{sunward_observatory:{name:"THE SUNWARD OBSERVATORY",tag:
 Object.assign(MISSIONS,{stormglass_relay:{name:"THE STORMGLASS RELAY",tag:"SCI-FI / ALPINE RESCUE",sub:"Restore the mountain communications network and verify a rescue corridor through the storm.",no:"28",danger:"EMERGENCY CHANNEL BREAKING UP",roleA:"SIGNAL KEEPER",roleB:"RIDGE ENGINEER",art:"stormglass_relay",quote:"No valley should disappear into silence."}});
 
 Object.assign(MISSIONS,{verdant_sanctuary:{name:"THE VERDANT SANCTUARY",tag:"SCI-FI / ECOLOGICAL RESCUE",sub:"Restore the sanctuary's life support and preserve its last living specimens.",no:"29",danger:"LIFE SUPPORT LOSING STABILITY",roleA:"BOTANIST",roleB:"HABITAT ENGINEER",art:"verdant_sanctuary",quote:"A living memory is worth saving."}});
+
+Object.assign(MISSIONS,{concord_beacon:{name:"THE CONCORD BEACON",tag:"SCI-FI / EXPEDITION FINALE",sub:"Reconnect five expedition worlds and restore their shared emergency beacon.",no:"30",danger:"CONCORD CHANNELS LOSING SYNC",roleA:"COORDINATOR",roleB:"ENGINEER",art:"concord_beacon",quote:"Five worlds. One light. Every voice matters."}});
