@@ -4,25 +4,33 @@ import { MISSIONS } from './missions.js';
 const HISTORY_KEY = "panic.history.v1";
 const CAREER_KEY = "panic.career.v1";
 const HISTORY_LIMIT = 24;
+const SEEN_LIMIT = 256;
 const WORLDS = ["station", "hollow", "outbreak"];
 const validMissions=values=>[...new Set((Array.isArray(values)?values:[]).filter(id=>typeof id==="string"&&Object.hasOwn(MISSIONS,id)))];
 
+function readJSON(storage,key,fallback) {
+  try { return JSON.parse(storage.getItem(key) || "null") ?? fallback; }
+  catch { return fallback; }
+}
+const validRunId=id=>typeof id==="string"&&id.length>0&&id.length<=128;
+const boundedHistory=entries=>{
+  const seen=new Set();
+  return (Array.isArray(entries)?entries:[]).filter(entry=>{
+    if(!entry||!validRunId(entry.runId)||seen.has(entry.runId))return false;
+    seen.add(entry.runId);return true;
+  }).slice(0,HISTORY_LIMIT);
+};
+const canonical=value=>value?.recordVersion===2&&Number.isSafeInteger(value.runs)&&value.runs>=0&&Array.isArray(value.recent)&&Array.isArray(value.seenRunIds);
 export function readHistory(storage = globalThis.localStorage) {
-  try {
-    const entries = JSON.parse(storage.getItem(HISTORY_KEY) || "[]");
-    return Array.isArray(entries)
-      ? entries.filter(entry => entry && typeof entry.runId === "string").slice(0, HISTORY_LIMIT)
-      : [];
-  } catch {
-    return [];
-  }
+  const value=readJSON(storage,CAREER_KEY,null);
+  return boundedHistory(canonical(value)?value.recent:readJSON(storage,HISTORY_KEY,[]));
 }
 
 function fromHistory(history) {
-  const wins = history.filter(run => run.won);
+  const wins = history.filter(run => run.won === true);
   return {
     runs: history.length, wins: wins.length,
-    best: history.reduce((max, run) => Math.max(max, run.score || 0), 0),
+    best: history.reduce((max, run) => Math.max(max, Number.isFinite(run.score)?run.score:0), 0),
     worlds: [...new Set(wins.map(run => run.mission).filter(id => WORLDS.includes(id)))],
     completedMissions: validMissions(wins.filter(run=>run.won===true).map(run=>run.mission)),
     mastery: masteryFromRuns(history),
@@ -35,11 +43,11 @@ function fromHistory(history) {
 export function readCareer(storage = globalThis.localStorage) {
   const fallback = fromHistory(readHistory(storage));
   try {
-    const value = JSON.parse(storage.getItem(CAREER_KEY) || "null");
+    const value = readJSON(storage, CAREER_KEY, null);
     if (!value || !Number.isSafeInteger(value.runs) || value.runs < 0) return fallback;
     return {
       runs: value.runs,
-      wins: Number.isSafeInteger(value.wins) ? Math.max(0, value.wins) : 0,
+      wins: Number.isSafeInteger(value.wins) ? Math.min(value.runs,Math.max(0,value.wins)) : 0,
       best: Number.isFinite(value.best) ? Math.max(0, value.best) : 0,
       worlds: validMissions([...(Array.isArray(value.worlds)?value.worlds:[]),...fallback.worlds]).filter(id=>WORLDS.includes(id)),
       completedMissions: validMissions([...validMissions(value.completedMissions),...validMissions(value.worlds),...fallback.completedMissions,...Object.keys(mergeMastery(value.mastery))]),
@@ -55,15 +63,17 @@ export function readCareer(storage = globalThis.localStorage) {
 
 export function recordResult(room, storage = globalThis.localStorage) {
   const history = readHistory(storage);
-  if (!["won", "lost"].includes(room.phase) || !room.runId) return history;
-  if (history.some(entry => entry.runId === room.runId)) return history;
+  if (!["won", "lost"].includes(room.phase) || !validRunId(room.runId) || !Object.hasOwn(MISSIONS,room.mission)) return history;
+  const previous=readJSON(storage,CAREER_KEY,null);
+  const seen=[...new Set([...(canonical(previous)?previous.seenRunIds.filter(validRunId):[]),...history.map(entry=>entry.runId)])].slice(0,SEEN_LIMIT);
+  if (seen.includes(room.runId)) return history;
 
-  const self = room.players.find(player => player.id === room.viewerId);
+  const self = (Array.isArray(room.players)?room.players:[]).find(player => player?.id === room.viewerId);
   const typing = room.typing?.find(stat => stat.id === room.viewerId);
   const record = {
     runId: room.runId, mission: room.mission, difficulty: room.difficulty,
     won: room.phase === "won", grade: room.finalGrade,
-    score: room.finalScore, accuracy: typing?.accuracy ?? 0,
+    score: Number.isFinite(room.finalScore)?Math.max(0,room.finalScore):0, accuracy: typing?.accuracy ?? 0,
     wpm: typing?.wpm ?? 0, streak: self?.bestStreak ?? 0,
     mistakes: self?.mistakes ?? 0, pulses: room.pulsesUsed ?? 0,
     solo: Boolean(room.solo), timestamp: Date.now(),
@@ -82,10 +92,11 @@ export function recordResult(room, storage = globalThis.localStorage) {
   };
   const recent = [record, ...history].slice(0, HISTORY_LIMIT);
   try {
-    // Both records are small, bounded or scalar and require no storage service.
-    storage.setItem(CAREER_KEY, JSON.stringify(updated));
-    storage.setItem(HISTORY_KEY, JSON.stringify(recent));
-  } catch { /* Private-browsing storage may be unavailable. */ }
+    // Commit counters, mastery, recent history and deduplication together.
+    // The legacy history key remains readable by older versions only.
+    storage.setItem(CAREER_KEY, JSON.stringify({...updated,recordVersion:2,recent,seenRunIds:[room.runId,...seen].slice(0,SEEN_LIMIT)}));
+  } catch { return history; }
+  try { storage.setItem(HISTORY_KEY, JSON.stringify(recent)); } catch { /* Canonical commit is already durable. */ }
   return recent;
 }
 
