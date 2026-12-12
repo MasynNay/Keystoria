@@ -1223,6 +1223,18 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(1, room.players[1].correct)
         self.assertEqual(100, room.stability)
 
+    def test_echo_scheduling_does_not_change_human_defense(self):
+        self.game.change_difficulty(self.room, self.host, "overdrive")
+        self.launch()
+        self.assertEqual(0, self.room.next_bot_at)
+        deadline = self.room.threat_due
+        self.clock.step(5.01)
+        self.game.tick(self.room)
+        self.assertEqual(deadline, self.room.threat_due)
+        self.assertIsNotNone(self.room.threat_target)
+        self.assertEqual(0, self.guest.correct)
+        self.assertEqual(100, self.room.stability)
+
     def test_echo_does_not_clear_an_already_expired_threat(self):
         room, human = self.game.create("SOLO", "concord_beacon", solo=True)
         self.game.change_difficulty(room, human, "overdrive")

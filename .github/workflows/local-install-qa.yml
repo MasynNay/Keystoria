@@ -32,7 +32,9 @@ jobs:
           python-version: '3.12'
       - name: Check Unix launcher syntax
         if: runner.os != 'Windows'
-        run: bash -n app/run_mac.command app/run_linux.sh
+        run: |
+          bash -n app/run_mac.command
+          bash -n app/run_linux.sh
       - name: Create clean virtual environment and verify local server
         run: python scripts/smoke-local-install.py
   docker:
