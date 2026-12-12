@@ -19,6 +19,8 @@ node --test app/tests/test_shift_queue.mjs
 node scripts/test-shift-browser.mjs
 node --test app/tests/test_skills_passport.mjs
 node scripts/test-passport-browser.mjs
+node --test app/tests/test_player_backup.mjs
+node scripts/test-player-backup-browser.mjs
 node scripts/test-vocabulary-browser.mjs
 node scripts/test-lyric-recovery.mjs
 node scripts/test-lyric-tick-compositor.mjs
