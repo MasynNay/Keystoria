@@ -18,8 +18,8 @@ import { moveStoryReel, jumpStoryReel } from "./ui/story-reel.js?v=0.2.2";
 import { downloadStoryRecap } from "./ui/story-recap.js?v=0.1.0";
 import { deploymentDisplay } from "./ui/deployment.js";
 import { safe, norm, timeString, pad, ico, tag } from "./ui/helpers.js";
-import { createViews } from "./ui/views.js?v=0.2.21-passport-expedition30";
-import { recordResult } from "./ui/progression.js?v=0.2.1";
+import { createViews } from "./ui/views.js?v=0.2.22-recovery";
+import { recordResult } from "./ui/progression.js?v=0.3.0";
 import { loadPreferences, savePreferences, applyPreferences } from "./ui/preferences.js";
 import { THEMES, THEME_IDS } from "./ui/themes.js";
 import { setupMobileTyping, patchMobileTraining, MOBILE_TYPING_MEDIA } from "./ui/mobile-typing.js?v=0.50.1";
@@ -348,7 +348,7 @@ function render() {
    }
  }
  if (layout === "briefing" && r) {
-   const signature = JSON.stringify([r.mission,r.readyPlayers,r.players.map(p=>p.connected)]);
+   const signature = JSON.stringify([r.mission,r.readyPlayers,r.paused,r.players.map(p=>p.connected)]);
    if (state.briefingSignature !== signature) {
      app.innerHTML=briefingTemplate(r);
      state.briefingSignature=signature;
@@ -364,6 +364,10 @@ function render() {
    const track = document.querySelector(".deployment-track");
    if (track) track.setAttribute("aria-valuenow", String(Math.max(0, r.countdownSeconds)));
  }
+ if (layout === "armed" && r) {
+   const signature=JSON.stringify([r.runId,r.paused,r.launchReadyPlayers]);
+   if(state.armedSignature!==signature){app.innerHTML=countdownTemplate(r);state.armedSignature=signature;}
+ }
  if (layout === "lobby" && r) {
    const signature = JSON.stringify([r.mission, r.difficulty, r.hostId, r.players.map(p => [p.id, p.connected])]);
    if (signature !== state.lobbySignature) {
@@ -373,7 +377,7 @@ function render() {
  }
  if (layout.startsWith("game-")) updateGame(r);
  if (layout === "speed") speedController.paint();
- if (layout === "switching") updateText("swap-seconds",Math.ceil(r.switchSeconds));
+ if (layout === "switching") updateText("swap-seconds",r.paused?"PAUSED":Math.ceil(r.switchSeconds));
  if (layout === "home" && !state.modal) {
    const status=$("#header-status"); if(status) status.textContent=BROWSER_EDITION?"PRACTICE ONLINE":state.online?"SERVER ONLINE":"CONNECTING";
  }

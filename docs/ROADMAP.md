@@ -1,3 +1,9 @@
+## Pre-1.0 reliability sprint
+
+Campaign milestone merged (623e135). Reconnect deadlines now resolve before late valid reconnects; expired lobby slots reclaim on access; briefing pauses/recovery, frozen snapshot timers, accusation cooldown preservation, duplicate disconnect handling and monotonic room target IDs across rematches. Late active-run reconnect can see the terminal loss rather than revive the mission. Six regression methods added; full CI pending. Preserve the 30 missions and 15 themes.
+
+Implemented atomic canonical career snapshot with bounded 256-run deduplication, 24 recent runs, legacy read/mirror compatibility, and storage failure tests. No extra storage key, no background tracking. Next gate: cross-mode progress export with schema validation, client stale-message/reconnect tests, deterministic all-world engine soak, packaging smoke checks and recorded manual accessibility/device results. Future exploration: local backup restore and portable journal (explicit user action only), optional accessibility profiles and replay practice. Do not call 1.0 complete until actual gates are verified.
+
 ## Expedition 30 — The Concord Beacon (development)
 
 The 30th mission connects Vela Canyon, Neris Basin, Sahri Expanse, Stormglass Ridge and Oriel Basin through an original shared emergency station. Eleven objectives, five independent world channels, new vector scenes, two-role coordination, and a new desynchronization meter. No earlier victory required. Full CI pending. The campaign content target is distinct from the 1.0 release gate.

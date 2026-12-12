@@ -5,7 +5,7 @@ import { learningPaths } from '../web/ui/learning-paths.js';
 import { masterySummary, mergeMastery, masteryFromRuns } from '../web/ui/story-mastery.js';
 import { reachedReelStep, reelFrame, storyReelTemplate } from '../web/ui/story-reel.js';
 import { campaignSummary, campaignAtlasTemplate, CAMPAIGN_IDS } from '../web/ui/campaign-atlas.js';
-import { readCareer, recordResult, MILESTONES } from '../web/ui/progression.js';
+import { readCareer, readHistory, recordResult, MILESTONES } from '../web/ui/progression.js';
 import { RHYTHM_CHALLENGES, rhythmOutcome } from '../web/ui/lyric-rhythm.js';
 import { parseLRC } from '../web/ui/lyric-lab-core.js';
 import { playerMilestones } from '../web/ui/player-milestones.js';
@@ -450,4 +450,22 @@ test('cinematic replay exposes an announced status and only enables reached-scen
  for(const id of CAMPAIGN_IDS){assert.ok(Array.isArray(SCENE_BEATS[id]),id);assert.equal(SCENE_BEATS[id].length,12,id);}
  assert.equal(masterySummary({}).total,90);
  assert.equal(campaignSummary({completedMissions:CAMPAIGN_IDS}).completed,30);
+ });
+
+ test('career commit survives legacy mirror failure and suppresses replayed old runs',()=>{
+ const map=new Map(),storage={getItem:k=>map.get(k)??null,setItem(k,v){if(k==='panic.history.v1')throw Error('quota');map.set(k,v)}};
+ const run=i=>({phase:'won',runId:'run-'+i,mission:'concord_beacon',difficulty:'standard',players:[],finalScore:123,finalGrade:'A'});
+ for(let i=0;i<40;i++)recordResult(run(i),storage);
+ assert.equal(readCareer(storage).runs,40);assert.equal(readHistory(storage).length,24);
+ recordResult(run(0),storage);assert.equal(readCareer(storage).runs,40);
+ assert.equal(readCareer(storage).mastery.concord_beacon.standard,'A');
+ assert.equal(JSON.parse(map.get('panic.career.v1')).seenRunIds.length,40);
+ });
+ test('failed canonical career write leaves previous saved progress intact and retry is safe',()=>{
+ const map=new Map([['panic.history.v1',JSON.stringify([{runId:'legacy',mission:'station',won:true,score:5}])]]);let fail=true;
+ const storage={getItem:k=>map.get(k)??null,setItem(k,v){if(fail&&k==='panic.career.v1')throw Error('quota');map.set(k,v)}};
+ const result={phase:'won',runId:'new',mission:'hollow',difficulty:'story',players:[],finalScore:30,finalGrade:'S'};
+ assert.equal(recordResult(result,storage).length,1);assert.equal(readCareer(storage).runs,1);
+ fail=false;recordResult(result,storage);recordResult(result,storage);
+ assert.equal(readCareer(storage).runs,2);assert.equal(readHistory(storage).length,2);assert.deepEqual(readCareer(storage).completedMissions,['station','hollow']);
  });

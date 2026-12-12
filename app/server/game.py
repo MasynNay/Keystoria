@@ -21,6 +21,7 @@ ROOM_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 MAX_ROOM_AGE = 45 * 60
 STALE_ROOM_AGE = 15 * 60
 RECONNECT_GRACE = 90
+LOBBY_RECONNECT_GRACE = 30
 MISSION_SECONDS = 210
 STAGE_GOALS = (5, 6)
 
@@ -187,6 +188,8 @@ class GameEngine:
         room = self.rooms.get(str(code).upper().strip())
         if not room:
             raise GameError("Room not found. Check the six-character code.")
+        if room.phase == "lobby":
+            self.tick(room)  # Reclaim expired slots even between periodic ticks.
         if room.phase != "lobby":
             raise GameError("This mission has already started.")
         if len(room.players) >= 2:
@@ -212,6 +215,14 @@ class GameEngine:
                        if not p.is_bot and secrets.compare_digest(p.token, token)), None)
         if not player:
             raise GameError("Your reconnect pass is no longer valid.")
+        now = self.clock()
+        # Resolve an expired pause before a valid pass can revive gameplay.
+        # A finished mission can still be rejoined to read its final results.
+        if room.phase == "lobby" or (room.paused_since is not None and
+                                     now - room.paused_since > RECONNECT_GRACE):
+            self.tick(room)
+        if room.player(player.id) is not player:
+            raise GameError("Your reconnect pass is no longer valid.")
         player.token = self._new_id()
         player.connected = True
         player.disconnected_at = None
@@ -225,6 +236,8 @@ class GameEngine:
                 room.next_threat_at += pause
             if room.next_bot_at:
                 room.next_bot_at += pause
+            if room.accusation_cooldown_until:
+                room.accusation_cooldown_until += pause
             if room.phase == "switching":
                 room.switch_until += pause
             if room.phase == "countdown":
@@ -235,10 +248,12 @@ class GameEngine:
         return room, player
 
     def disconnect(self, room: Room, player: Player) -> None:
+        if not player.connected or room.player(player.id) is not player:
+            return  # Repeated/stale disconnects cannot extend a grace period.
         player.connected = False
         player.disconnected_at = self.clock()
         room.touched = self.clock()
-        if room.phase in ("playing", "switching", "countdown", "armed") and room.paused_since is None:
+        if room.phase in ("briefing", "playing", "switching", "countdown", "armed") and room.paused_since is None:
             room.paused_since = self.clock()
             room.event(f"{player.name} lost connection. Mission paused.", "warning")
 
@@ -292,7 +307,7 @@ class GameEngine:
         room.threat_bag.clear()
         room.last_normal_threat = ""
         room.next_threat_at = room.next_bot_at = 0
-        room.target_seq = 0
+        # Target IDs remain monotonic across rematches in this room.
         room.sync_charge = room.pulses_used = 0
         room.sync_contributors.clear()
         room.crisis_active = room.crisis_triggered = False
@@ -428,6 +443,8 @@ class GameEngine:
             raise GameError("Your squad is not at the mission briefing.")
         if not player.connected or player.is_bot:
             raise GameError("Operator unavailable.")
+        if room.paused_since is not None or not all(p.connected for p in room.players):
+            raise GameError("Wait for your partner to reconnect.")
         room.briefing_ready.add(player.id)
         room.touched = self.clock()
         if room.briefing_ready == {p.id for p in room.players} and all(p.connected for p in room.players):
@@ -729,17 +746,20 @@ class GameEngine:
         if room.phase == "lobby":
             # Reclaim a disconnected lobby slot after a short reconnect window.
             departed = [p for p in room.players if not p.connected and not p.is_bot
-                        and p.disconnected_at is not None and now - p.disconnected_at > 30]
+                        and p.disconnected_at is not None and now - p.disconnected_at > LOBBY_RECONNECT_GRACE]
             for p in departed:
                 room.players.remove(p)
                 room.event(f"{p.name} left the squad. Their slot is open.", "warning")
                 if room.host_id == p.id and room.players:
                     room.host_id = room.players[0].id
+        if room.phase == "briefing":
+            if room.paused_since is not None and now - room.paused_since > RECONNECT_GRACE:
+                self._finish(room, False, "Connection timeout during mission briefing.")
+            return
         if room.phase == "countdown":
             if room.paused_since is not None:
                 if now - room.paused_since > RECONNECT_GRACE:
-                    self._finish(room, False)
-                    room.event("Connection timeout. Mission abandoned.", "warning")
+                    self._finish(room, False, "Connection timeout. Mission abandoned.")
                 return
             if now >= room.countdown_until:
                 room.phase = "armed"
@@ -753,8 +773,7 @@ class GameEngine:
         if room.phase == "playing":
             if room.paused_since is not None:
                 if now - room.paused_since > RECONNECT_GRACE:
-                    self._finish(room, False)
-                    room.event("Connection timeout. Mission abandoned.", "warning")
+                    self._finish(room, False, "Connection timeout. Mission abandoned.")
                 return
             elapsed = max(0, now - room.last_tick)
             room.last_tick = now
@@ -782,8 +801,7 @@ class GameEngine:
                 self._bot_action(room, now)
         elif room.phase == "switching" and room.paused_since is not None:
             if now - room.paused_since > RECONNECT_GRACE:
-                self._finish(room, False)
-                room.event("Connection timeout. Mission abandoned.", "warning")
+                self._finish(room, False, "Connection timeout. Mission abandoned.")
             return
         elif room.phase == "switching" and now >= room.switch_until:
             room.stage = 2
@@ -860,7 +878,9 @@ class GameEngine:
         role = room.role_for(viewer.id)
         target = room.hack_target if role == "hacker" else room.threat_target
         teammate = next((p for p in room.players if p.id != viewer.id), None)
-        threat_secs = max(0, room.threat_due - now) if room.threat_target else 0
+        # Report the frozen clock, not the wall time elapsed during a pause.
+        display_now = room.paused_since if room.paused_since is not None else now
+        threat_secs = max(0, room.threat_due - display_now) if room.threat_target else 0
         return {
             "code": room.code,
             "mission": room.mission,
@@ -885,8 +905,8 @@ class GameEngine:
             "stability": room.stability,
             "remaining": round(room.remaining, 1),
             "paused": room.paused_since is not None,
-            "switchSeconds": round(max(0, room.switch_until - now), 1),
-            "countdownSeconds": round(max(0, room.countdown_until - now), 1),
+            "switchSeconds": round(max(0, room.switch_until - display_now), 1),
+            "countdownSeconds": round(max(0, room.countdown_until - display_now), 1),
             "readyPlayers": sorted(room.briefing_ready),
             "launchReadyPlayers": sorted(room.launch_ready),
             "discovered": list(room.discoveries),
