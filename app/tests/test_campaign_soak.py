@@ -133,5 +133,55 @@ class CampaignSoak(unittest.TestCase):
         self.assertGreaterEqual(completed, 720)
 
 
+    def test_solo_all_worlds_all_difficulties_and_tactics(self):
+        completed = 0
+        for mission, difficulty in itertools.product(MISSIONS, DIFFICULTIES):
+            for tactic in WORLD_RULES[mission]["choices"]:
+                with self.subTest(mission=mission, difficulty=difficulty, tactic=tactic):
+                    clock = Clock()
+                    game = GameEngine(clock)
+                    room, human = game.create("SOLO", mission, solo=True)
+                    bot = room.players[1]
+                    room.rng.seed(f"solo/{mission}/{difficulty}/{tactic}")
+                    game.change_difficulty(room, human, difficulty)
+                    game.start(room, human)
+                    game.ready(room, human)
+                    clock.advance(10.1)
+                    game.tick(room)
+                    game.launch(room, human)
+                    disconnected = False
+                    for _ in range(1500):
+                        if room.phase in ("won", "lost"):
+                            break
+                        clock.advance(.25)
+                        game.tick(room)
+                        if room.phase != "playing":
+                            continue
+                        role = room.role_for(human.id)
+                        if room.stage == 2 and not disconnected:
+                            remaining = room.remaining
+                            game.disconnect(room, human)
+                            clock.advance(5)
+                            game.tick(room)
+                            self.assertEqual(remaining, room.remaining)
+                            game.reconnect(room.code, human.token)
+                            disconnected = True
+                        if role == "hacker" and room.tactic_active and room.tactic_choice is None:
+                            game.choose_tactic(room, human, tactic)
+                        else:
+                            target = room.hack_target if role == "hacker" else room.threat_target
+                            if target:
+                                self.assertTrue(game.submit(room, human, target["id"], target["text"]))
+                    self.assertEqual("won", room.phase, room.finish_reason)
+                    self.assertTrue(room.tactic_triggered)
+                    self.assertTrue(room.crisis_triggered)
+                    self.assertTrue(disconnected)
+                    self.assertEqual(0, human.mistakes)
+                    self.assertGreater(bot.correct, 0)
+                    self.assertEqual(bot.submitted_chars, bot.successful_chars)
+                    self.assertEqual(11, game.view(room, human)["objectivesComplete"])
+                    completed += 1
+        self.assertGreaterEqual(completed, 180)
+
 if __name__ == "__main__":
     unittest.main()

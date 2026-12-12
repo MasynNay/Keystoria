@@ -484,7 +484,8 @@ class GameEngine:
         room.event(room.rng.choice(MISSIONS[room.mission]["log"]))
         self._new_hack(room)
         self._new_threat(room, now)
-        room.next_bot_at = now + 5
+        if not room.is_solo:
+            room.next_bot_at = 0.0
 
     def _discover(self, room: Room) -> None:
         """Narrative clues become permanent run evidence, not just transient feed rows."""
@@ -626,6 +627,11 @@ class GameEngine:
         room.threat_total = duration
         room.threat_due = now + duration
         room.next_threat_at = 0.0
+        # ECHO defense is scheduled against this particular threat, not a
+        # free-running poll that can drift beyond a short Overdrive deadline.
+        # Never alter human defense windows or the co-op rules.
+        if defender.is_bot:
+            room.next_bot_at = now + min(5.0, duration * .65)
 
     def submit(self, room: Room, player: Player, target_id: str, value: str) -> bool:
         now = self.clock()
@@ -797,7 +803,7 @@ class GameEngine:
                     return
             if room.threat_target is None and room.next_threat_at and now >= room.next_threat_at:
                 self._new_threat(room, now)
-            if room.is_solo and now >= room.next_bot_at:
+            if room.is_solo and room.next_bot_at and now >= room.next_bot_at:
                 self._bot_action(room, now)
         elif room.phase == "switching" and room.paused_since is not None:
             if now - room.paused_since > RECONNECT_GRACE:
@@ -819,6 +825,7 @@ class GameEngine:
         bot = next(p for p in room.players if p.is_bot)
         if room.role_for(bot.id) == "defender":
             if room.threat_target:
+                bot.submitted_chars += len(room.threat_target["text"])
                 bot.correct += 1
                 bot.successful_chars += len(room.threat_target["text"])
                 bot.streak += 1
@@ -834,7 +841,9 @@ class GameEngine:
                     self._end_crisis(room, now)
                 else:
                     self._change_ambient(room, WORLD_RULES[room.mission]["defend"])
-            room.next_bot_at = now + room.rng.uniform(5.1, 7.2)
+            # The next threat schedules a fresh response. Idle polls cannot
+            # leave a stale bot deadline or consume random draws.
+            room.next_bot_at = 0.0
         else:
             if room.accusation_active:
                 # Solo partners solve the mystery automatically after a short delay.
@@ -843,6 +852,7 @@ class GameEngine:
                 room.next_bot_at = now + 6.0
                 return
             if room.hack_target:
+                bot.submitted_chars += len(room.hack_target["text"])
                 bot.correct += 1
                 bot.successful_chars += len(room.hack_target["text"])
                 bot.streak += 1
