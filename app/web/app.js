@@ -18,7 +18,7 @@ import { moveStoryReel, jumpStoryReel } from "./ui/story-reel.js?v=0.2.2";
 import { downloadStoryRecap } from "./ui/story-recap.js?v=0.1.0";
 import { deploymentDisplay } from "./ui/deployment.js";
 import { safe, norm, timeString, pad, ico, tag } from "./ui/helpers.js";
-import { createViews } from "./ui/views.js?v=0.2.22-recovery";
+import { createViews } from "./ui/views.js?v=0.2.23-backup";
 import { describeSessionRecovery } from "./ui/session-recovery.js";
 import { recordResult } from "./ui/progression.js?v=0.3.0";
 import { loadPreferences, savePreferences, applyPreferences } from "./ui/preferences.js";

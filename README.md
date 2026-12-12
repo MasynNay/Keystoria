@@ -88,6 +88,7 @@ The original built-in song, timed lyric display, playback controls, live typing 
 
 - **15 selectable visual themes.** Switch instantly between polished, high-contrast palettes in Settings. Your appearance stays saved across visits and does not change when you select another story.
 
+- **Portable Player Backup.** Export and explicitly replace selected local records in six supported sections. No account or upload; review the preview and keep a pre-restore file. Active rooms, credentials, typed drafts, media IDs and guided activity are excluded.
 - **30 cooperative story adventures.** Progress through themed missions by typing under pressure, with shared objectives and real-time multiplayer gameplay.
 - **Lyric Lab.** Practice typing along with synchronized lyrics, highlighted words, letter-by-letter feedback, and a flashing next-key cue. In normal mode, punctuation—including apostrophes and parentheses—is optional; strict punctuation remains an opt-in challenge. Search timeouts and service errors show actionable fallback messages, and the original demo works offline. On GitHub Pages, third-party video connections use a manual YouTube link. If the video is blocked or absent, choose **PRACTICE WITHOUT VIDEO** to continue the same timed lyric session; progress is preserved.
 - **Speed Lab.** Try timed word drills, dedicated Numpad numbers with CPM scoring, or six curated workplace word banks (legal, education, government, healthcare administration, finance, hospitality). WPM, accuracy, and records stay local.
