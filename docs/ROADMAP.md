@@ -1,3 +1,7 @@
+## Pre-1.0 portable player backup
+
+Version 1 local JSON backup, six selectable sections: campaign (canonical career, recent runs and per-world best scores), Academy badges/checkpoints, Speed Lab results, Lyric Lab result summaries, optional Passport and appearance/accessibility. No room tokens, drafts, media IDs, focus plans or guided activity. Explicit replace preview/confirmation, stale preview rejection, bounded schema validation, verified writes and best-effort rollback; not a multi-key transaction or simultaneous-tab synchronization. Browser and unit regression gates added. Existing progress is never silently merged. Next: deterministic all-30-world/difficulty engine soak, release packaging smoke matrix and real-device/assistive technology QA. Future work: portable focus plans and journal, optional safe merge for non-counter records, profile-level backups with migration tests and offline scenario rehearsal. All new features opt-in; do not market 1.0 until release gates pass.
+
 ## Pre-1.0 reliability sprint
 
 Campaign milestone merged (623e135). Reconnect deadlines now resolve before late valid reconnects; expired lobby slots reclaim on access; briefing pauses/recovery, frozen snapshot timers, accusation cooldown preservation, duplicate disconnect handling and monotonic room target IDs across rematches. Late active-run reconnect can see the terminal loss rather than revive the mission. Six regression methods added; full CI pending. Preserve the 30 missions and 15 themes.
