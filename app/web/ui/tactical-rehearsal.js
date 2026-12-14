@@ -3,7 +3,7 @@ const deepFreeze=v=>{if(v&&typeof v==='object'){Object.values(v).forEach(deepFre
 export const DRILLS=deepFreeze([
 {id:'heat',title:'Thermal recovery',setting:'Observatory training simulator',meter:'Heat',direction:'high',warning:65,start:72,integrity:76,seconds:50,brief:'The cooling circuit is strained. Reduce heat while preserving enough structural integrity and reserve time.',choices:[
 {id:'cool',label:'Open auxiliary cooling',effect:{meter:-34,integrity:0,seconds:-12},phrase:'open auxiliary cooling',note:'Cooling lowers heat at a reserve-time cost.'},
-{id:'brace',label:'Reinforce the chassis',effect:{meter:-12,integrity:18,seconds:-8},phrase:'reinforce the chassis',note:'Reinforcement protects structure, but heat remains elevated.'}]},
+{id:'brace',label:'Reinforce the chassis',effect:{meter:-6,integrity:18,seconds:-8},phrase:'reinforce the chassis',note:'Reinforcement protects structure, but heat remains elevated.'}]},
 {id:'signal',title:'Relay interference',setting:'Mountain relay simulator',meter:'Interference',direction:'high',warning:60,start:78,integrity:72,seconds:45,brief:'A weak emergency signal needs a stable path. Compare the two recovery plans.',choices:[
 {id:'shield',label:'Shield receiver',effect:{meter:-36,integrity:0,seconds:-13},phrase:'shield the training receiver',note:'The shield lowers interference.'},
 {id:'route',label:'Route through backup',effect:{meter:-24,integrity:-8,seconds:8},phrase:'route through backup',note:'The backup saves reserve time but strains equipment.'}]},
