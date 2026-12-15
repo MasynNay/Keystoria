@@ -16,17 +16,28 @@ def digest(data):
 
 
 def safe_name(name):
+    if not isinstance(name, str):
+        return False
     p = PurePosixPath(name)
-    return (not p.is_absolute() and len(p.parts) >= 2 and p.parts[0] == "keystoria"
-            and name == p.as_posix() and all(x not in ("..", ".") and ":" not in x
-                                            for x in p.parts) and "\\" not in name)
+    if p.is_absolute() or len(p.parts) < 2 or p.parts[0] != "keystoria" or name != p.as_posix():
+        return False
+    reserved = {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"} | {
+        prefix + str(i) for prefix in ("COM", "LPT") for i in range(1, 10)}
+    for part in p.parts:
+        if part in (".", "..") or part.endswith((" ", ".")) or re.search(r'[<>:"/\\|?*\x00-\x1f]', part):
+            return False
+        if part.split(".")[0].upper() in reserved:
+            return False
+    return True
 
 
-def extract_verified(folder, kind, output):
+def extract_verified(folder, kind, output, expected_commit=None):
     archives = list(folder.glob("*.zip" if kind == "zip" else "*.tar.gz"))
     if len(archives) != 1:
         raise ValueError("Expected exactly one candidate archive")
     archive = archives[0]
+    if archive.stat().st_size > LIMIT:
+        raise ValueError("Candidate archive exceeds size limit")
     sums = (folder / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines()
     if digest(archive.read_bytes()) + "  " + archive.name not in sums:
         raise ValueError("Archive checksum mismatch")
@@ -58,6 +69,8 @@ def extract_verified(folder, kind, output):
     manifest = json.loads(files["keystoria/MANIFEST.json"][1])
     if manifest.get("format") != "keystoria.source-candidate.v1" or not re.fullmatch(r"[0-9a-f]{40}", manifest.get("commit", "")):
         raise ValueError("Unsupported manifest")
+    if expected_commit is not None and manifest["commit"] != expected_commit:
+        raise ValueError("Candidate does not match expected commit")
     if manifest["commit"][:12] not in archive.name:
         raise ValueError("Manifest commit does not match archive name")
     expected = {"keystoria/MANIFEST.json", "keystoria/START-HERE.txt"}
@@ -71,6 +84,11 @@ def extract_verified(folder, kind, output):
             raise ValueError("Manifest content mismatch: " + name)
     if expected != files.keys():
         raise ValueError("Unlisted archive entries")
+    # A file must never also serve as another entry's directory (including on Windows).
+    folded = {name.casefold() for name in files}
+    for name in files:
+        if any(parent.as_posix().casefold() in folded for parent in PurePosixPath(name).parents):
+            raise ValueError("Archive file/directory collision")
     if output.exists():
         raise ValueError("Extraction destination must not already exist")
     output.mkdir(parents=True)
@@ -87,6 +105,7 @@ if __name__ == "__main__":
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--format", choices=["zip", "tar"], required=True)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--expected-commit", help="Require the full tested Git SHA")
     args = parser.parse_args()
-    manifest = extract_verified(args.candidate, args.format, args.out)
+    manifest = extract_verified(args.candidate, args.format, args.out, args.expected_commit)
     print(f"Verified and extracted {len(manifest['files'])} files from {manifest['commit']}")

@@ -52,7 +52,7 @@ jobs:
           name: keystoria-local-candidate-${{ github.sha }}
           path: candidate
       - name: Check archive and manifest; extract into path containing spaces
-        run: python scripts/check-release-candidate.py --candidate candidate --format ${{ matrix.format }} --out "extracted candidate"
+        run: python scripts/check-release-candidate.py --candidate candidate --format ${{ matrix.format }} --out "extracted candidate" --expected-commit ${{ github.sha }}
       - name: Launch actual extracted platform launcher twice and verify security
         env:
           KEYSTORIA_SMOKE_APP: ${{ github.workspace }}/extracted candidate/keystoria/app

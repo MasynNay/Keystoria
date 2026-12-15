@@ -19,6 +19,23 @@ EXCLUDED = {".env", ".git", ".venv", "__pycache__", "node_modules", ".DS_Store"}
 DOCS = {"docs/COOP-HOSTING-DECISION.md", "docs/RELEASE-EVIDENCE.md"}
 
 
+def safe_name(name):
+    if not isinstance(name, str):
+        return False
+    p = PurePosixPath(name)
+    if p.is_absolute() or len(p.parts) < 2 or p.parts[0] != "keystoria" or name != p.as_posix():
+        return False
+    reserved = {"CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$"} | {
+        prefix + str(i) for prefix in ("COM", "LPT") for i in range(1, 10)}
+    for part in p.parts:
+        if part in (".", "..") or part.endswith((" ", ".")) or re.search(r'[<>:"/\\|?*\x00-\x1f]', part):
+            return False
+        if part.split(".")[0].upper() in reserved:
+            return False
+    return True
+
+
+
 def allowed(path):
     p = PurePosixPath(path)
     if p.is_absolute() or ".." in p.parts or "\\" in path or any(x in EXCLUDED for x in p.parts):
@@ -49,6 +66,8 @@ def build(repo, ref, output):
         path = raw.decode("utf-8")
         if not allowed(path):
             continue
+        if not safe_name('keystoria/' + path):
+            raise ValueError('Nonportable tracked path: ' + path)
         mode, kind, sha = meta.decode().split()
         if kind != "blob" or mode not in ("100644", "100755"):
             raise ValueError("Unsupported tracked entry: " + path)

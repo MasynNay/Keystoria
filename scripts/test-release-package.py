@@ -87,12 +87,15 @@ class PackageTests(unittest.TestCase):
             self.assertEqual({f["path"] for f in manifest["files"]}, expected)
             for kind in ("zip", "tar"):
                 target = folder / kind
-                self.assertEqual(verify.extract_verified(out, kind, target), manifest)
+                self.assertEqual(verify.extract_verified(out, kind, target, commit), manifest)
                 self.assertEqual((target / "keystoria/app/web/index.html").read_text(), "app/web/index.html")
                 self.assertFalse((target / "keystoria/app/web/untracked.js").exists())
                 self.assertEqual((target / "keystoria/app/run_linux.sh").stat().st_mode & 0o777, 0o755)
                 with self.assertRaisesRegex(ValueError, "destination"):
                     verify.extract_verified(out, kind, target)
+            with self.assertRaisesRegex(ValueError, "expected commit"):
+                verify.extract_verified(out, "zip", folder / "wrong-commit", "0" * 40)
+            self.assertFalse((folder / "wrong-commit").exists())
             z.write_bytes(z.read_bytes() + b"corruption")
             with self.assertRaisesRegex(ValueError, "checksum"):
                 verify.extract_verified(out, "zip", folder / "corrupt")
@@ -124,9 +127,14 @@ class PackageTests(unittest.TestCase):
     def test_extractor_path_checks(self):
         for name in ("../outside", "/keystoria/file", "keystoria/../outside",
                      "keystoria/app/a\\b", "keystoria/app/C:drive", "keystoria//app/file",
-                     "keystoria/app/./file", "keystoria"):
+                     "keystoria/app/./file", "keystoria", "keystoria/app/CON.txt",
+                     "keystoria/app/NUL", "keystoria/app/LPT1.txt", "keystoria/app/COM9",
+                     "keystoria/app/folder./file", "keystoria/app/trailing ", "keystoria/app/a?b",
+                     "keystoria/app/a*b", "keystoria/app/a|b"):
             self.assertFalse(verify.safe_name(name), name)
+            self.assertFalse(pack.safe_name(name), name)
         self.assertTrue(verify.safe_name("keystoria/app/web/index.html"))
+        self.assertTrue(pack.safe_name("keystoria/app/web/index.html"))
 
     def test_missing_runtime_fails_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
