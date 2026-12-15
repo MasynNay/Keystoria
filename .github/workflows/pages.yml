@@ -42,6 +42,10 @@ jobs:
           diff app/web/ui/command-guides.js site/play/assets/ui/command-guides.js
           node --test app/tests/test_academy_checkpoint.mjs app/tests/test_lyric_word_feedback.mjs app/tests/test_lyric_history.mjs app/tests/test_mobile_typing.mjs app/tests/test_numpad.mjs app/tests/test_vocabulary.mjs app/tests/test_lyric_provider.mjs app/tests/test_video_match.mjs app/tests/test_theme_contrast.mjs app/tests/test_speed_insights.mjs app/tests/test_speed_activity.mjs app/tests/test_speed_history_restore.mjs
           diff app/web/ui/academy-checkpoint.js site/play/assets/ui/academy-checkpoint.js
+          diff app/web/ui/tactical-rehearsal.js site/play/assets/ui/tactical-rehearsal.js
+          diff app/web/ui/tactical-rehearsal-page.js site/play/assets/ui/tactical-rehearsal-page.js
+          diff app/web/tactical-rehearsal.html site/play/assets/tactical-rehearsal.html
+          diff app/web/styles/tactical-rehearsal.css site/play/assets/styles/tactical-rehearsal.css
           diff app/web/styles.css site/play/assets/styles.css
           diff app/web/styles/mobile-typing.css site/play/assets/styles/mobile-typing.css
           diff app/web/styles/v020.css site/play/assets/styles/v020.css
@@ -76,6 +80,8 @@ jobs:
           node scripts/test-passport-browser.mjs
           node --test app/tests/test_player_backup.mjs
           node scripts/test-player-backup-browser.mjs
+          node --test app/tests/test_tactical_rehearsal.mjs
+          node scripts/test-tactical-rehearsal-browser.mjs
           node scripts/test-vocabulary-browser.mjs
           node scripts/test-lyric-races.mjs
           node scripts/test-dialog-keyboard.mjs
@@ -139,6 +145,10 @@ jobs:
           node --check site/play/assets/ui/lyric-lab-controller.js
           node --test app/tests/test_lyric_word_feedback.mjs
           diff app/web/ui/academy-checkpoint.js site/play/assets/ui/academy-checkpoint.js
+          diff app/web/ui/tactical-rehearsal.js site/play/assets/ui/tactical-rehearsal.js
+          diff app/web/ui/tactical-rehearsal-page.js site/play/assets/ui/tactical-rehearsal-page.js
+          diff app/web/tactical-rehearsal.html site/play/assets/tactical-rehearsal.html
+          diff app/web/styles/tactical-rehearsal.css site/play/assets/styles/tactical-rehearsal.css
           diff app/web/styles.css site/play/assets/styles.css
           diff app/web/styles/mobile-typing.css site/play/assets/styles/mobile-typing.css
           diff app/web/styles/v020.css site/play/assets/styles/v020.css

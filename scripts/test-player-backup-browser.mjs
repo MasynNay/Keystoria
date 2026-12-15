@@ -4,7 +4,7 @@ const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
 try{
  for(const width of [390,1440]){
  const context=await browser.newContext({viewport:{width,height:844},isMobile:width<800,hasTouch:width<800,acceptDownloads:true});
- const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await context.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:8765'?route.continue():route.abort('internetdisconnected'));const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.goto('http://127.0.0.1:8765/play/?demo=1');
  await page.getByRole('link',{name:'OPEN PLAYER BACKUP'}).click();
  await page.getByRole('heading',{name:'Export a backup'}).waitFor();
