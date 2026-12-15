@@ -1,10 +1,10 @@
 name: Validate Local Release Candidate
 on:
   pull_request:
-    paths: ['docs/RELEASE-CANDIDATE.md', 'app/**', 'scripts/package-release.py', 'scripts/check-release-candidate.py', 'scripts/test-release-package.py', 'scripts/smoke-local-install.py', 'docs/RELEASE-EVIDENCE.md', 'docs/COOP-HOSTING-DECISION.md', '.github/workflows/release-package-qa.yml']
+    paths: ['docs/RELEASE-CANDIDATE.md', 'docs/MANUAL-ACCEPTANCE.md', 'app/**', 'scripts/package-release.py', 'scripts/check-release-candidate.py', 'scripts/test-release-package.py', 'scripts/smoke-local-install.py', 'docs/RELEASE-EVIDENCE.md', 'docs/COOP-HOSTING-DECISION.md', '.github/workflows/release-package-qa.yml']
   push:
     branches: [main]
-    paths: ['docs/RELEASE-CANDIDATE.md', 'app/**', 'scripts/package-release.py', 'scripts/check-release-candidate.py', 'scripts/test-release-package.py', 'scripts/smoke-local-install.py', 'docs/RELEASE-EVIDENCE.md', 'docs/COOP-HOSTING-DECISION.md', '.github/workflows/release-package-qa.yml']
+    paths: ['docs/RELEASE-CANDIDATE.md', 'docs/MANUAL-ACCEPTANCE.md', 'app/**', 'scripts/package-release.py', 'scripts/check-release-candidate.py', 'scripts/test-release-package.py', 'scripts/smoke-local-install.py', 'docs/RELEASE-EVIDENCE.md', 'docs/COOP-HOSTING-DECISION.md', '.github/workflows/release-package-qa.yml']
   workflow_dispatch:
 permissions:
   contents: read

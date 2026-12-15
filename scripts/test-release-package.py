@@ -34,6 +34,7 @@ class PackageTests(unittest.TestCase):
             a, z, t = pack.build(ROOT, "HEAD", out / "first")
             b, z2, t2 = pack.build(ROOT, "HEAD", out / "second")
             self.assertEqual(a, b)
+            self.assertTrue(pack.DOCS <= {entry["path"] for entry in a["files"]})
             self.assertEqual(z.read_bytes(), z2.read_bytes())
             self.assertEqual(t.read_bytes(), t2.read_bytes())
             expected = {"keystoria/" + f["path"]: f for f in a["files"]}
