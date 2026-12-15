@@ -7,7 +7,18 @@ try{
  const context=await browser.newContext({viewport:{width,height:844},isMobile:width<800,hasTouch:width<800,acceptDownloads:true});
  await context.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:8765'?route.continue():route.abort('internetdisconnected'));const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));
  await page.goto('http://127.0.0.1:8765/play/?demo=1');
- await page.getByRole('link',{name:'OPEN PLAYER BACKUP'}).click();
+ // Deliberately hold the entry module until the static document is visible.
+ let releaseModule;const holdModule=new Promise(resolve=>{releaseModule=resolve});
+ await page.route('**/ui/player-backup-page.js?*',async route=>{await holdModule;await route.continue()});
+ try{
+  const target=await page.getByRole('link',{name:'OPEN PLAYER BACKUP'}).getAttribute('href');
+  await page.goto(new URL(target,page.url()).href,{waitUntil:'commit'});
+  await page.getByRole('heading',{name:'Export a backup'}).waitFor();
+  for(const id of ['backup-export','backup-before','backup-file','backup-confirm','backup-apply'])
+   assert.equal(await page.locator('#'+id).isDisabled(),true,id+' before initialization');
+  assert.match(await page.getByRole('status').innerText(),/Loading backup controls/);
+ }finally{releaseModule()}
+
  await page.getByRole('heading',{name:'Export a backup'}).waitFor();
  await page.getByRole('status').filter({hasText:'Ready. No records changed.'}).waitFor();
  assert.equal(await page.locator('#export-sections input:checked').count(),6);

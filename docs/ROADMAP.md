@@ -1,3 +1,7 @@
+## Backup initialization hardening
+
+Static backup actions are disabled until the entry module installs all handlers. Confirmation is enabled only for a valid current preview. The browser test holds the entry module to recreate the startup race, then verifies downloaded JSON, unchanged unrelated keys and invalid-file handling. Both editions have a shared parity gate. No changes to existing backup schema or stored campaign records.
+
 ## Exact-revision release readiness (pre-1.0)
 
 The packaging PR passed all four workflows, including the extracted Windows, macOS and Ubuntu launchers. A read-only release readiness evaluator now requires nine exact-main-revision workflow successes, a current candidate artifact and eight explicit revision-bound manual acceptance records. A newer failure, cancelled run, stale revision, expired artifact or incomplete manual record blocks readiness. No publish action is present. Future: signed release evidence, real device performance benchmarks and accessibility regression expansion.
