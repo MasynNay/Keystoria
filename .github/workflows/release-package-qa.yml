@@ -1,10 +1,10 @@
 name: Validate Local Release Candidate
 on:
   pull_request:
-    paths: ['app/**', 'scripts/package-release.py', 'scripts/test-release-package.py', 'scripts/smoke-local-install.py', 'docs/**', '.github/workflows/release-package-qa.yml']
+    paths: ['app/**', 'scripts/package-release.py', 'scripts/check-release-candidate.py', 'scripts/test-release-package.py', 'scripts/smoke-local-install.py', 'docs/RELEASE-EVIDENCE.md', 'docs/COOP-HOSTING-DECISION.md', '.github/workflows/release-package-qa.yml']
   push:
     branches: [main]
-    paths: ['app/**', 'scripts/package-release.py', 'scripts/test-release-package.py', 'scripts/smoke-local-install.py', 'docs/**', '.github/workflows/release-package-qa.yml']
+    paths: ['app/**', 'scripts/package-release.py', 'scripts/check-release-candidate.py', 'scripts/test-release-package.py', 'scripts/smoke-local-install.py', 'docs/RELEASE-EVIDENCE.md', 'docs/COOP-HOSTING-DECISION.md', '.github/workflows/release-package-qa.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,16 +21,39 @@ jobs:
         run: python scripts/test-release-package.py
       - name: Build review-only source candidates
         run: python scripts/package-release.py --out candidate
-      - name: Validate checksum and launch extracted ZIP
-        run: |
-          (cd candidate && sha256sum -c SHA256SUMS.txt)
-          mkdir -p 'extracted candidate'
-          python -m zipfile -e candidate/*.zip 'extracted candidate'
-          KEYSTORIA_SMOKE_APP="$PWD/extracted candidate/keystoria/app" python scripts/smoke-local-install.py
-      - name: Retain verified candidates for review (not a public release)
+      - name: Retain candidate artifacts (not a public release)
         uses: actions/upload-artifact@v4
         with:
           name: keystoria-local-candidate-${{ github.sha }}
           path: candidate/
           retention-days: 7
           if-no-files-found: error
+  extracted-install:
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            format: tar
+          - os: macos-15
+            format: tar
+          - os: windows-2022
+            format: zip
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: keystoria-local-candidate-${{ github.sha }}
+          path: candidate
+      - name: Check archive and manifest; extract into path containing spaces
+        run: python scripts/check-release-candidate.py --candidate candidate --format ${{ matrix.format }} --out "extracted candidate"
+      - name: Launch actual extracted local server and verify security
+        env:
+          KEYSTORIA_SMOKE_APP: ${{ github.workspace }}/extracted candidate/keystoria/app
+        run: python scripts/smoke-local-install.py
