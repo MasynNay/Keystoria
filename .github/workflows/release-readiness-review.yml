@@ -1,0 +1,44 @@
+name: Review Release Readiness
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full SHA of the fixed main revision to audit
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate evaluator
+        run: node --test scripts/test-release-readiness.mjs
+      - name: Collect exact revision evidence and write review report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: ${{ inputs.commit }}
+        run: |
+          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "Use a full lowercase commit SHA"; exit 2; }
+          mkdir -p readiness
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$TARGET_SHA&per_page=100" --jq '.workflow_runs[]' | jq -s . > readiness/runs.json
+          gh api --paginate "repos/$GITHUB_REPOSITORY/actions/artifacts?per_page=100" --jq '.artifacts[]' | jq -s . > readiness/artifacts.json
+          node scripts/check-release-readiness.mjs --commit "$TARGET_SHA" --template --out readiness/manual-template.json
+          status=0
+          node scripts/check-release-readiness.mjs --commit "$TARGET_SHA" --runs readiness/runs.json --artifacts readiness/artifacts.json --out readiness/readiness.md || status=$?
+          if [ "$status" -eq 2 ]; then exit 2; fi
+          cat readiness/readiness.md >> "$GITHUB_STEP_SUMMARY"
+          echo "Manual acceptance is deliberately not collected by this workflow." >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain review report only
+        uses: actions/upload-artifact@v4
+        with:
+          name: keystoria-readiness-review-${{ inputs.commit }}
+          path: readiness/
+          retention-days: 7
+          if-no-files-found: error
