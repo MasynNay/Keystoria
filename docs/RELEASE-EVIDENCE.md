@@ -69,3 +69,7 @@ A maintainer can also run the **Review Release Readiness** workflow with the fix
 ## Backup startup regression
 
 PR #151 browser run 49608309210 timed out waiting for a backup download. The backup page previously rendered interactive controls before the module attached handlers. It now renders all action controls disabled, enables them after initialization, and enables confirmation only after successful validation. Browser regression deliberately delays the entry module, checks that controls remain disabled, releases the module, waits for readiness, and inspects the actual downloaded JSON. Both editions are byte-identical; the Pages gate checks that parity. The regression requires new CI results; earlier passes do not prove the corrected revision.
+
+## Consolidated candidate validation
+
+Both [PR #151](https://github.com/MasynNay/Keystoria/pull/151) and [PR #152](https://github.com/MasynNay/Keystoria/pull/152) passed all six PR workflows, including the full cross-profile backup regression. The latter merged as `57b4610295d6812611976e7bef5ebf5e3bbcd8bb`. This is historical PR evidence only. The [candidate marker](RELEASE-CANDIDATE.md) triggers all nine required workflows on the main revision that changes it; all results must refer to that fixed SHA. Update the marker for a new candidate rather than collecting different SHA results. The marker never publishes a release, and manual tests remain required. Existing specialist feature-branch triggers are retained for their relevant source paths.

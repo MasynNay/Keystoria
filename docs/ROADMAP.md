@@ -1,3 +1,7 @@
+## 1.0 candidate validation freeze
+
+PRs #151 and #152 merged after all six workflows passed on each, including full browser backup transfer. Candidate marker activates all nine required automated workflows on one reviewed main revision; regression guards the trigger contract. Draft candidate release notes and manual acceptance remain separate from actual release authorization. Prioritize closing candidate failures, recording real hardware acceptance and final distribution review rather than adding features.
+
 ## Pre-1.0 cross-profile backup acceptance
 
 Adds a real downloaded-file transfer regression across isolated browser profiles at desktop and mobile widths, testing all six sections, selective Passport consent, unchanged unrelated keys, re-export equality and stale preview rejection. Synthetic fixture uses the shipped progression engine; no user records. Manual acceptance runbook defines concrete pass criteria, separate from automated results. Pending CI; no publication or content changes.

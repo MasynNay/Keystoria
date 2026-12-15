@@ -3,12 +3,14 @@ name: Validate Clean Local Installation
 on:
   pull_request:
     paths:
+      - 'docs/RELEASE-CANDIDATE.md'
       - 'app/**'
       - 'scripts/smoke-local-install.py'
       - '.github/workflows/local-install-qa.yml'
   push:
     branches: [main]
     paths:
+      - 'docs/RELEASE-CANDIDATE.md'
       - 'app/**'
       - 'scripts/smoke-local-install.py'
       - '.github/workflows/local-install-qa.yml'

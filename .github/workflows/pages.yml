@@ -27,7 +27,7 @@ jobs:
           node-version: '22'
       - name: Validate JavaScript, scoring, and shared browser modules
         run: |
-          node --test scripts/test-release-readiness.mjs
+          node --test scripts/test-release-readiness.mjs scripts/test-release-candidate-triggers.mjs
           node --check scripts/test-release-browser.mjs
           node --check scripts/test-speed-history-restore.mjs
           node scripts/test-speed-incremental-score.mjs
