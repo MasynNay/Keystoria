@@ -84,10 +84,12 @@ def smoke():
                     ("/assets/incident-command.html", b"INCIDENT"),
                     ("/assets/shift-queue.html", b"SHIFT"),
                     ("/assets/ui/player-backup.js", b"keystoria.player-backup"),
+                    ("/assets/tactical-rehearsal.html", b"guided six-part circuit"),
+                    ("/assets/ui/tactical-rehearsal.js", b"startCircuit"),
                 ):
                     assert expected in request(base, path), path
                 asyncio.run(sockets(base))
-                print("PASS: clean local process, health, 8 asset routes, same-origin room and rejected foreign origin")
+                print("PASS: clean local process, health, 10 asset routes, same-origin room and rejected foreign origin")
             finally:
                 if process.poll() is None:
                     process.terminate()

@@ -9,8 +9,9 @@ This checklist is intentionally not a certificate of completion. Record the exac
 | All-world solo | ECHO matrix across all worlds, difficulties and tactics | Added; pending CI |
 | Local network security | Origin, ownership, reconnect, rate limit and private snapshot tests | Automated |
 | Portable backup | Round trip, selective restore, storage fault injection and browser UI | Automated |
-| Browser practice | Desktop/mobile typing, themes, lyric recovery, training | Automated |
-| Clean install | Linux, macOS, Windows Python 3.12, real process + assets + WebSocket | Added; pending CI |
+| Browser practice | Desktop/mobile typing, themes, lyric recovery, training; core practice with external services blocked | Automated; exact-commit CI required |
+| Guided rehearsal | All 64 choice sequences, keyboard navigation, hints, no storage changes | Added; exact-commit browser CI required |
+| Clean install | Linux, macOS 15, Windows Python 3.12, real process + assets + WebSocket | Added; pending CI |
 | Docker | Build and loopback-published HTTP smoke | Added; pending CI |
 | Real device | Physical phone typing and touch/keyboard interactions | Manual |
 | Accessibility | Keyboard-only, screen reader, large text, reduced motion and contrast | Manual |
@@ -29,6 +30,16 @@ This checklist is intentionally not a certificate of completion. Record the exac
 
 No personal data or credentials should appear in screenshots, logs or public evidence. Do not promote 1.0 solely because the content target is complete.
 
+## Verified installation evidence (PR #148)
+
+- Commit `6e570bc42aeb76aece6d31520295a1b2e6a14ede`: [clean installation run 49451987730](https://github.com/MasynNay/Keystoria/actions/runs/49451987730) passed all four jobs: Ubuntu 24.04, macOS 15, Windows 2022 and Docker. Prior macOS 14 jobs were cancelled before execution; they are not evidence of installation compatibility. This is automated clean-install evidence, not a manual double-click test.
+- The guided circuit branch extends the runtime asset smoke and verifies all browser practice modes under an external-service block. These changes require their own exact-commit results.
+
 ## Candidate packaging gate
 
 `python scripts/package-release.py --out candidate` builds deterministic ZIP and tar.gz local source candidates from a named committed tree, not untracked files or working-directory modifications. A SHA-256 file manifest and archive checksums identify exact content. CI checks byte reproducibility, permissions and archive equivalence, then checks archive and per-file checksums and runs the actual local server from the extracted TAR on Linux/macOS and ZIP on Windows, in a directory containing spaces. Artifacts are candidates, not verified until every matrix job passes. Candidate artifacts are retained for review only; no GitHub Release is published. Python and dependencies are required; archives are not native installers. Manual launcher and accessibility acceptance remain required for 1.0.
+
+## Guided rehearsal verification
+
+- [PR #149](https://github.com/MasynNay/Keystoria/pull/149), head `fb8cdcf26c74ea3392dc986ee7a0e9bb7fa52456`: all six validation workflows succeeded, including [the full browser gate](https://github.com/MasynNay/Keystoria/actions/runs/49590621244). Merged as `fc67e452ea74b22cc0712c534830df827d58c798`; exact merged production checks remain separate.
+- [PR #150 initial candidate workflow](https://github.com/MasynNay/Keystoria/actions/runs/49591507408): reproducible archive build and Windows/Linux extracted installs passed; macOS job cancelled. No pass inferred for a cancelled job.
