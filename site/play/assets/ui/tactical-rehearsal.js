@@ -35,3 +35,27 @@ export function submit(s,value){const d=getDrill(s);if(!d||s.phase!=='type'||typ
  return state({...s,...result,phase:'done',note:c.note});
 }
 export function compare(s){const d=getDrill(s);return d?d.choices.map(c=>({id:c.id,label:c.label,...previewChoice({...startDrill(d.id),phase:'choose'},c.id)})):[]}
+
+/** Optional guided session: six independent exercises, no persistent records. */
+export function startCircuit(){return deepFreeze({index:0,results:[]})}
+export function circuitDrill(c){return c&&Number.isInteger(c.index)&&c.index>=0&&c.index<DRILLS.length&&Array.isArray(c.results)&&c.results.length===c.index?startDrill(DRILLS[c.index].id):null}
+export function finishCircuitStep(c,s){
+ const initial=circuitDrill(c);
+ if(!initial||s?.phase!=='done'||s.id!==initial.id||!Number.isSafeInteger(s.mistakes)||s.mistakes<0)return c;
+ const expected=previewChoice(initial,s.choice);
+ if(!expected||['meter','integrity','seconds','warning','safe'].some(k=>expected[k]!==s[k]))return c;
+ return deepFreeze({index:c.index+1,results:[...c.results,{id:s.id,choice:s.choice,mistakes:s.mistakes,...expected}]});
+}
+export function circuitSummary(c){
+ if(!c||!Array.isArray(c.results))return null;
+ return Object.freeze({completed:c.results.length,total:DRILLS.length,stable:c.results.filter(r=>r.safe).length,corrections:c.results.reduce((n,r)=>n+r.mistakes,0),done:c.results.length===DRILLS.length});
+}
+/** The hint describes an expected word, never stores or echoes typed input. */
+export function commandHint(s,value=''){
+ const d=getDrill(s);if(!d||s.phase!=='type'||typeof value!=='string')return null;
+ const c=d.choices.find(x=>x.id===s.choice);if(!c)return null;
+ const expected=c.phrase.split(' '),actual=value.trim().split(/\s+/).filter(Boolean);
+ let i=0;while(i<expected.length&&actual[i]===expected[i])i++;
+ if(i===expected.length)return Object.freeze({kind:actual.length===i?'ready':'extra'});
+ return Object.freeze({kind:'word',position:i+1,total:expected.length,word:expected[i]});
+}
