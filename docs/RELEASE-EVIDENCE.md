@@ -45,3 +45,21 @@ No personal data or credentials should appear in screenshots, logs or public evi
 - [PR #150 initial candidate workflow](https://github.com/MasynNay/Keystoria/actions/runs/49591507408): reproducible archive build and Windows/Linux extracted installs passed; macOS job cancelled. No pass inferred for a cancelled job.
 
 The candidate smoke now invokes the actual platform launchers twice with a freshly prepared environment, external package indexes disabled after dependency setup, checks real HTTP/WebSocket behavior, requires a second launch on the occupied port to fail without affecting the first server, and verifies the test server stops. Browser opening is suppressed in CI. This is automated warm-start/restart verification, not a manual double-click or clean first-launch UX test.
+
+## Verified packaging milestone
+
+[PR #150](https://github.com/MasynNay/Keystoria/pull/150), head `724d38ddacf3ffebc9f27ef3f2988b8a2f0919bb`, passed all four workflows, including [all three extracted launcher jobs](https://github.com/MasynNay/Keystoria/actions/runs/49601331503). Merged as `cd4da670de69a0f3d99f1505a353c9cb30deacf0`. PR validation is not a substitute for exact main-revision evidence.
+
+## Exact-revision readiness report
+
+Choose a fixed main commit, not the moving branch name. The read-only evaluator expects GitHub Actions workflow and artifact JSON plus optional manually recorded acceptance. For example, from a repository checkout with an authenticated GitHub CLI:
+
+```bash
+SHA=$(git rev-parse HEAD)
+gh api --paginate "repos/MasynNay/Keystoria/actions/runs?head_sha=$SHA&per_page=100" --jq '.workflow_runs[]' | jq -s . > runs.json
+gh api --paginate "repos/MasynNay/Keystoria/actions/artifacts?per_page=100" --jq '.artifacts[]' | jq -s . > artifacts.json
+node scripts/check-release-readiness.mjs --commit "$SHA" --template --out manual.json
+node scripts/check-release-readiness.mjs --commit "$SHA" --runs runs.json --artifacts artifacts.json --manual manual.json --out readiness.md
+```
+
+Run the template command only once per revision. Complete each record only after doing the actual manual test: set status to passed or failed, record UTC date (YYYY-MM-DD), device/OS/browser/environment and concise observations. Never put credentials or personal records in the notes. Keep the evidence files local or in an explicitly reviewed release evidence store. The CLI refuses to overwrite existing output files. Exit 0 means all evidence is recorded, 1 means gates remain open, 2 means input/output error. This does not authorize or publish a release. Missing workflow results may be collected using the existing workflow_dispatch triggers on the intended main revision; do not use a newer SHA as a substitute. Artifact expiry must be checked again immediately before distribution. Checksums establish integrity, not publisher authenticity. Manual attestations are not proof that a test actually occurred.

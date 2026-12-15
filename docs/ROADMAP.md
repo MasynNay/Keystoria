@@ -1,3 +1,7 @@
+## Exact-revision release readiness (pre-1.0)
+
+The packaging PR passed all four workflows, including the extracted Windows, macOS and Ubuntu launchers. A read-only release readiness evaluator now requires nine exact-main-revision workflow successes, a current candidate artifact and eight explicit revision-bound manual acceptance records. A newer failure, cancelled run, stale revision, expired artifact or incomplete manual record blocks readiness. No publish action is present. Future: signed release evidence, real device performance benchmarks and accessibility regression expansion.
+
 ## Pre-1.0 launcher and candidate integrity sprint
 
 Guided Tactical Rehearsal merged after all six validation workflows passed. Candidate archives now incorporate it and require a complete tested commit match before extraction, reject nonportable Windows names and file/directory collisions, and cap compressed and expanded size. Expanded extracted-install QA executes the actual platform launchers twice, verifies occupied-port refusal without disrupting the running server, and checks shutdown; the environment is prepared first and package indexes disabled for warm startup. Direct Unix shell fixture tests passed; actual cross-platform runtime verification pending. Retain candidate artifacts only, not a stable release. Manual double-click, physical-device and real assistive-technology checks remain open. Future: signed installers, opt-in local release diagnostics, and OS-specific acceptance records.
