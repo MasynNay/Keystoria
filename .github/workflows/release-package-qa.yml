@@ -53,7 +53,7 @@ jobs:
           path: candidate
       - name: Check archive and manifest; extract into path containing spaces
         run: python scripts/check-release-candidate.py --candidate candidate --format ${{ matrix.format }} --out "extracted candidate"
-      - name: Launch actual extracted local server and verify security
+      - name: Launch actual extracted platform launcher twice and verify security
         env:
           KEYSTORIA_SMOKE_APP: ${{ github.workspace }}/extracted candidate/keystoria/app
-        run: python scripts/smoke-local-install.py
+        run: python scripts/smoke-local-install.py --launcher

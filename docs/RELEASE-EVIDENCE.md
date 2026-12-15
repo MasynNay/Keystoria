@@ -43,3 +43,5 @@ No personal data or credentials should appear in screenshots, logs or public evi
 
 - [PR #149](https://github.com/MasynNay/Keystoria/pull/149), head `fb8cdcf26c74ea3392dc986ee7a0e9bb7fa52456`: all six validation workflows succeeded, including [the full browser gate](https://github.com/MasynNay/Keystoria/actions/runs/49590621244). Merged as `fc67e452ea74b22cc0712c534830df827d58c798`; exact merged production checks remain separate.
 - [PR #150 initial candidate workflow](https://github.com/MasynNay/Keystoria/actions/runs/49591507408): reproducible archive build and Windows/Linux extracted installs passed; macOS job cancelled. No pass inferred for a cancelled job.
+
+The candidate smoke now invokes the actual platform launchers twice with a freshly prepared environment, external package indexes disabled after dependency setup, checks real HTTP/WebSocket behavior, requires a second launch on the occupied port to fail without affecting the first server, and verifies the test server stops. Browser opening is suppressed in CI. This is automated warm-start/restart verification, not a manual double-click or clean first-launch UX test.

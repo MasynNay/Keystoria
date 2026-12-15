@@ -8,6 +8,8 @@ import asyncio
 import json
 import os
 import socket
+import signal
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -50,18 +52,50 @@ async def sockets(base):
             assert exc.status == 403
 
 
-def smoke():
+def launcher_command():
+    if os.name == "nt":
+        return ["cmd.exe", "/d", "/c", "run_windows.bat"]
+    return ["bash", "run_mac.command" if sys.platform == "darwin" else "run_linux.sh"]
+
+
+def stop_process(process, launcher):
+    if process.poll() is not None:
+        return
+    if launcher and os.name == "nt":
+        # Only the PID started by this smoke test; includes its batch/server children.
+        subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
+    elif launcher:
+        os.killpg(process.pid, signal.SIGTERM)
+    else:
+        process.terminate()
+    try:
+        process.wait(timeout=10)
+    except subprocess.TimeoutExpired:
+        if launcher and os.name != "nt":
+            os.killpg(process.pid, signal.SIGKILL)
+        else:
+            process.kill()
+        process.wait(timeout=5)
+
+
+def smoke(launcher=False):
     with socket.socket() as sock:
         sock.bind(("127.0.0.1", 0))
         port = sock.getsockname()[1]
     env = dict(os.environ, PORT=str(port), PYTHONUNBUFFERED="1")
     env.pop("HOST", None)  # exercise the safe default, not wildcard binding
     base = f"http://127.0.0.1:{port}"
+    if launcher:
+        # A fully installed environment must launch without reaching package indexes.
+        env.update(KEYSTORIA_NO_BROWSER="1", PIP_NO_INDEX="1", PIP_DISABLE_PIP_VERSION_CHECK="1")
+    command = launcher_command() if launcher else [sys.executable, "-m", "server.app"]
     with tempfile.TemporaryDirectory(prefix="keystoria-smoke-log-") as folder:
         log_path = Path(folder) / "server.log"
         with log_path.open("w+b") as log:
-            process = subprocess.Popen([sys.executable, "-m", "server.app"], cwd=APP,
-                                       env=env, stdout=log, stderr=subprocess.STDOUT)
+            process = subprocess.Popen(command, cwd=APP, env=env, stdout=log,
+                                       stderr=subprocess.STDOUT,
+                                       start_new_session=launcher and os.name != "nt")
             try:
                 deadline = time.monotonic() + 35
                 while True:
@@ -89,30 +123,52 @@ def smoke():
                 ):
                     assert expected in request(base, path), path
                 asyncio.run(sockets(base))
+                if launcher:
+                    conflict = subprocess.run(command, cwd=APP, env=env, stdout=subprocess.PIPE,
+                                              stderr=subprocess.STDOUT, timeout=35)
+                    assert conflict.returncode != 0, "Second launcher unexpectedly succeeded"
+                    assert json.loads(request(base, "/health"))["status"] == "ok", "Original server interrupted"
+                    print("PASS: platform launcher refused occupied port without interrupting first server")
                 print("PASS: clean local process, health, 10 asset routes, same-origin room and rejected foreign origin")
             finally:
-                if process.poll() is None:
-                    process.terminate()
-                    try:
-                        process.wait(timeout=10)
-                    except subprocess.TimeoutExpired:
-                        process.kill()
-                        process.wait(timeout=5)
+                stop_process(process, launcher)
                 log.seek(0)
                 print(log.read().decode("utf-8", errors="replace"))
+    # Confirm the server created by this test actually stopped.
+    deadline = time.monotonic() + 10
+    while True:
+        with socket.socket() as probe:
+            probe.settimeout(.2)
+            if probe.connect_ex(("127.0.0.1", port)) != 0:
+                break
+        if time.monotonic() >= deadline:
+            raise RuntimeError("Test server still listening after shutdown")
+        time.sleep(.2)
 
 
 def main():
+    launcher = "--launcher" in sys.argv
     if "--inside-venv" in sys.argv:
-        smoke()
+        smoke(launcher)
+        if launcher:
+            smoke(launcher)  # fresh port, same warm environment; real restart
         return
+    if launcher and "KEYSTORIA_SMOKE_APP" not in os.environ:
+        raise SystemExit("--launcher requires an explicitly selected extracted candidate")
     with tempfile.TemporaryDirectory(prefix="keystoria-clean-install-") as folder:
-        venv = Path(folder) / "venv"
-        subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
-        python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
-        subprocess.run([str(python), "-m", "pip", "install", "-r", str(APP / "requirements.txt")], check=True)
-        subprocess.run([str(python), "-m", "pip", "check"], check=True)
-        subprocess.run([str(python), str(Path(__file__).resolve()), "--inside-venv"], check=True)
+        venv = APP / ".venv" if launcher else Path(folder) / "venv"
+        if venv.exists():
+            raise SystemExit("Refusing to modify an existing virtual environment")
+        try:
+            subprocess.run([sys.executable, "-m", "venv", str(venv)], check=True)
+            python = venv / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+            subprocess.run([str(python), "-m", "pip", "install", "-r", str(APP / "requirements.txt")], check=True)
+            subprocess.run([str(python), "-m", "pip", "check"], check=True)
+            args = [str(python), str(Path(__file__).resolve()), "--inside-venv"]
+            subprocess.run(args + (["--launcher"] if launcher else []), check=True)
+        finally:
+            if launcher and venv.exists():
+                shutil.rmtree(venv)
 
 
 if __name__ == "__main__":

@@ -8,6 +8,9 @@ if not exist ".venv\Scripts\python.exe" (
 ".venv\Scripts\python.exe" -m pip install -r requirements.txt
 if errorlevel 1 exit /b 1
 if "%PORT%"=="" set "PORT=8080"
-start "" "http://localhost:%PORT%"
+echo Open http://localhost:%PORT% in your browser. Press Ctrl+C to stop.
+if not "%KEYSTORIA_NO_BROWSER%"=="1" start "" "http://localhost:%PORT%"
 ".venv\Scripts\python.exe" -m server.app
-pause
+set "RESULT=%ERRORLEVEL%"
+if not "%KEYSTORIA_NO_BROWSER%"=="1" pause
+exit /b %RESULT%
