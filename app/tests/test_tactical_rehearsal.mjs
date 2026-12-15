@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {DRILLS,startDrill,getDrill,risk,previewChoice,choose,revise,submit,compare} from '../web/ui/tactical-rehearsal.js';
+import {DRILLS,startDrill,getDrill,risk,previewChoice,choose,revise,submit,compare,startCircuit,circuitDrill,finishCircuitStep,circuitSummary,commandHint} from '../web/ui/tactical-rehearsal.js';
 test('all twelve tactical branches apply the exact effects once, no timer or persistence',()=>{
  assert.equal(DRILLS.length,6);assert.equal(new Set(DRILLS.map(d=>d.id)).size,6);
  for(const d of DRILLS){
@@ -25,4 +25,38 @@ test('drills support both risk directions and meaningful tradeoffs',()=>{
  assert.equal(DRILLS.filter(d=>d.direction==='low').length,2);assert.equal(DRILLS.filter(d=>d.direction==='high').length,4);
  for(const d of DRILLS){const rows=compare(startDrill(d.id));assert.ok(rows.some(r=>r.safe));assert.notDeepEqual(rows.map(r=>r.meter)[0],rows.map(r=>r.meter)[1]);}
  assert.equal(compare(startDrill('heat'))[1].safe,false);assert.equal(compare(startDrill('habitat'))[1].safe,false);
+});
+test('all 64 complete circuit paths retain exactly six independent outcomes',()=>{
+ for(let mask=0;mask<64;mask++){
+  let circuit=startCircuit(),stable=0,corrections=0;
+  for(let i=0;i<6;i++){
+   const d=DRILLS[i],option=d.choices[(mask>>i)&1],s=circuitDrill(circuit);
+   assert.equal(s.id,d.id);assert.equal(s.phase,'choose');assert.equal(s.meter,d.start);
+   assert.equal(circuitSummary(circuit).completed,i);assert.equal(Object.isFrozen(circuit.results),true);
+   assert.equal(finishCircuitStep(circuit,s),circuit);
+   let typed=choose(s,option.id);typed=submit(typed,'wrong');typed=submit(typed,option.phrase);
+   const predicted=previewChoice(s,option.id);
+   assert.equal(finishCircuitStep(circuit,{...typed,meter:999}),circuit);
+   const next=finishCircuitStep(circuit,typed);assert.equal(next.index,i+1);
+   assert.equal(next.results.length,i+1);assert.equal(next.results[i].choice,option.id);assert.equal(next.results[i].safe,predicted.safe);
+   assert.equal(Object.isFrozen(next.results[i]),true);assert.equal(finishCircuitStep(next,typed),next);
+   assert.equal(circuit.results.length,i);stable+=Number(predicted.safe);corrections++;
+   circuit=next;
+  }
+  assert.deepEqual(circuitSummary(circuit),{completed:6,total:6,stable,corrections,done:true});
+  assert.equal(circuitDrill(circuit),null);
+ }
+});
+test('command hints identify the first incomplete expected word without changing state',()=>{
+ for(const d of DRILLS)for(const option of d.choices){
+  const s=choose(startDrill(d.id),option.id),words=option.phrase.split(' ');
+  assert.equal(commandHint(startDrill(d.id),''),null);
+  for(let i=0;i<words.length;i++){
+   assert.deepEqual(commandHint(s,words.slice(0,i).join(' ')),{kind:'word',position:i+1,total:words.length,word:words[i]});
+   assert.deepEqual(commandHint(s,[...words.slice(0,i),'WRONG'].join(' ')),{kind:'word',position:i+1,total:words.length,word:words[i]});
+  }
+  assert.deepEqual(commandHint(s,'  '+option.phrase.replaceAll(' ','  ')+' '),{kind:'ready'});
+  assert.deepEqual(commandHint(s,option.phrase+' extra'),{kind:'extra'});
+  assert.equal(s.mistakes,0);assert.equal(s.phase,'type');assert.equal(commandHint(submit(s,option.phrase),''),null);
+ }
 });

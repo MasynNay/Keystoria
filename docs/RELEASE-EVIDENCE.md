@@ -9,8 +9,9 @@ This checklist is intentionally not a certificate of completion. Record the exac
 | All-world solo | ECHO matrix across all worlds, difficulties and tactics | Added; pending CI |
 | Local network security | Origin, ownership, reconnect, rate limit and private snapshot tests | Automated |
 | Portable backup | Round trip, selective restore, storage fault injection and browser UI | Automated |
-| Browser practice | Desktop/mobile typing, themes, lyric recovery, training | Automated |
-| Clean install | Linux, macOS, Windows Python 3.12, real process + assets + WebSocket | Added; pending CI |
+| Browser practice | Desktop/mobile typing, themes, lyric recovery, training; core practice with external services blocked | Automated; exact-commit CI required |
+| Guided rehearsal | All 64 choice sequences, keyboard navigation, hints, no storage changes | Added; exact-commit browser CI required |
+| Clean install | Linux, macOS 15, Windows Python 3.12, real process + assets + WebSocket | Added; pending CI |
 | Docker | Build and loopback-published HTTP smoke | Added; pending CI |
 | Real device | Physical phone typing and touch/keyboard interactions | Manual |
 | Accessibility | Keyboard-only, screen reader, large text, reduced motion and contrast | Manual |

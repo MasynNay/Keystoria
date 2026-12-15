@@ -21,6 +21,8 @@ async function playAt(width){
   viewport:{width,height:844},isMobile:mobile,hasTouch:mobile,
   reducedMotion:'reduce',
  });
+ // Required offline-practice gate: the static app is served locally; external media and font services are unavailable.
+ await context.route('**/*',route=>new URL(route.request().url()).origin===base?route.continue():route.abort('internetdisconnected'));
  const page=await context.newPage();
  page.setDefaultTimeout(8000);
  if(negativeControl){
@@ -122,7 +124,7 @@ try {
  for(const width of [390,1440])await playAt(width);
  assert.deepEqual(errors,[],'all three browser practice modes must be free of uncaught errors');
  assert.deepEqual(socketUrls,[],'the Pages edition must never open the local story WebSocket');
- console.log('PASS: portfolio navigation, no hosted co-op, Speed/Numpad, original Lyric demo, Academy and mobile/desktop layout');
+ console.log('PASS: portfolio navigation, no hosted co-op, Speed/Numpad, original Lyric demo, Academy and mobile/desktop layout with external services blocked');
 }finally{
  await browser.close();
 }
