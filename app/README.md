@@ -199,3 +199,5 @@ MIT, subject to the third-party notices and terms applicable to any independentl
 ### Clean-install release checks
 
 From the repository root: `python scripts/smoke-local-install.py` creates a temporary virtual environment, installs dependencies, checks package consistency, launches the default loopback server on a free port, checks health and assets, and exercises real WebSocket origin rules. The CI matrix targets Linux, macOS and Windows, plus a separate loopback-published Docker container. It does not test double-click launcher behavior or physical devices. Check workflow results for the exact release commit.
+
+For headless/automation use, set `KEYSTORIA_NO_BROWSER=1` before starting the macOS or Windows launcher; Linux already prints the URL without opening a browser. Release-candidate tests prepare a fresh virtual environment, then exercise the actual launcher with package indexes disabled and verify port-conflict and restart behavior. Physical double-click and browser-opening checks remain manual.

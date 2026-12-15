@@ -34,3 +34,14 @@ No personal data or credentials should appear in screenshots, logs or public evi
 
 - Commit `6e570bc42aeb76aece6d31520295a1b2e6a14ede`: [clean installation run 49451987730](https://github.com/MasynNay/Keystoria/actions/runs/49451987730) passed all four jobs: Ubuntu 24.04, macOS 15, Windows 2022 and Docker. Prior macOS 14 jobs were cancelled before execution; they are not evidence of installation compatibility. This is automated clean-install evidence, not a manual double-click test.
 - The guided circuit branch extends the runtime asset smoke and verifies all browser practice modes under an external-service block. These changes require their own exact-commit results.
+
+## Candidate packaging gate
+
+`python scripts/package-release.py --out candidate` builds deterministic ZIP and tar.gz local source candidates from a named committed tree, not untracked files or working-directory modifications. A SHA-256 file manifest and archive checksums identify exact content. CI checks byte reproducibility, permissions and archive equivalence, then checks archive and per-file checksums and runs the actual local server from the extracted TAR on Linux/macOS and ZIP on Windows, in a directory containing spaces. Artifacts are candidates, not verified until every matrix job passes. Candidate artifacts are retained for review only; no GitHub Release is published. Python and dependencies are required; archives are not native installers. Manual launcher and accessibility acceptance remain required for 1.0.
+
+## Guided rehearsal verification
+
+- [PR #149](https://github.com/MasynNay/Keystoria/pull/149), head `fb8cdcf26c74ea3392dc986ee7a0e9bb7fa52456`: all six validation workflows succeeded, including [the full browser gate](https://github.com/MasynNay/Keystoria/actions/runs/49590621244). Merged as `fc67e452ea74b22cc0712c534830df827d58c798`; exact merged production checks remain separate.
+- [PR #150 initial candidate workflow](https://github.com/MasynNay/Keystoria/actions/runs/49591507408): reproducible archive build and Windows/Linux extracted installs passed; macOS job cancelled. No pass inferred for a cancelled job.
+
+The candidate smoke now invokes the actual platform launchers twice with a freshly prepared environment, external package indexes disabled after dependency setup, checks real HTTP/WebSocket behavior, requires a second launch on the occupied port to fail without affecting the first server, and verifies the test server stops. Browser opening is suppressed in CI. This is automated warm-start/restart verification, not a manual double-click or clean first-launch UX test.

@@ -2,7 +2,7 @@
 # Launch the local development server without clobbering another running copy.
 set -e
 cd "$(dirname "$0")"
-PORT="${PORT:-8080}"
+export PORT="${PORT:-8080}"
 
 # A suspended (^Z) server still owns its listening socket on macOS.
 if command -v lsof >/dev/null 2>&1 && lsof -nP -iTCP:"${PORT}" -sTCP:LISTEN -t | grep -q '[0-9]'; then
@@ -12,9 +12,12 @@ if command -v lsof >/dev/null 2>&1 && lsof -nP -iTCP:"${PORT}" -sTCP:LISTEN -t |
   exit 1
 fi
 
-if [ ! -d .venv ]; then
+if [ ! -x .venv/bin/python ]; then
   python3 -m venv .venv
 fi
 .venv/bin/python -m pip install -r requirements.txt
-(sleep 2; open "http://localhost:${PORT}") &
+echo "Open http://localhost:$PORT in your browser. Press Ctrl+C to stop."
+if [ "${KEYSTORIA_NO_BROWSER:-0}" != "1" ]; then
+  (sleep 2; open "http://localhost:${PORT}") &
+fi
 exec .venv/bin/python -m server.app
