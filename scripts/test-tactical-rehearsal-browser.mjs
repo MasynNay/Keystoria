@@ -8,6 +8,7 @@ try{for(const width of [320,390,1440]){
  const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
  if(width===320)await p.addInitScript(()=>{if(location.origin==='http://127.0.0.1:8765')localStorage.setItem('panic.preferences.v1',JSON.stringify({theme:'midnight',largerType:true,highContrast:true,reducedMotion:true}))});
  await p.goto('http://127.0.0.1:8765/play/?demo=1');await p.getByRole('link',{name:'OPEN TACTICAL REHEARSAL'}).click();
+ await p.getByRole('heading',{name:'Choose a rehearsal',exact:true}).waitFor();
  if(width===320){assert.equal(await p.locator('body').getAttribute('data-ui-theme'),'midnight');assert.equal(await p.locator('body').evaluate(e=>['larger-type','high-contrast','reduce-motion'].every(c=>e.classList.contains(c))),true)}
  const before=await p.evaluate(()=>JSON.stringify({...localStorage}));
  if(width!==320)for(const d of DRILLS){for(const c of d.choices){
