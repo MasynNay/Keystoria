@@ -28,3 +28,7 @@ This checklist is intentionally not a certificate of completion. Record the exac
 - Story: complete representative solo and two-human operations; reconnect during briefing, play and role switch; verify no hosted multiplayer claim in static edition.
 
 No personal data or credentials should appear in screenshots, logs or public evidence. Do not promote 1.0 solely because the content target is complete.
+
+## Candidate packaging gate
+
+`python scripts/package-release.py --out candidate` builds deterministic ZIP and tar.gz local source candidates from a named committed tree, not untracked files or working-directory modifications. A SHA-256 file manifest and archive checksums identify exact content. CI checks byte reproducibility, permissions and archive equivalence, then runs the actual local server from an extracted ZIP in a directory containing spaces. Candidate artifacts are retained for review only; no GitHub Release is published. Python and dependencies are required; archives are not native installers. Manual launcher and accessibility acceptance remain required for 1.0.

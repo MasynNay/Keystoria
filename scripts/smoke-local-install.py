@@ -15,7 +15,7 @@ import time
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
-APP = ROOT / "app"
+APP = Path(os.environ.get("KEYSTORIA_SMOKE_APP", str(ROOT / "app"))).resolve()
 
 
 def request(base, path):
