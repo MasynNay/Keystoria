@@ -2,13 +2,15 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
 import {DRILLS} from '../app/web/ui/tactical-rehearsal.js';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
-try{for(const width of [390,1440]){
- const ctx=await browser.newContext({viewport:{width,height:844},isMobile:width<800,hasTouch:width<800});
+try{for(const width of [320,390,1440]){
+ const ctx=await browser.newContext({viewport:{width,height:844},isMobile:width<800,hasTouch:width<800,reducedMotion:'reduce'});
  await ctx.route('**/*',route=>new URL(route.request().url()).origin==='http://127.0.0.1:8765'?route.continue():route.abort('internetdisconnected'));
  const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
+ if(width===320)await p.addInitScript(()=>{if(location.origin==='http://127.0.0.1:8765')localStorage.setItem('panic.preferences.v1',JSON.stringify({theme:'midnight',largerType:true,highContrast:true,reducedMotion:true}))});
  await p.goto('http://127.0.0.1:8765/play/?demo=1');await p.getByRole('link',{name:'OPEN TACTICAL REHEARSAL'}).click();
+ if(width===320){assert.equal(await p.locator('body').getAttribute('data-ui-theme'),'midnight');assert.equal(await p.locator('body').evaluate(e=>['larger-type','high-contrast','reduce-motion'].every(c=>e.classList.contains(c))),true)}
  const before=await p.evaluate(()=>JSON.stringify({...localStorage}));
- for(const d of DRILLS){for(const c of d.choices){
+ if(width!==320)for(const d of DRILLS){for(const c of d.choices){
  await p.getByRole('button',{name:'Practice '+d.title,exact:true}).click();
  await p.getByRole('button',{name:'Choose '+c.label,exact:true}).click();
  const input=p.getByLabel('Practice command',{exact:true});assert.equal(await input.evaluate(e=>e===document.activeElement),true);

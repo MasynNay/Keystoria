@@ -29,3 +29,8 @@ This checklist is intentionally not a certificate of completion. Record the exac
 - Story: complete representative solo and two-human operations; reconnect during briefing, play and role switch; verify no hosted multiplayer claim in static edition.
 
 No personal data or credentials should appear in screenshots, logs or public evidence. Do not promote 1.0 solely because the content target is complete.
+
+## Verified installation evidence (PR #148)
+
+- Commit `6e570bc42aeb76aece6d31520295a1b2e6a14ede`: [clean installation run 49451987730](https://github.com/MasynNay/Keystoria/actions/runs/49451987730) passed all four jobs: Ubuntu 24.04, macOS 15, Windows 2022 and Docker. Prior macOS 14 jobs were cancelled before execution; they are not evidence of installation compatibility. This is automated clean-install evidence, not a manual double-click test.
+- The guided circuit branch extends the runtime asset smoke and verifies all browser practice modes under an external-service block. These changes require their own exact-commit results.
