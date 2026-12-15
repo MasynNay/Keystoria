@@ -1,3 +1,7 @@
+## Pre-1.0 cross-profile backup acceptance
+
+Adds a real downloaded-file transfer regression across isolated browser profiles at desktop and mobile widths, testing all six sections, selective Passport consent, unchanged unrelated keys, re-export equality and stale preview rejection. Synthetic fixture uses the shipped progression engine; no user records. Manual acceptance runbook defines concrete pass criteria, separate from automated results. Pending CI; no publication or content changes.
+
 ## Backup initialization hardening
 
 Static backup actions are disabled until the entry module installs all handlers. Confirmation is enabled only for a valid current preview. The browser test holds the entry module to recreate the startup race, then verifies downloaded JSON, unchanged unrelated keys and invalid-file handling. Both editions have a shared parity gate. No changes to existing backup schema or stored campaign records.

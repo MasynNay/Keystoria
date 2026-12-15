@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {populateBackupFixture} from './backup-fixture.mjs';
+import {createBackup,parseBackup,previewRestore,restoreBackup} from '../app/web/ui/player-backup.js';
+import {recordResult} from '../app/web/ui/progression.js';
+import {LESSONS} from '../app/web/ui/lessons.js';
+const storage=()=>{const map=new Map();return {map,getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,String(v)),removeItem:k=>map.delete(k)}};
+test('portable transfer fixture represents all six valid sections',()=>{
+ const source=storage();populateBackupFixture(source,recordResult,LESSONS);
+ const bytes=createBackup(source),data=parseBackup(bytes);assert.equal(Object.keys(data.sections).length,6);
+ const target=storage();target.setItem('qa-unrelated','keep-target');
+ const ids=Object.keys(data.sections).filter(id=>id!=='passport');
+ assert.equal(restoreBackup(previewRestore(bytes,target,ids),target).ok,true);
+ assert.equal(target.getItem('keystoria.passport.v1'),null);
+ const {passport,...expected}=data.sections;
+ assert.deepEqual(parseBackup(createBackup(target)).sections,expected);
+ const before=new Map(target.map);assert.equal(restoreBackup(previewRestore(bytes,target,['passport']),target).ok,true);
+ for(const [k,v] of before)assert.equal(target.getItem(k),v);
+ assert.deepEqual(parseBackup(createBackup(target)),data);
+ const preview=previewRestore(bytes,target);target.setItem('panic.best.concord_beacon','999');
+ assert.equal(restoreBackup(preview,target).ok,false);assert.equal(target.getItem('panic.best.concord_beacon'),'999');
+});

@@ -21,6 +21,8 @@ node --test app/tests/test_skills_passport.mjs
 node scripts/test-passport-browser.mjs
 node --test app/tests/test_player_backup.mjs
 node scripts/test-player-backup-browser.mjs
+node --test scripts/test-backup-transfer-fixture.mjs
+node scripts/test-backup-transfer-browser.mjs
 node --test app/tests/test_tactical_rehearsal.mjs
 node scripts/test-tactical-rehearsal-browser.mjs
 node scripts/test-vocabulary-browser.mjs
