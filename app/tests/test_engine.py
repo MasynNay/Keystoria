@@ -1177,6 +1177,78 @@ class EngineTests(unittest.TestCase):
         self.game.tick(self.room)
         self.assertEqual("lost", self.room.phase)
 
+    def test_echo_defense_deadline_tracks_each_new_threat(self):
+        for difficulty in ("story", "standard", "overdrive"):
+            with self.subTest(difficulty=difficulty):
+                room, human = self.game.create("SOLO", "concord_beacon", solo=True)
+                self.game.change_difficulty(room, human, difficulty)
+                self.game.start(room, human)
+                self.game.ready(room, human)
+                self.clock.step(10.1)
+                self.game.tick(room)
+                self.game.launch(room, human)
+                bot = room.players[1]
+                for _ in range(12):
+                    self.assertLess(room.next_bot_at, room.threat_due)
+                    self.assertGreater(room.next_bot_at, self.clock())
+                    self.clock.step(room.next_bot_at - self.clock() + .001)
+                    self.game.tick(room)
+                    self.assertEqual("playing", room.phase)
+                    self.assertIsNone(room.threat_target)
+                    self.assertEqual(0, room.next_bot_at)
+                    self.clock.step(1.01)
+                    self.game.tick(room)
+                self.assertEqual(12, bot.correct)
+                self.assertEqual(bot.successful_chars, bot.submitted_chars)
+                self.assertEqual(100, room.stability)
+
+    def test_echo_recovery_shifts_target_and_response_together(self):
+        room, human = self.game.create("SOLO", "concord_beacon", solo=True)
+        self.game.change_difficulty(room, human, "overdrive")
+        self.game.start(room, human)
+        self.game.ready(room, human)
+        self.clock.step(10.1)
+        self.game.tick(room)
+        self.game.launch(room, human)
+        due = room.threat_due
+        response = room.next_bot_at
+        self.game.disconnect(room, human)
+        self.clock.step(9)
+        self.game.tick(room)
+        self.game.reconnect(room.code, human.token)
+        self.assertAlmostEqual(due + 9, room.threat_due)
+        self.assertAlmostEqual(response + 9, room.next_bot_at)
+        self.clock.step(room.next_bot_at - self.clock() + .001)
+        self.game.tick(room)
+        self.assertEqual(1, room.players[1].correct)
+        self.assertEqual(100, room.stability)
+
+    def test_echo_scheduling_does_not_change_human_defense(self):
+        self.game.change_difficulty(self.room, self.host, "overdrive")
+        self.launch()
+        self.assertEqual(0, self.room.next_bot_at)
+        deadline = self.room.threat_due
+        self.clock.step(5.01)
+        self.game.tick(self.room)
+        self.assertEqual(deadline, self.room.threat_due)
+        self.assertIsNotNone(self.room.threat_target)
+        self.assertEqual(0, self.guest.correct)
+        self.assertEqual(100, self.room.stability)
+
+    def test_echo_does_not_clear_an_already_expired_threat(self):
+        room, human = self.game.create("SOLO", "concord_beacon", solo=True)
+        self.game.change_difficulty(room, human, "overdrive")
+        self.game.start(room, human)
+        self.game.ready(room, human)
+        self.clock.step(10.1)
+        self.game.tick(room)
+        self.game.launch(room, human)
+        self.clock.step(room.threat_due - self.clock() + .01)
+        self.game.tick(room)
+        self.assertEqual(0, room.players[1].correct)
+        self.assertLess(room.stability, 100)
+        self.assertEqual("playing", room.phase)
+
     def test_solo_room_has_bot_which_types(self):
         room, host = self.game.create("LONE_WOLF", "outbreak", solo=True)
         self.game.start(room, host)

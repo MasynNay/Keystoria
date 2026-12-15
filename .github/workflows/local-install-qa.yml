@@ -1,0 +1,59 @@
+name: Validate Clean Local Installation
+
+on:
+  pull_request:
+    paths:
+      - 'app/**'
+      - 'scripts/smoke-local-install.py'
+      - '.github/workflows/local-install-qa.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'scripts/smoke-local-install.py'
+      - '.github/workflows/local-install-qa.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  clean-install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2022]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check Unix launcher syntax
+        if: runner.os != 'Windows'
+        run: |
+          bash -n app/run_mac.command
+          bash -n app/run_linux.sh
+      - name: Create clean virtual environment and verify local server
+        run: python scripts/smoke-local-install.py
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and check loopback-published container
+        run: |
+          docker build -t keystoria-smoke app
+          cid=$(docker run -d -p 127.0.0.1::8080 keystoria-smoke)
+          trap 'docker logs "$cid"; docker rm -f "$cid"' EXIT
+          addr=$(docker port "$cid" 8080/tcp)
+          for i in $(seq 1 30); do
+            if curl -fsS "http://$addr/health" | python -c 'import json,sys; assert json.load(sys.stdin)["status"]=="ok"'; then
+              curl -fsS "http://$addr/assets/player-backup.html" -o /tmp/keystoria-backup.html
+              grep -q 'Restore selected sections' /tmp/keystoria-backup.html
+              exit 0
+            fi
+            sleep 1
+          done
+          exit 1

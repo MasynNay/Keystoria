@@ -118,6 +118,8 @@ Open **https://keystoria.masynnay.com/play/** for Lyric Lab, Speed Lab, and Fiel
 
 **Windows:** Open `app/` and run `run_windows.bat`.
 
+**Linux:** Open `app/` and run `bash run_linux.sh`. The server defaults to local-only access.
+
 **Manual setup** (Python 3.10+):
 
 ```bash

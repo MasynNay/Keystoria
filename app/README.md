@@ -2,9 +2,9 @@
 
 **Every key opens a world.** A collection of story-driven typing games and practice experiences.
 
-Keystoria brings together twenty-four illustrated cooperative story missions, Lyric Lab, Speed Lab, and Field Academy. Story Mode combines keyboard practice with original illustrated adventures. One operator completes the mission while another intercepts threats. In **Single Player**, ECHO handles the other position automatically. In **Two Player**, a friend joins by room code. Players switch roles midway through a mission.
+Keystoria brings together thirty illustrated cooperative story missions, Lyric Lab, Speed Lab, and Field Academy. Story Mode combines keyboard practice with original illustrated adventures. One operator completes the mission while another intercepts threats. In **Single Player**, ECHO handles the other position automatically. In **Two Player**, a friend joins by room code. Players switch roles midway through a mission.
 
-> **v0.24 — The Keystoria Rebrand.** An actively developed open-source portfolio prototype, not a finished commercial game. Six new original adventures expand the campaign to twenty-four missions. The game uses local SVG/CSS animation; it is not AAA/film-grade 3D and does not require downloaded cutscene videos.
+> **Pre-1.0 development.** An actively developed open-source portfolio prototype, not a finished commercial game. The original thirty-mission content target is merged. The game uses local SVG/CSS animation; it is not AAA/film-grade 3D and does not require downloaded cutscene videos.
 
 See [portfolio deployment options](docs/PORTFOLIO_DEPLOYMENT.md) before hosting: **GitHub Pages is not sufficient for the live campaign** because multiplayer and automatic video matching use a Python server. A static portfolio showcase can display screenshots and explain the project.
 
@@ -39,7 +39,7 @@ The project was formerly called **Panic Protocol**. Keystoria is the current nam
 
 ## Get started
 
-Requirements: Python **3.9+** (3.12 recommended), pip, and a modern desktop browser. No account, API key, database, or external game emulator is required.
+Requirements: Python **3.10+** (3.12 recommended and used by the clean-install CI matrix), pip, and a modern desktop browser. No account, API key, database, or external game emulator is required.
 
 **macOS**
 
@@ -47,11 +47,11 @@ Requirements: Python **3.9+** (3.12 recommended), pip, and a modern desktop brow
 2. Double-click `run_mac.command` or run `bash run_mac.command` inside Terminal.
 3. Open **http://localhost:8080**. To use a different port: `PORT=8089 bash run_mac.command`.
 
-**Windows:** Double-click `run_windows.bat`. **Linux:** Run `python3 -m venv .venv`, then `.venv/bin/pip install -r requirements.txt`, followed by `.venv/bin/python -m server.app`.
+**Windows:** Double-click `run_windows.bat`. **Linux:** From this folder run `bash run_linux.sh` (install Python's venv package if your distribution requires it). Open http://localhost:8080. Use `PORT=8089 bash run_linux.sh` for another port.
 
-The homepage initially shows **three featured mission cards**; click **VIEW ALL 24 MISSIONS** to expand the gallery. Your selected mission stays visible when you collapse it again.
+The homepage initially shows **three featured mission cards**; click **VIEW ALL 30 MISSIONS** to expand the gallery. Your selected mission stays visible when you collapse it again.
 
-The welcome guide appears on each visit to the main page. Choose **Single Player / Play with ECHO** to start on your own, or **Two Player / Invite a Friend** to host a private room. You can select any of the twenty-four missions before starting.
+The welcome guide appears on each visit to the main page. Choose **Single Player / Play with ECHO** to start on your own, or **Two Player / Invite a Friend** to host a private room. You can select any of the thirty missions before starting.
 
 In a story, read the briefing and confirm you're ready. A **10-second preparation countdown** runs, then the mission waits for you to press **PLAY MISSION**. In duo mode both humans press Play. The clock and enemies stay paused until the game begins.
 
@@ -195,3 +195,7 @@ See [Architecture](docs/ARCHITECTURE.md), [Completion matrix](docs/COMPLETION_MA
 ## License
 
 MIT, subject to the third-party notices and terms applicable to any independently used components. This prototype ships no copyrighted music, game ROMs, or hosted video assets.
+
+### Clean-install release checks
+
+From the repository root: `python scripts/smoke-local-install.py` creates a temporary virtual environment, installs dependencies, checks package consistency, launches the default loopback server on a free port, checks health and assets, and exercises real WebSocket origin rules. The CI matrix targets Linux, macOS and Windows, plus a separate loopback-published Docker container. It does not test double-click launcher behavior or physical devices. Check workflow results for the exact release commit.
