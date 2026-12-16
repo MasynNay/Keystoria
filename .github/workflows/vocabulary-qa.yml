@@ -1,8 +1,9 @@
 name: Validate Speed Lab Vocabulary
 on:
   push:
-    branches: [feature/speed-lab-industry-packs-2026-11-11]
+    branches: [main, feature/speed-lab-industry-packs-2026-11-11]
     paths:
+      - 'docs/RELEASE-CANDIDATE.md'
       - '.github/workflows/vocabulary-qa.yml'
       - 'app/web/ui/speed-engine.js'
       - 'site/play/assets/ui/speed-engine.js'
@@ -15,6 +16,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'docs/RELEASE-CANDIDATE.md'
       - '.github/workflows/vocabulary-qa.yml'
       - 'app/web/ui/speed-engine.js'
       - 'site/play/assets/ui/speed-engine.js'

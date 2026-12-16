@@ -1,9 +1,17 @@
 name: Validate Numpad Challenge
 on:
   push:
-    branches: [feature/speed-lab-numpad-2026-11-09]
+    branches: [main, feature/speed-lab-numpad-2026-11-09]
+    paths:
+      - 'docs/RELEASE-CANDIDATE.md'
+      - 'app/web/ui/speed-*'
+      - 'site/play/assets/ui/speed-*'
+      - 'app/tests/test_numpad.mjs'
+      - 'scripts/test-numpad-browser.mjs'
+      - '.github/workflows/numpad-qa.yml'
   pull_request:
     paths:
+      - 'docs/RELEASE-CANDIDATE.md'
       - 'app/web/ui/speed-*'
       - 'site/play/assets/ui/speed-*'
       - 'app/tests/test_numpad.mjs'

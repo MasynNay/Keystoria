@@ -1,8 +1,9 @@
 name: Validate Lyric Provider Recovery
 on:
   push:
-    branches: [feature/lyric-provider-recovery-2026-11-11]
+    branches: [main, feature/lyric-provider-recovery-2026-11-11]
     paths:
+      - 'docs/RELEASE-CANDIDATE.md'
       - '.github/workflows/lyric-recovery-qa.yml'
       - '.github/workflows/pages.yml'
       - 'app/web/ui/lyric-lab-core.js'
@@ -16,6 +17,7 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'docs/RELEASE-CANDIDATE.md'
       - '.github/workflows/lyric-recovery-qa.yml'
       - '.github/workflows/pages.yml'
       - 'app/web/ui/lyric-lab-core.js'

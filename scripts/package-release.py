@@ -16,7 +16,8 @@ TOP = {"README.md", "LICENSE", "CHANGELOG.md", "Dockerfile", "requirements.txt",
 REQUIRED = {"app/" + p for p in TOP} | {"app/server/app.py", "app/web/index.html",
                                       "app/web/ui/missions.js", "app/web/player-backup.html"}
 EXCLUDED = {".env", ".git", ".venv", "__pycache__", "node_modules", ".DS_Store"}
-DOCS = {"docs/COOP-HOSTING-DECISION.md", "docs/RELEASE-EVIDENCE.md"}
+DOCS = {"docs/COOP-HOSTING-DECISION.md", "docs/RELEASE-EVIDENCE.md",
+        "docs/MANUAL-ACCEPTANCE.md", "docs/RELEASE-CANDIDATE.md"}
 
 
 def safe_name(name):
@@ -83,7 +84,7 @@ def build(repo, ref, output):
                 "files": [{"path": p, "sha256": digest(b), "size": len(b), "mode": oct(m)}
                           for p, (m, b) in sorted(files.items())]}
     files["MANIFEST.json"] = (0o644, (json.dumps(manifest, sort_keys=True, indent=2) + "\n").encode())
-    files["START-HERE.txt"] = (0o644, b"Keystoria local source candidate (not a stable 1.0 release).\nPython 3.12 recommended; see app/README.md.\nOpen app/ and use the platform launcher. Local server defaults to loopback.\nDependencies are installed on first launch; this is not a standalone or offline installer.\n")
+    files["START-HERE.txt"] = (0o644, b"Keystoria local source candidate (not a stable 1.0 release).\nPython 3.12 recommended; see app/README.md.\nOpen app/ and use the platform launcher. Local server defaults to loopback.\nReview docs/RELEASE-CANDIDATE.md and docs/MANUAL-ACCEPTANCE.md before distribution.\nDependencies are installed on first launch; this is not a standalone or offline installer.\n")
     output.mkdir(parents=True, exist_ok=True)
     stem = "keystoria-local-candidate-" + commit[:12]
     zpath, tpath = output / (stem + ".zip"), output / (stem + ".tar.gz")
