@@ -5,6 +5,9 @@ on:
       - 'scripts/rehearsal-authoring.mjs'
       - 'scripts/validate-rehearsal-pack.mjs'
       - 'scripts/test-rehearsal-authoring.mjs'
+      - 'scripts/build-rehearsal-editor.mjs'
+      - 'scripts/test-rehearsal-editor*.mjs'
+      - 'scripts/rehearsal-editor/**'
       - 'docs/examples/rehearsal-pack-v1.json'
       - 'docs/REHEARSAL-AUTHORING.md'
       - 'app/web/ui/tactical-rehearsal.js'
@@ -16,12 +19,18 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/test-rehearsal-authoring.mjs
+      - run: node --test scripts/test-rehearsal-authoring.mjs scripts/test-rehearsal-editor.mjs
       - run: node scripts/validate-rehearsal-pack.mjs --builtin --strict
       - run: node scripts/validate-rehearsal-pack.mjs --file docs/examples/rehearsal-pack-v1.json --strict
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.56.0
+          npx playwright install --with-deps --only-shell chromium
+      - name: Exercise the offline creator at desktop and mobile widths
+        run: node scripts/test-rehearsal-editor-browser.mjs

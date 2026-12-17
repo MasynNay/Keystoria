@@ -43,10 +43,23 @@ Invalid packs produce no approved previews, even if only one entry is invalid. E
 
 The illustrative pack includes four original fictional scenarios: Frostline refuge, Memory vault, Canopy lanterns, and Starlight harbor, with eight alternatives. Both high-risk and low-risk directions are included. This pack is **not** loaded by the game or release archive. No new missions or playable content are claimed.
 
+## Visual creator (draft branch)
+
+Build the standalone local **Rehearsal Studio** without dependencies:
+
+```sh
+node scripts/build-rehearsal-editor.mjs --out rehearsal-studio.html
+```
+
+Open the generated file directly in a browser. It starts with the four example scenarios, supports editing every version-1 field, adding/removing/reordering drills, previews both final outcomes with reserves and warning status, and identifies validation issues. Create or import a pack; valid files load only after validation and a discard confirmation if the current draft has unsaved edits. Export is blocked on errors, and balance warnings require an explicit acknowledgment reset on every edit. Invalid imports leave the draft unchanged. The editor uses the exact shared validator and emits the same version-1 JSON, not a second format.
+
+The HTML embeds the validator, editor and examples with a content security policy allowing only those exact inline scripts and styles. It requires no server, CDN, local storage, account or game data. It has no player-mode route; a downloaded pack is not installed or playable by either edition. Download JSON to keep a draft; the browser requests a download rather than verifying a file was saved. The builder refuses to overwrite an existing HTML output.
+
+Run the model/build regression with `node --test scripts/test-rehearsal-editor.mjs`. The dedicated CI also opens the generated local HTML with Chromium at 1280px and 390px, exercises editing, validation, download, imports, warning acknowledgment and no network requests. Automated viewport tests are not a physical-device or assistive-technology sign-off.
+
 ## Follow-on design, not yet implemented
 
-- A local creator sandbox with text-only rendering, user-controlled imports, versioned validation and previews; no HTML or script is evaluated.
 - Separate authoring IDs from the shipped catalog; use an explicit namespace and reject collisions when combining packs.
-- Keyboard and touch preview of each branch, narration and textual warnings, no campaign state or personal record access.
+- Interactive typing simulation of each authored branch, narration and additional accessibility review; no campaign state or personal record access.
 - Curated published packs reviewed for story continuity, inclusive language, balance, accessibility and asset licensing.
 - After RC1 release acceptance, independently gate runtime integration, local/hosted parity, physical device responsiveness and no storage mutation. Do not add automatic community publishing or hosted sharing without a separate security and privacy design.
