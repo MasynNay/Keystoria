@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{SCRIPT_HASH}}'; style-src 'sha256-{{STYLE_HASH}}'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Keystoria · Rehearsal Studio</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<a class="skip" href="#editor-title">Skip to scenario editor</a>
+<main>
+<header class="masthead">
+ <div><span class="brand">Keystoria / Creator tools</span><h1>Rehearsal Studio</h1><p>Design fictional recovery drills, compare both outcomes, and export a validated practice pack.</p></div>
+ <div class="toolbar"><button id="example" type="button">Load examples</button><button id="import" type="button">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden><button id="export" type="button" class="primary" disabled>Export pack</button></div>
+</header>
+<section class="summary" aria-labelledby="pack-title">
+ <div><h2 id="pack-title">Scenario pack</h2><p id="pack-state" role="status">Starting editor…</p></div>
+ <p id="file-status" role="status" class="file-status"></p>
+</section>
+<div class="workspace">
+ <aside class="panel library" aria-labelledby="library-title">
+  <div class="section-title"><h2 id="library-title">Scenarios</h2><span id="count"></span></div>
+  <nav id="drill-list" aria-label="Select scenario"></nav>
+  <button id="add" type="button" class="secondary">+ Add scenario</button>
+  <div class="order" aria-label="Scenario order"><button type="button" id="up">Move up</button><button type="button" id="down">Move down</button></div>
+  <button id="remove" type="button" class="danger">Remove selected</button>
+ </aside>
+ <section class="panel editor" aria-labelledby="editor-title">
+  <h2 id="editor-title" tabindex="-1">Edit scenario</h2>
+  <div id="fields"></div>
+ </section>
+ <section class="panel preview" aria-labelledby="preview-title">
+  <h2 id="preview-title">Outcome preview</h2>
+  <div id="preview"></div>
+  <div id="diagnostics" class="diagnostics"></div>
+  <label id="ack-label" class="ack" hidden><input id="ack" type="checkbox"> I reviewed the balance warnings and want to export anyway.</label>
+ </section>
+</div>
+<footer>Offline authoring only. Nothing is uploaded or automatically saved. Practice phrases are display text, never executable commands. Packs are not installed into the game.</footer>
+</main>
+<noscript>JavaScript is required. Open this local file in a browser with JavaScript enabled.</noscript>
+<script type="module">{{SCRIPT}}</script>
+</body>
+</html>

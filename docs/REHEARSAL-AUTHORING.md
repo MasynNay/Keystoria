@@ -1,0 +1,65 @@
+# Tactical Rehearsal authoring lab (post-1.0 proposal)
+
+This is a developer-only, offline preparation tool. It does **not** enable community uploads, import new drills into either player edition, modify campaign missions, add scoring, or access player profiles. RC1 stays frozen; use this branch only for future development and review after manual 1.0 acceptance.
+
+## Run the authoring checks
+
+From a repository checkout using Node.js 22 or newer (no package installation):
+
+```sh
+node scripts/validate-rehearsal-pack.mjs --builtin --strict
+node scripts/validate-rehearsal-pack.mjs --file docs/examples/rehearsal-pack-v1.json --strict
+node scripts/validate-rehearsal-pack.mjs --file docs/examples/rehearsal-pack-v1.json --json
+node --test scripts/test-rehearsal-authoring.mjs
+```
+
+The command prints every choice's final meter, integrity, reserve seconds, and safe/warning status. `--json` produces structured diagnostics and previews for a future editor. Exit **0** means structurally and mechanically valid; **1** means validation errors (or balancing warnings with `--strict`); **2** means invalid input, file or argument error. The tool never writes, executes a practice phrase, or calls a network service. A successful check is not evidence of narrative quality, accessibility, device behavior or gameplay integration.
+
+## Version 1 schema
+
+The top-level JSON object has exactly two fields: `format` with value `keystoria.rehearsal-pack.v1`, and `drills`, an array of 1–32 entries. Maximum encoded file size is 128 KiB; use UTF-8. Unknown fields, missing fields, unexpected types and duplicate IDs are errors. Use fictional simulations and no sensitive or personal information.
+
+| Drill field | Rule |
+| --- | --- |
+| id | Unique lowercase slug, 1–32 ASCII characters (letters, digits and hyphens; starts with letter) |
+| title | Unique, plain single-line text, 1–64 code units |
+| setting | Plain single-line text, up to 96 |
+| meter | Plain single-line text, up to 40 |
+| direction | high (lower safer) or low (higher safer) |
+| warning | Integer from 1–99, inclusive risk boundary |
+| start | Integer from 0–100; must begin at or beyond warning |
+| integrity | Integer from 1–100 |
+| seconds | Integer from 1–999 (reserve, not a running timer) |
+| brief | Plain single-line text up to 360; explain the situation and trade-off |
+| choices | Exactly two choices |
+
+Each choice has `id` (unique within its drill), `label` (distinct within drill; max 72 code units), `note` (max 240), `phrase` (2+ lowercase ASCII words separated by one space, max 160; unique across the pack), and `effect` with exactly three integer deltas: `meter` and `integrity` in −100..100, `seconds` in −999..999. All required text is nonempty, trimmed, and excludes markup delimiters, control/format characters and line/paragraph separators. Practice phrases are display-only text; authors must choose fictional training commands and review their appropriateness.
+
+The start state is independent for each drill. Apply each effect to the initial values, clamp meter/integrity to 0..100 and reserve to 0..999. The risk threshold is inclusive. A stable outcome requires a safe meter plus positive integrity and reserve. At least one choice must stabilize the drill; both branches must produce distinct clamped outcomes. If a choice depletes resources, or strictly dominates the other across all three metrics (accounting for risk direction), a balancing warning invites author review. A warning is not an assertion that the scenario is unfair.
+
+Invalid packs produce no approved previews, even if only one entry is invalid. Error paths and codes are structured and do not echo unknown fields. Existing six builtin drills are checked against the current runtime's actual choice/submit logic for every branch and local/hosted parity, so the developer simulator cannot silently drift from the current game.
+
+## Example pack
+
+The illustrative pack includes four original fictional scenarios: Frostline refuge, Memory vault, Canopy lanterns, and Starlight harbor, with eight alternatives. Both high-risk and low-risk directions are included. This pack is **not** loaded by the game or release archive. No new missions or playable content are claimed.
+
+## Visual creator (draft branch)
+
+Build the standalone local **Rehearsal Studio** without dependencies:
+
+```sh
+node scripts/build-rehearsal-editor.mjs --out rehearsal-studio.html
+```
+
+Open the generated file directly in a browser. It starts with the four example scenarios, supports editing every version-1 field, adding/removing/reordering drills, previews both final outcomes with reserves and warning status, and identifies validation issues. Create or import a pack; valid files load only after validation and a discard confirmation if the current draft has unsaved edits. Export is blocked on errors, and balance warnings require an explicit acknowledgment reset on every edit. Invalid imports leave the draft unchanged. The editor uses the exact shared validator and emits the same version-1 JSON, not a second format.
+
+The HTML embeds the validator, editor and examples with a content security policy allowing only those exact inline scripts and styles. It requires no server, CDN, local storage, account or game data. It has no player-mode route; a downloaded pack is not installed or playable by either edition. Download JSON to keep a draft; the browser requests a download rather than verifying a file was saved. The builder refuses to overwrite an existing HTML output.
+
+Run the model/build regression with `node --test scripts/test-rehearsal-editor.mjs`. The dedicated CI also opens the generated local HTML with Chromium at 1280px and 390px, exercises editing, validation, download, imports, warning acknowledgment and no network requests. Automated viewport tests are not a physical-device or assistive-technology sign-off.
+
+## Follow-on design, not yet implemented
+
+- Separate authoring IDs from the shipped catalog; use an explicit namespace and reject collisions when combining packs.
+- Interactive typing simulation of each authored branch, narration and additional accessibility review; no campaign state or personal record access.
+- Curated published packs reviewed for story continuity, inclusive language, balance, accessibility and asset licensing.
+- After RC1 release acceptance, independently gate runtime integration, local/hosted parity, physical device responsiveness and no storage mutation. Do not add automatic community publishing or hosted sharing without a separate security and privacy design.
