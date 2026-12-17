@@ -10,7 +10,7 @@ function message(text,tone=''){setText($('file-status'),text);$('file-status').c
 function attempt(fn){try{fn();}catch(error){message(error.message,'error');}}
 function field(parent,label,key,value,options={}){
   const {group='drill',choiceIndex,number,select,max,full=false,hint}=options;
-  const wrap=make('label',undefined,'field'+(full?' full':''));
+  const wrap=make('div',undefined,'field'+(full?' full':''));
   const input=make(select?'select':key==='brief'||key==='note'?'textarea':'input');
   const id='field-'+group+'-'+(choiceIndex??'d')+'-'+key;
   const help=make('small',hint??'');help.id=id+'-help';
@@ -22,7 +22,8 @@ function field(parent,label,key,value,options={}){
   else{if(input.tagName==='INPUT')input.type='text';input.maxLength=max;input.autocomplete='off';}
   if(key==='phrase'||key==='id'){input.autocapitalize='off';input.spellcheck=false;}
   input.value=value??'';
-  wrap.append(make('span',label),input,help,error);parent.append(wrap);
+  const labelNode=make('label',label);labelNode.htmlFor=id;
+  wrap.append(labelNode,input,help,error);parent.append(wrap);
   const base='$.drills['+editor.snapshot().selected+']';
   const path=group==='drill'?base+'.'+key:base+'.choices['+choiceIndex+']'+(group==='effect'?'.effect':'')+'.'+key;
   controls.set(path,{input,error});

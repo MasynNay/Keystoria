@@ -14,6 +14,7 @@ try{
   for(const width of [1280,390]){
     const context=await browser.newContext({viewport:{width,height:900},acceptDownloads:true});
     const page=await context.newPage(),errors=[],external=[];
+    page.setDefaultTimeout(12000);
     page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(/^https?:/.test(r.url()))external.push(r.url());});
     await page.goto(pathToFileURL(path).href);
     await page.getByText('Valid pack · 4 scenarios',{exact:true}).waitFor();
@@ -24,6 +25,7 @@ try{
     await page.getByRole('button',{name:'Frostline browser fixture',exact:true}).waitFor();
     await page.getByLabel('Warning threshold',{exact:true}).fill('');
     assert.equal(await page.locator('#export').isDisabled(),true);
+    assert.equal(await page.getByLabel('Warning threshold',{exact:true}).getAttribute('aria-invalid'),'true');
     await page.getByText('Preview unavailable until the entire pack is valid.',{exact:false}).waitFor();
     await page.getByLabel('Warning threshold',{exact:true}).fill('65');
     assert.equal(await page.locator('#export').isEnabled(),true);
