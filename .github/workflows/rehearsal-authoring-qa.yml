@@ -1,0 +1,27 @@
+name: Validate Rehearsal Authoring
+on:
+  pull_request:
+    paths:
+      - 'scripts/rehearsal-authoring.mjs'
+      - 'scripts/validate-rehearsal-pack.mjs'
+      - 'scripts/test-rehearsal-authoring.mjs'
+      - 'docs/examples/rehearsal-pack-v1.json'
+      - 'docs/REHEARSAL-AUTHORING.md'
+      - 'app/web/ui/tactical-rehearsal.js'
+      - 'site/play/assets/ui/tactical-rehearsal.js'
+      - '.github/workflows/rehearsal-authoring-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/test-rehearsal-authoring.mjs
+      - run: node scripts/validate-rehearsal-pack.mjs --builtin --strict
+      - run: node scripts/validate-rehearsal-pack.mjs --file docs/examples/rehearsal-pack-v1.json --strict
