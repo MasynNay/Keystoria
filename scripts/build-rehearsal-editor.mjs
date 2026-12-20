@@ -8,8 +8,11 @@ const hash=value=>createHash('sha256').update(value).digest('base64');
 export function buildEditor(){
   const example=parsePack(readFileSync(new URL('../docs/examples/rehearsal-pack-v1.json',import.meta.url)));
   if(!validatePack(example).ok)throw Error('Built-in authoring example is invalid.');
-  const js=[read('./rehearsal-authoring.mjs'),read('./rehearsal-editor/model.mjs'),
-    'const EXAMPLE_PACK = '+JSON.stringify(example).replace(/</g,'\\u003c')+';',read('./rehearsal-editor/controller.mjs')].join('\n');
+  const ferry=parsePack(readFileSync(new URL('../docs/examples/night-ferry-v2.json',import.meta.url)));
+  if(!validatePack(ferry).ok)throw Error('The Last Ferry is invalid.');
+  const js=[read('./rehearsal-editor/playtest.mjs'),read('./rehearsal-authoring.mjs'),read('./rehearsal-editor/model.mjs'),
+    'const EXAMPLE_PACK = '+JSON.stringify(example).replace(/</g,'\\u003c')+';','const FERRY_PACK = '+JSON.stringify(ferry).replace(/</g,'\\u003c')+';',
+    read('./rehearsal-editor/controller.mjs'),read('./rehearsal-editor/player-ui.mjs')].join('\n');
   const css=read('./rehearsal-editor/style.css');
   if(/<\/script/i.test(js)||/<\/style/i.test(css))throw Error('Unable to embed a closing script/style tag.');
   const values={SCRIPT:js,STYLE:css,SCRIPT_HASH:hash(js),STYLE_HASH:hash(css)};

@@ -1,0 +1,53 @@
+{
+  "format":"keystoria.rehearsal-pack.v2",
+  "drills":[
+    {
+      "id":"pier","title":"The last ferry","setting":"Glasswater • West pier","meter":"Fog density","direction":"high","warning":60,"start":83,"integrity":81,"seconds":85,
+      "brief":"A ferry carrying the island choir has missed its landing. Through the fog, Mira hears a bell where the old rail bridge used to be. Pick a search route before the tide changes.",
+      "choices":[
+        {"id":"ridge","label":"Light the ridge path","phrase":"light the ridge lanterns","note":"A string of amber lights picks out the ridge. The first lookout waves you uphill.","effect":{"meter":-38,"integrity":-6,"seconds":-19},"next":2},
+        {"id":"river","label":"Follow the bell by boat","phrase":"follow the bell across the river","note":"The fog holds, but the bell is easier to hear from the water. Mira takes the tiller.","effect":{"meter":-17,"integrity":5,"seconds":-9},"next":3}
+      ]
+    },
+    {
+      "id":"lookout","title":"The glass lookout","setting":"Glasswater • North ridge","meter":"Signal strength","direction":"low","warning":40,"start":19,"integrity":65,"seconds":44,
+      "brief":"From the lookout you spot the ferry wedged against a sandbar. The cracked signal mirror can reach either the crane keeper or the lock house. Who should answer first?",
+      "choices":[
+        {"id":"crane","label":"Signal the crane keeper","phrase":"turn the mirror toward the crane","note":"A blue lamp blinks twice from the salvage quay. The keeper is already on the platform.","effect":{"meter":43,"integrity":-8,"seconds":-15},"next":4},
+        {"id":"lock","label":"Call the lock house","phrase":"send a flash to the lock house","note":"A thin beam reaches the lock house. You see its gate wheel begin to turn.","effect":{"meter":24,"integrity":10,"seconds":-6},"next":5}
+      ]
+    },
+    {
+      "id":"echo","title":"Under the arches","setting":"Glasswater • River approach","meter":"Hull strain","direction":"high","warning":58,"start":77,"integrity":68,"seconds":53,
+      "brief":"Behind a broken arch, the ferry is rocking against a sandbar. The captain points to a trailing line. You can tow it to the crane or ask the lock house for more water.",
+      "choices":[
+        {"id":"tow","label":"Tow the line to the quay","phrase":"carry the line to the quay","note":"The ferry shudders as the line catches. The crane keeper waves for more slack.","effect":{"meter":-14,"integrity":12,"seconds":-7},"next":4},
+        {"id":"water","label":"Request a higher water level","phrase":"ring the lock house bell","note":"Two bells answer. The clerk is ready to raise the channel.","effect":{"meter":-34,"integrity":-4,"seconds":-17},"next":5}
+      ]
+    },
+    {
+      "id":"crane","title":"A line in the dark","setting":"Glasswater • Salvage quay","meter":"Cable tension","direction":"high","warning":70,"start":92,"integrity":63,"seconds":49,
+      "brief":"The quay crane takes the ferry's weight. The old cable sings a high note as the keel starts to lift. The keeper needs a decision.",
+      "choices":[
+        {"id":"payout","label":"Ease the cable slowly","phrase":"ease the cable one turn","note":"The high note fades and the ferry rolls gently off the bank. The harbor pilot signals for a light.","effect":{"meter":-42,"integrity":-3,"seconds":-20},"next":6},
+        {"id":"brace","label":"Brace the winch","phrase":"brace the winch against the rail","note":"The brace holds. The ferry clears the sand with little room to spare. The pilot turns for the harbor.","effect":{"meter":-25,"integrity":17,"seconds":-8},"next":6}
+      ]
+    },
+    {
+      "id":"lock","title":"The rising channel","setting":"Glasswater • Lock house","meter":"Channel depth","direction":"low","warning":36,"start":16,"integrity":74,"seconds":60,
+      "brief":"The first rush of water barely reaches the sandbar. The clerk can draw from the upper pool or wait for the tide and open a smaller gate.",
+      "choices":[
+        {"id":"pool","label":"Release the upper pool","phrase":"release the upper pool","note":"A long wave lifts the vessel clear. The harbor pilot needs help finding the west pier.","effect":{"meter":48,"integrity":-13,"seconds":-6},"next":6},
+        {"id":"tide","label":"Time the gate with the tide","phrase":"open the gate with the tide","note":"The tide takes its time. By the time the ferry floats, the fog has reached the harbor.","effect":{"meter":28,"integrity":8,"seconds":-25},"next":6}
+      ]
+    },
+    {
+      "id":"home","title":"One light left","setting":"Glasswater • West pier","meter":"Beacon charge","direction":"low","warning":32,"start":15,"integrity":72,"seconds":36,
+      "brief":"The ferry is free. Its pilot can hear the crowd, but only one lantern on the pier still works. Choose how to guide the last turn.",
+      "choices":[
+        {"id":"arc","label":"Power the full beacon","phrase":"bring the harbor beacon to life","note":"The beacon paints a silver path to the pier. As the gangway drops, the choir finishes the song the fog interrupted.","effect":{"meter":52,"integrity":-12,"seconds":-17},"next":"end"},
+        {"id":"pulse","label":"Pulse the lantern in time","phrase":"pulse the lantern with the bells","note":"The choir sings back in time with the flashes. Mira catches the bow line on the first throw. Everyone is home.","effect":{"meter":23,"integrity":6,"seconds":-4},"next":"end"}
+      ]
+    }
+  ]
+}

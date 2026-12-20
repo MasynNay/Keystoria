@@ -1,5 +1,6 @@
 /** Developer-only rehearsal pack validator and outcome preview. Never executes a phrase. */
 export const FORMAT = 'keystoria.rehearsal-pack.v1';
+export const ROUTED_FORMAT = 'keystoria.rehearsal-pack.v2';
 export const LIMITS = Object.freeze({ bytes: 128 * 1024, drills: 32, choices: 2 });
 const DRILL_KEYS = ['id','title','setting','meter','direction','warning','start','integrity','seconds','brief','choices'];
 const CHOICE_KEYS = ['id','label','effect','phrase','note'];
@@ -47,7 +48,8 @@ export function validatePack(pack) {
   };
   const check=(condition,path,code,message)=>{if(!condition)err(path,code,message);};
   if(!keys(pack,['format','drills'],'$'))return {ok:false,errors,warnings,previews};
-  check(pack.format===FORMAT,'$.format','version','Unsupported rehearsal pack format.');
+  const routed=pack.format===ROUTED_FORMAT;
+  check(routed||pack.format===FORMAT,'$.format','version','Unsupported rehearsal pack format.');
   if(!Array.isArray(pack.drills)||pack.drills.length<1||pack.drills.length>LIMITS.drills){
     err('$.drills','length','Expected 1–32 drills.');return {ok:false,errors,warnings,previews};
   }
@@ -74,7 +76,9 @@ export function validatePack(pack) {
     const choiceIds=new Set(),labels=new Set();
     for(let j=0;j<d.choices.length;j++){
       const c=d.choices[j],p=path+'.choices['+j+']';
-      if(!keys(c,CHOICE_KEYS,p))continue;
+      if(!keys(c,routed?[...CHOICE_KEYS,'next']:CHOICE_KEYS,p))continue;
+      if(routed)check(c.next==='end'||c.next==='next'||bounded(c.next,i+2,pack.drills.length),
+        p+'.next','route','Choose a later scenario, the next in order, or the end of the run.');
       check(identifier(c.id),p+'.id','id','Use a lowercase slug of 1–32 characters.');
       if(identifier(c.id)){check(!choiceIds.has(c.id),p+'.id','duplicate-choice','Choice ID must be distinct within its drill.');choiceIds.add(c.id);}
       check(content(c.label,72),p+'.label','text','Use nonempty plain text, at most 72 code units.');
@@ -98,6 +102,19 @@ export function validatePack(pack) {
     if(dominates(d,choices[0],choices[1])||dominates(d,choices[1],choices[0]))warn(path+'.choices','dominant-choice','One choice is at least as good on every metric and better on another; consider a meaningful trade-off.');
     if(errors.length===before)previews.push({id:d.id,title:d.title,meter:d.meter,direction:d.direction,warning:d.warning,start:{meter:d.start,integrity:d.integrity,seconds:d.seconds},choices});
   }
+  if(routed&&errors.length===0){
+    const reachable=new Set([0]);
+    for(const [i,d] of pack.drills.entries()){
+      if(!reachable.has(i)){
+        err('$.drills['+i+']','unreachable','No route reaches this scenario. Link it from an earlier choice.');
+        continue;
+      }
+      for(const c of d.choices){
+        const dest=nextIndex(pack,i,c);
+        if(dest!==null)reachable.add(dest);
+      }
+    }
+  }
   // Fail closed: never provide a partial result as an accepted pack.
   return {ok:errors.length===0,errors,warnings,previews:errors.length?[]:previews};
 }
@@ -107,4 +124,10 @@ export function parsePack(bytes) {
   let text;
   try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{throw new Error('Rehearsal JSON must be valid UTF-8.');}
   try{return JSON.parse(text);}catch{throw new Error('Rehearsal JSON could not be parsed.');}
+}
+
+// Validated destinations use one-based positions in files, zero-based positions in memory.
+export function nextIndex(pack,index,choice){
+  if(pack.format===FORMAT||choice.next==='next')return index+1<pack.drills.length?index+1:null;
+  return choice.next==='end'?null:choice.next-1;
 }

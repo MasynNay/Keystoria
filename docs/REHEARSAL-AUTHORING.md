@@ -13,7 +13,7 @@ node scripts/validate-rehearsal-pack.mjs --file docs/examples/rehearsal-pack-v1.
 node --test scripts/test-rehearsal-authoring.mjs
 ```
 
-The command prints every choice's final meter, integrity, reserve seconds, and safe/warning status. `--json` produces structured diagnostics and previews for a future editor. Exit **0** means structurally and mechanically valid; **1** means validation errors (or balancing warnings with `--strict`); **2** means invalid input, file or argument error. The tool never writes, executes a practice phrase, or calls a network service. A successful check is not evidence of narrative quality, accessibility, device behavior or gameplay integration.
+The command prints every choice's final meter, integrity, reserve seconds, and safe/warning status. `--json` produces structured diagnostics and previews for a future editor. Exit **0** means structurally and mechanically valid; **1** means validation errors (or balancing warnings with `--strict`); **2** means invalid input, file or argument error. The tool never writes, executes a practice phrase, or calls a network service. Review story quality and test accessibility and device behavior separately.
 
 ## Version 1 schema
 
@@ -51,7 +51,7 @@ Build the standalone local **Rehearsal Studio** without dependencies:
 node scripts/build-rehearsal-editor.mjs --out rehearsal-studio.html
 ```
 
-Open the generated file directly in a browser. It starts with the four example scenarios, supports editing every version-1 field, adding/removing/reordering drills, previews both final outcomes with reserves and warning status, and identifies validation issues. Create or import a pack; valid files load only after validation and a discard confirmation if the current draft has unsaved edits. Export is blocked on errors, and balance warnings require an explicit acknowledgment reset on every edit. Invalid imports leave the draft unchanged. The editor uses the exact shared validator and emits the same version-1 JSON, not a second format.
+Open the generated file directly in a browser. It starts with the four example scenarios, supports editing every version-1 field, adding/removing/reordering drills, previews both final outcomes with reserves and warning status, and identifies validation issues. Create or import a pack; valid files load only after validation and a discard confirmation if the current draft has unsaved edits. Export is blocked on errors, and balance warnings require an explicit acknowledgment reset on every edit. Invalid imports leave the draft unchanged. The editor uses the exact shared validator and preserves version 1 for ordinary sequential packs.
 
 The HTML embeds the validator, editor and examples with a content security policy allowing only those exact inline scripts and styles. It requires no server, CDN, local storage, account or game data. It has no player-mode route; a downloaded pack is not installed or playable by either edition. Download JSON to keep a draft; the browser requests a download rather than verifying a file was saved. The builder refuses to overwrite an existing HTML output.
 
@@ -60,6 +60,20 @@ Run the model/build regression with `node --test scripts/test-rehearsal-editor.m
 ## Follow-on design, not yet implemented
 
 - Separate authoring IDs from the shipped catalog; use an explicit namespace and reject collisions when combining packs.
-- Interactive typing simulation of each authored branch, narration and additional accessibility review; no campaign state or personal record access.
+- Narration and additional accessibility review for the typing simulator.
 - Curated published packs reviewed for story continuity, inclusive language, balance, accessibility and asset licensing.
 - After RC1 release acceptance, independently gate runtime integration, local/hosted parity, physical device responsiveness and no storage mutation. Do not add automatic community publishing or hosted sharing without a separate security and privacy design.
+
+## Playing a draft
+
+Choose **Test selected** for a single scene or **Play pack** to start at the first scene. **Play story** opens the included Glasswater rescue story, The Last Ferry, without replacing the editor draft. **Edit story** loads those six scenes for editing. Export changes to keep them. The playtest reads a separate copy of the validated draft. Nothing typed during a playtest enters the export.
+
+Each decision opens a typing prompt. Match case, with extra whitespace allowed. The highlight tracks the first mismatch. Use **Word hint** to find the next expected word, **Change choice** to reconsider, or **Retry scenario** to replace the current attempt before continuing. Each scene has its own starting resources. The reserve is an untimed scenario value. Stable and warning outcomes both follow the authored destination. A final review shows the route, results, hints and corrections. Escape or **Exit playtest** discards the session.
+
+## Branching packs
+
+Version 1 plays every scene in order. Changing a destination creates a version 2 pack with format `keystoria.rehearsal-pack.v2`. Each choice then has a required `next` field. Use `"next"` to follow the order, `"end"` to finish, or a one-based integer to jump to a later scene. The final sequential choice ends the run. Authors can join routes by pointing different choices at the same scene. The route map lists both destinations for every scene.
+
+Numbered links track the same scene through reordering. If a move creates a backward link, choose a new destination or undo the move. Removing a target switches incoming numbered links to the next-in-order rule. The validator blocks invalid links, cycles and unreachable scenes. All paths finish within 32 stages. The current player editions do not consume these studio files.
+
+Run `node --test scripts/test-rehearsal-routes.mjs` to verify all 16 decision sequences in The Last Ferry, all 64 combinations of the six shipped drills, legacy behavior and editing safety. The dedicated browser test covers two complete playthroughs, single-scene play, error recovery and version 2 export/import at desktop and mobile widths.

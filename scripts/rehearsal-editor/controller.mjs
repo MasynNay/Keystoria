@@ -1,5 +1,5 @@
 // Bundled after the shared validator and editor model by build-rehearsal-editor.mjs.
-const editor=createEditor(EXAMPLE_PACK,{validatePack,parsePack,FORMAT,LIMITS});
+const editor=createEditor(EXAMPLE_PACK,{validatePack,parsePack,FORMAT,LIMITS,ROUTED_FORMAT});
 const $=id=>document.getElementById(id);
 const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const setText=(node,text)=>{if(node.textContent!==text)node.textContent=text;};
@@ -54,6 +54,19 @@ function renderFields(focus=false){
     for(const [k,label,min,max] of [['meter','Meter change',-100,100],['integrity','Integrity change',-100,100],['seconds','Reserve change (seconds)',-999,999]])
       field(group,label,k,c.effect[k],{group:'effect',choiceIndex,number:[min,max]});
     field(group,'Outcome explanation','note',c.note,{...opt,max:240,full:true});
+    const route=make('select'),label=make('label','After choice '+(i===0?'A':'B'));
+    route.id='route-'+i;label.htmlFor=route.id;
+    const wrap=make('div',undefined,'field full');
+    const destination=c.next??'next';
+    const options=[['next','Next in order'],['end','End the run']];
+    if(Number.isInteger(destination)&&destination<=selected+1)options.push([String(destination),'Choose another destination']);
+    for(let j=selected+1;j<pack.drills.length;j++)options.push([String(j+1),(j+1)+' · '+titleOf(pack.drills[j])]);
+    for(const [value,text] of options){const o=make('option',text);o.value=value;route.append(o);}
+    route.value=String(destination);
+    route.addEventListener('change',()=>{editor.route(i,/^\d+$/.test(route.value)?Number(route.value):route.value);refresh();});
+    const problem=make('small','','error');problem.id='route-error-'+i;problem.hidden=true;route.setAttribute('aria-describedby',problem.id);
+    wrap.append(label,route,problem);group.append(wrap);
+    controls.set('$.drills['+selected+'].choices['+i+'].next',{input:route,error:problem});
   }
   if(focus)$('editor-title').focus();
 }
@@ -116,11 +129,20 @@ function refresh(){
   }
   renderPreview(r,state.selected);renderDiagnostics(r);
   $('ack-label').hidden=!r.ok||!r.warnings.length;$('ack').checked=state.acknowledged;
+  $('play-pack').disabled=$('play-one').disabled=!r.ok;
+  const routes=$('routes');routes.replaceChildren();
+  for(const [i,d] of state.pack.drills.entries()){
+    const text=d.choices.map((c,j)=>{
+      const n=nextIndex(state.pack,i,c);
+      return (j===0?'A':'B')+' → '+(n===null?'End':(n+1)+' · '+titleOf(state.pack.drills[n]));
+    });
+    const row=make('li');row.append(make('strong',titleOf(d)),make('p',text[0]),make('p',text[1]));routes.append(row);
+  }
   $('export').disabled=!r.ok||Boolean(r.warnings.length&&!state.acknowledged);
 }
 function rebuild(focus=true){renderNavigation();renderFields(focus);refresh();}
 $('add').addEventListener('click',()=>attempt(()=>{editor.add();rebuild();controls.get('$.drills['+editor.snapshot().selected+'].title')?.input.focus();}));
-$('remove').addEventListener('click',()=>attempt(()=>{if(window.confirm('Remove the selected scenario from this draft?')){editor.remove();rebuild();}}));
+$('remove').addEventListener('click',()=>attempt(()=>{if(window.confirm('Remove this scenario? Choices pointing to it will follow the next scenario in order.')){editor.remove();rebuild();}}));
 for(const [id,delta] of [['up',-1],['down',1]])$(id).addEventListener('click',()=>attempt(()=>{editor.move(delta);rebuild();}));
 $('ack').addEventListener('change',()=>{editor.acknowledge($('ack').checked);refresh();});
 function canReplace(){return !editor.snapshot().dirty||window.confirm('Replace the current draft? Unexported changes will be lost.');}
