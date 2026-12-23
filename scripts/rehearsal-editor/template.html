@@ -12,7 +12,7 @@
 <main>
 <header class="masthead">
  <div><span class="brand">Keystoria / Creator tools</span><h1>Rehearsal Studio</h1><p>Write a scenario, choose where each decision leads, and play through your story.</p></div>
- <div class="toolbar"><button id="example" type="button">Load starter pack</button><button id="import" type="button">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden><button id="export" type="button" class="primary" disabled>Export pack</button></div>
+ <div class="toolbar"><button id="example" type="button">Load starter pack</button><button id="import" type="button">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden><button id="export" type="button" class="primary" disabled>Export pack</button><button id="share" type="button" disabled>Download playable HTML</button></div>
 </header>
 <section class="ferry" aria-labelledby="story-heading">
  <div class="seascape" aria-hidden="true"><i class="moon"></i><i class="ridge"></i><i class="tower"></i><i class="boat"></i><i class="water"></i></div>
@@ -37,7 +37,7 @@
   <button id="add" type="button" class="secondary">+ Add scenario</button>
   <div class="order" aria-label="Scenario order"><button type="button" id="up">Move up</button><button type="button" id="down">Move down</button></div>
   <button id="remove" type="button" class="danger">Remove selected</button>
-  <details class="map"><summary>Route map</summary><ol id="routes"></ol></details>
+  <details class="map"><summary>Route map</summary><p id="route-size" class="route-size"></p><ol id="routes"></ol></details>
  </aside>
  <section class="panel editor" aria-labelledby="editor-title">
   <h2 id="editor-title" tabindex="-1">Edit scenario</h2>

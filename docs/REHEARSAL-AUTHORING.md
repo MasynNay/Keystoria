@@ -1,6 +1,6 @@
 # Tactical Rehearsal authoring lab (post-1.0 proposal)
 
-This is a developer-only, offline preparation tool. It does **not** enable community uploads, import new drills into either player edition, modify campaign missions, add scoring, or access player profiles. RC1 stays frozen; use this branch only for future development and review after manual 1.0 acceptance.
+This branch contains the offline Rehearsal Studio and a separate story player. It does **not** enable community uploads, import new drills into either player edition, modify campaign missions, add scoring, or access player profiles. RC1 stays frozen pending manual acceptance.
 
 ## Run the authoring checks
 
@@ -41,7 +41,7 @@ Invalid packs produce no approved previews, even if only one entry is invalid. E
 
 ## Example pack
 
-The illustrative pack includes four original fictional scenarios: Frostline refuge, Memory vault, Canopy lanterns, and Starlight harbor, with eight alternatives. Both high-risk and low-risk directions are included. This pack is **not** loaded by the game or release archive. No new missions or playable content are claimed.
+The illustrative pack includes four original fictional scenarios: Frostline refuge, Memory vault, Canopy lanterns, and Starlight harbor, with eight alternatives. Both high-risk and low-risk directions are included. This pack is **not** loaded by the game or release archive. Use Studio to play these scenarios independently.
 
 ## Visual creator (draft branch)
 
@@ -53,11 +53,29 @@ node scripts/build-rehearsal-editor.mjs --out rehearsal-studio.html
 
 Open the generated file directly in a browser. It starts with the four example scenarios, supports editing every version-1 field, adding/removing/reordering drills, previews both final outcomes with reserves and warning status, and identifies validation issues. Create or import a pack; valid files load only after validation and a discard confirmation if the current draft has unsaved edits. Export is blocked on errors, and balance warnings require an explicit acknowledgment reset on every edit. Invalid imports leave the draft unchanged. The editor uses the exact shared validator and preserves version 1 for ordinary sequential packs.
 
-The HTML embeds the validator, editor and examples with a content security policy allowing only those exact inline scripts and styles. It requires no server, CDN, local storage, account or game data. It has no player-mode route; a downloaded pack is not installed or playable by either edition. Download JSON to keep a draft; the browser requests a download rather than verifying a file was saved. The builder refuses to overwrite an existing HTML output.
+The HTML embeds the validator, editor and examples with a content security policy allowing only those exact inline scripts and styles. It requires no server, CDN, local storage, account or game data. The two existing game editions stay separate from Studio and the standalone player. Download JSON to keep a draft; the browser requests a download rather than verifying a file was saved. The builder refuses to overwrite an existing HTML output.
 
 Run the model/build regression with `node --test scripts/test-rehearsal-editor.mjs`. The dedicated CI also opens the generated local HTML with Chromium at 1280px and 390px, exercises editing, validation, download, imports, warning acknowledgment and no network requests. Automated viewport tests are not a physical-device or assistive-technology sign-off.
 
-## Follow-on design, not yet implemented
+## Export a playable story
+
+Use **Download playable HTML** for a single file containing a copy of the current pack and a player. Open that file in a modern browser, choose **Start story**, then type the phrase shown for each decision. No server or network is needed. The title, setting and introduction come from the first scenario. The player shows the shortest and longest run, the number of decision sequences and how many choices you have tried. Several sequences may reach the same ending.
+
+Use **Export pack** separately to keep an editable JSON copy. Both download buttons require a valid pack and acknowledgment of current balance warnings. The HTML contains the whole story, including all branches and phrases. The export inserts escaped JSON as data and uses the same fixed player script for every pack. Only open HTML from a source you trust.
+
+To build The Last Ferry or your own validated JSON pack from the command line, use a new output filename for each build.
+
+```sh
+node scripts/build-rehearsal-editor.mjs --story --out last-ferry.html
+node scripts/build-rehearsal-editor.mjs --story --file docs/examples/rehearsal-pack-v1.json --out examples.html
+node --test scripts/test-rehearsal-player.mjs
+```
+
+After a run, expand a decision and select **Replay from here**. Earlier stages stay in the review. Choices count as explored when you advance beyond their result, including when you finish the run. Retrying a scene before advancing does not count. The suggested route looks ahead for the path with the most unexplored choices. It calculates the best remaining count once per scene in reverse order, so a pack with billions of possible sequences still works without listing them all.
+
+Returning to the title preserves the standalone player's exploration count. Reloading or closing the page clears it. In Studio, exiting a playtest resets exploration. The browser checks open the downloaded file offline, take an alternate ending and confirm a reload starts fresh.
+
+## Future design work
 
 - Separate authoring IDs from the shipped catalog; use an explicit namespace and reject collisions when combining packs.
 - Narration and additional accessibility review for the typing simulator.

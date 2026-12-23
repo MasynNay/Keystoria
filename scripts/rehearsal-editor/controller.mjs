@@ -1,10 +1,8 @@
 // Bundled after the shared validator and editor model by build-rehearsal-editor.mjs.
 const editor=createEditor(EXAMPLE_PACK,{validatePack,parsePack,FORMAT,LIMITS,ROUTED_FORMAT});
-const $=id=>document.getElementById(id);
-const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
 const setText=(node,text)=>{if(node.textContent!==text)node.textContent=text;};
 const controls=new Map();
-let navButtons=[],importRequest=0;
+let navButtons=[];
 const titleOf=d=>d.title.trim()||'Untitled scenario';
 function message(text,tone=''){setText($('file-status'),text);$('file-status').className='file-status '+tone;}
 function attempt(fn){try{fn();}catch(error){message(error.message,'error');}}
@@ -80,19 +78,6 @@ function selectDrill(index,path){
   editor.select(index);renderFields(!path);refresh();
   if(path){const entry=controls.get(path);if(entry)entry.input.focus();else $('editor-title').focus();}
 }
-function metric(parent,label,value,max,unit=''){
-  const wrapper=make('div',undefined,'metric'),row=make('div'),bar=make('meter');
-  row.append(make('span',label),make('strong',String(value)+(unit?' '+unit:'')+' / '+max+(unit?' '+unit:'')));
-  bar.min=0;bar.max=max;bar.value=value;bar.setAttribute('aria-label',label);bar.setAttribute('aria-valuetext',String(value)+(unit?' '+unit:'')+' of '+max);
-  wrapper.append(row,bar);parent.append(wrapper);
-}
-function outcomeCard(label,values,meterName,initial=false){
-  const panel=make('article',undefined,'choice');panel.append(make('h3',label));
-  if(!initial)panel.append(make('span',values.safe?'Stable outcome':'Warning outcome','result '+(values.safe?'good':'warn')));
-  metric(panel,meterName,values.meter,100);metric(panel,'Integrity',values.integrity,100);metric(panel,'Reserve',values.seconds,999,'s');
-  if(!initial&&!values.safe&&!values.warning)panel.append(make('p','Resource exhausted.','warn'));
-  return panel;
-}
 function renderPreview(result,selected){
   const root=$('preview');root.replaceChildren();
   if(!result.ok){root.append(make('p','Preview unavailable until the entire pack is valid. Resolve the issues below.','muted'));return;}
@@ -138,7 +123,9 @@ function refresh(){
     });
     const row=make('li');row.append(make('strong',titleOf(d)),make('p',text[0]),make('p',text[1]));routes.append(row);
   }
-  $('export').disabled=!r.ok||Boolean(r.warnings.length&&!state.acknowledged);
+  const stats=r.ok?routeStats(state.pack,nextIndex):null;
+  setText($('route-size'),stats?(stats.min===stats.max?stats.min:stats.min+'–'+stats.max)+' stages per run · '+stats.sequences.toLocaleString('en-US')+' decision sequences':'Check the routes below.');
+  $('share').disabled=$('export').disabled=!r.ok||Boolean(r.warnings.length&&!state.acknowledged);
 }
 function rebuild(focus=true){renderNavigation();renderFields(focus);refresh();}
 $('add').addEventListener('click',()=>attempt(()=>{editor.add();rebuild();controls.get('$.drills['+editor.snapshot().selected+'].title')?.input.focus();}));
@@ -162,6 +149,14 @@ $('export').addEventListener('click',()=>attempt(()=>{
   const anchor=make('a');anchor.href=url;anchor.download='keystoria-rehearsal-pack.json';document.body.append(anchor);
   try{anchor.click();editor.markExported(content);refresh();message('Download requested. Confirm the JSON file was saved before closing.','good');}
   finally{anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}));
+$('share').addEventListener('click',()=>attempt(()=>{
+  const pack=JSON.parse(editor.exportText());
+  const page=renderStoryFile(PLAYER_TEMPLATE,pack,{validatePack,LIMITS});
+  const url=URL.createObjectURL(new Blob([page],{type:'text/html;charset=utf-8'}));
+  const link=make('a');link.href=url;link.download='keystoria-'+pack.drills[0].id+'.html';document.body.append(link);
+  try{link.click();message('Playable story requested. Export JSON separately to save an editable copy.','good');}
+  finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 }));
 window.addEventListener('beforeunload',e=>{if(editor.snapshot().dirty){e.preventDefault();e.returnValue='';}});
 rebuild(false);

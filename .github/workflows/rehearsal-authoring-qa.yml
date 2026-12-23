@@ -9,6 +9,7 @@ on:
       - 'scripts/test-rehearsal-editor*.mjs'
       - 'scripts/rehearsal-editor/**'
       - 'scripts/test-rehearsal-routes.mjs'
+      - 'scripts/test-rehearsal-player.mjs'
       - 'docs/examples/night-ferry-v2.json'
       - 'docs/examples/rehearsal-pack-v1.json'
       - 'docs/REHEARSAL-AUTHORING.md'
@@ -27,7 +28,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test scripts/test-rehearsal-authoring.mjs scripts/test-rehearsal-editor.mjs scripts/test-rehearsal-routes.mjs
+      - run: node --test scripts/test-rehearsal-authoring.mjs scripts/test-rehearsal-editor.mjs scripts/test-rehearsal-routes.mjs scripts/test-rehearsal-player.mjs
       - run: node scripts/validate-rehearsal-pack.mjs --builtin --strict
       - run: node scripts/validate-rehearsal-pack.mjs --file docs/examples/rehearsal-pack-v1.json --strict
       - run: node scripts/validate-rehearsal-pack.mjs --file docs/examples/night-ferry-v2.json --strict

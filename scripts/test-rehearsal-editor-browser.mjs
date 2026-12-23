@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {chromium} from 'playwright';
-import {buildEditor} from './build-rehearsal-editor.mjs';
+import {buildEditor,buildStory} from './build-rehearsal-editor.mjs';
 import {parsePack,validatePack} from './rehearsal-authoring.mjs';
 const dir=mkdtempSync(join(tmpdir(),'rehearsal-studio-browser-'));
 const path=join(dir,'studio.html');writeFileSync(path,buildEditor());
@@ -25,6 +25,7 @@ try{
     await page.getByRole('button',{name:'Frostline browser fixture',exact:true}).waitFor();
     await page.getByLabel('Warning threshold',{exact:true}).fill('');
     assert.equal(await page.locator('#export').isDisabled(),true);
+    assert.equal(await page.locator('#share').isDisabled(),true);
     assert.equal(await page.getByLabel('Warning threshold',{exact:true}).getAttribute('aria-invalid'),'true');
     await page.getByText('Preview unavailable until the entire pack is valid.',{exact:false}).waitFor();
     await page.getByLabel('Warning threshold',{exact:true}).fill('65');
@@ -111,6 +112,50 @@ try{
     assert.equal(await title.inputValue(),draft);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth),false);
     console.log('Branching, keyboard, retry, summary, routing and v2 import passed at '+width+'px');
+    const [storyDownload]=await Promise.all([page.waitForEvent('download'),button('Download playable HTML').click()]);
+    assert.equal(storyDownload.suggestedFilename(),'keystoria-frost.html');
+    const player=await context.newPage();
+    player.setDefaultTimeout(10000);
+    player.on('pageerror',e=>errors.push(e.message));
+    player.on('request',r=>{if(/^https?:/.test(r.url()))external.push(r.url());});
+    const openStory=async(name,html)=>{
+      const file=join(dir,name+'.html');writeFileSync(file,html);
+      await player.goto(pathToFileURL(file).href);
+      await player.getByRole('button',{name:'Start story'}).waitFor();
+      assert.equal(await player.locator('#fields,#export,#share').count(),0);
+      assert.equal(await player.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+    };
+    await context.setOffline(true);
+    await openStory('user-story',readFileSync(await storyDownload.path()));
+    assert.equal(await player.locator('#book-title').innerText(),draft);
+    const playBtn=name=>player.getByRole('button',{name,exact:true});
+    const enter=async(which,phrase)=>{
+      await player.locator('.option').nth(which).click();
+      await player.locator('#trial-input').fill(phrase);
+      await player.locator('#trial-input').press('Enter');
+      await player.locator('#stage .result').waitFor();
+    };
+    await playBtn('Start story').click();await enter(1,'seal the training vestibule');
+    await playBtn('Continue to Canopy lanterns').click();await playBtn('Return to title').click();
+    await player.waitForFunction(()=>document.querySelector('#coverage').textContent==='1 / 8');
+    await openStory('ferry',buildStory());
+    assert.equal(await player.locator('#coverage').innerText(),'0 / 12');
+    await playBtn('Start story').click();
+    for(const phrase of ['light the ridge lanterns','turn the mirror toward the crane','ease the cable one turn','bring the harbor beacon to life']){
+      await enter(0,phrase);
+      await player.getByRole('button',{name:/^Continue to |^Finish run$/}).click();
+    }
+    await player.locator('.journey summary').last().click();
+    await playBtn('Replay from here').click();
+    assert.equal(await player.locator('#trial-position').textContent(),'Stage 4');
+    assert.ok((await player.locator('.option').last().innerText()).includes('New choice'));
+    await enter(1,'pulse the lantern with the bells');await playBtn('Finish run').click();
+    assert.equal(await player.locator('.journey li').count(),4);
+    await playBtn('Return to title screen').click();
+    await player.waitForFunction(()=>document.querySelector('#coverage').textContent==='5 / 12');
+    await player.reload();await player.getByText('0 / 12',{exact:true}).waitFor();
+    await player.close();
+    console.log('Downloaded custom story, offline play, rewind and alternative ending passed at '+width+'px');
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
     await context.close();console.log('Offline authoring browser checks passed at '+width+'px');
   }

@@ -1,8 +1,8 @@
 // The modal owns a disposable copy. Editing stays inert until the player closes.
 const stage=$('stage'),dialog=$('playtest');
-let session=null,openingButton=null;
-function launchPlaytest(source,mode,index,button){
-  const run=createPlaytest(source,mode,index,{validatePack,nextIndex});
+let session=null,openingButton=null,importRequest=0;
+function launchPlaytest(source,mode,index,button,visited){
+  const run=createPlaytest(source,mode,index,{validatePack,nextIndex},visited);
   ++importRequest;
   openingButton=button;session=run;dialog.showModal();drawStage();
 }
@@ -22,15 +22,19 @@ function drawReview(s){
   const stable=s.history.filter(x=>x.outcome.safe).length;
   stage.append(make('p',stable+' of '+s.history.length+' outcomes stable · '+rollup(s.history,'corrections')+' corrections · '+rollup(s.history,'hints')+' hints','stats'));
   const list=make('ol',undefined,'journey');
-  for(const r of s.history){
+  const progress=make('progress',undefined,'explore-bar');progress.max=s.total;progress.value=s.explored;
+  progress.setAttribute('aria-label','Choices explored');
+  stage.append(progress,make('p',s.explored+' of '+s.total+' choices explored. Open a stage to replay from that decision.','muted'));
+  for(const [position,r] of s.history.entries()){
     const row=make('li'),detail=make('details');
     detail.append(make('summary',r.title+' — '+r.outcome.label+' · '+(r.outcome.safe?'Stable':'Warning')),
       make('p',r.note),make('p',r.meter+' '+r.outcome.meter+' · Integrity '+r.outcome.integrity+' · Reserve '+r.outcome.seconds+' s','muted'),
       make('p',r.corrections+' corrections · '+r.hints+' hints','muted'));
+    detail.append(stepButton('Replay from here',()=>session.rewind(position),'rewind'));
     row.append(detail);list.append(row);
   }
   const actions=make('div',undefined,'toolbar');
-  actions.append(stepButton('Play again',session.restart,'primary'),action('Back to Studio',()=>dialog.close()));
+  actions.append(stepButton('Play again',session.restart,'primary'),action(STANDALONE?'Return to title screen':'Back to Studio',()=>dialog.close()));
   stage.append(list,actions);h.focus();
 }
 function drawDecision(s){
@@ -42,6 +46,10 @@ function drawDecision(s){
     const label=choice.label,change=n=>n>0?'+'+n:String(n);
     const b=stepButton(label,()=>session.choose(i),'option');
     b.append(make('span',d.meter+' '+change(choice.effect.meter)+' · Integrity '+change(choice.effect.integrity)+' · Reserve '+change(choice.effect.seconds)+' s','muted'));
+    if(s.explored>0){
+      const label=s.seen[i]?'Explored':'New choice';
+      b.append(make('span',label+(s.suggested===i?' · Suggested route':''),'explored'));
+    }
     choices.append(b);
   });
   stage.append(choices);
@@ -103,25 +111,14 @@ function drawStage(){
   const s=session.view();
   stage.replaceChildren();
   $('trial-position').textContent=s.phase==='finished'?'Route review':s.mode==='single'?'Single scenario':'Stage '+(s.history.length+1);
-  if(s.phase==='finished'){drawReview(s);return;}
+  if(s.phase==='finished'){drawReview(s);dialog.scrollTop=0;return;}
   stage.append(make('p',s.drill.setting,'brand'));
   const heading=announceStage(s.drill.title);
   if(s.phase==='choose')drawDecision(s);
   if(s.phase==='type')drawTyping(s);
   if(s.phase==='result')drawResult(s);
   if(s.phase!=='type')heading.focus();
-  dialog.scrollTop=0;
+  if(s.phase!=='type')dialog.scrollTop=0;
 }
 $('leave').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>{stage.replaceChildren();session=null;openingButton?.focus();openingButton=null;});
-$('play-story').addEventListener('click',e=>launchPlaytest(FERRY_PACK,'pack',0,e.currentTarget));
-$('edit-story').addEventListener('click',()=>attempt(()=>{
-  if(canReplace()){++importRequest;editor.replace(FERRY_PACK);rebuild();message('The Last Ferry is ready to edit.','good');}
-}));
-for(const [id,mode] of [['play-one','single'],['play-pack','pack']]){
-  $(id).addEventListener('click',e=>attempt(()=>{
-    const state=editor.snapshot();
-    if(!editor.report().ok)throw Error('Resolve pack errors before playtesting.');
-    launchPlaytest(state.pack,mode,state.selected,e.currentTarget);
-  }));
-}
