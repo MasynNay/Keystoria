@@ -1,0 +1,37 @@
+{
+  "format": "keystoria.rehearsal-pack.v1",
+  "drills": [
+    {
+      "id": "frost", "title": "Frostline refuge", "setting": "Arctic shelter simulator", "meter": "Cold exposure", "direction": "high", "warning": 65, "start": 86, "integrity": 68, "seconds": 52,
+      "brief": "The shelter is cooling too quickly. Decide whether to recover warmth aggressively or stabilize its failing shell first.",
+      "choices": [
+        {"id":"thermal-bank","label":"Activate thermal bank","effect":{"meter":-42,"integrity":-8,"seconds":-18},"phrase":"activate the practice thermal bank","note":"The thermal bank restores a comfortable margin, but the shell and reserve take a hit."},
+        {"id":"vestibule","label":"Seal the vestibule","effect":{"meter":-24,"integrity":18,"seconds":-5},"phrase":"seal the training vestibule","note":"The vestibule takes less time and reinforces the shell, with a smaller safety margin."}
+      ]
+    },
+    {
+      "id": "archive", "title": "Memory vault", "setting": "Deep archive simulator", "meter": "Data continuity", "direction": "low", "warning": 39, "start": 23, "integrity": 77, "seconds": 47,
+      "brief": "The fictional vault is losing continuity. Restore the archive before the equipment or reserve is exhausted.",
+      "choices": [
+        {"id":"mirror","label":"Rebuild from mirror","effect":{"meter":45,"integrity":-9,"seconds":-17},"phrase":"rebuild from the training mirror","note":"The mirror provides a large continuity recovery while stressing the equipment."},
+        {"id":"buffer","label":"Stabilize buffer","effect":{"meter":21,"integrity":9,"seconds":-6},"phrase":"stabilize the practice buffer","note":"The buffer protects hardware and reserve but leaves less continuity margin."}
+      ]
+    },
+    {
+      "id": "canopy", "title": "Canopy lanterns", "setting": "Forest observatory simulator", "meter": "Lantern balance", "direction": "high", "warning": 58, "start": 74, "integrity": 62, "seconds": 35,
+      "brief": "The fictional canopy lantern network has become uneven. Reduce imbalance or reinforce the support structure.",
+      "choices": [
+        {"id":"balance","label":"Cycle lantern banks","effect":{"meter":-35,"integrity":-5,"seconds":-14},"phrase":"cycle the training lantern banks","note":"Cycling restores balance at the cost of reserve and a little structural integrity."},
+        {"id":"anchor","label":"Anchor the canopy frame","effect":{"meter":-12,"integrity":24,"seconds":-4},"phrase":"anchor the practice canopy frame","note":"The frame is reinforced, but lantern imbalance remains beyond its warning threshold."}
+      ]
+    },
+    {
+      "id": "harbor", "title": "Starlight harbor", "setting": "Orbital harbor simulator", "meter": "Navigation reserve", "direction": "low", "warning": 32, "start": 14, "integrity": 84, "seconds": 44,
+      "brief": "The harbor's imaginary navigation beacons have lost reserve. Compare a larger recovery with a more conservative plan.",
+      "choices": [
+        {"id":"reserve","label":"Connect navigation reserve","effect":{"meter":51,"integrity":-11,"seconds":-20},"phrase":"connect the practice navigation reserve","note":"The reserve makes navigation much safer but draws heavily on the remaining resources."},
+        {"id":"beacon","label":"Synchronize beacon chain","effect":{"meter":27,"integrity":4,"seconds":-7},"phrase":"synchronize the training beacon chain","note":"The beacon chain recovers a smaller safe reserve while preserving equipment and time."}
+      ]
+    }
+  ]
+}

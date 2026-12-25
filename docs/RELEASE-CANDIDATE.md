@@ -1,8 +1,12 @@
-# Keystoria 1.0 — candidate 1
+# Keystoria 1.0 — candidate 2
 
 **Candidate only — not authorization to publish.**
 
 This marker selects the main commit that merges it for an exact-revision validation pass. It triggers all nine automated release workflows without modifying game assets. The merge SHA, not this label or a moving branch name, identifies the candidate. Use its exact GitHub workflow results and unexpired source archive. If code changes, increment the candidate marker in a reviewed change and repeat validation. Do not reuse manual acceptance from an older revision.
+
+## Web update and candidate scope
+
+Candidate 2 follows candidate 1 (`407786b9108a600c14e6b8b8df5da16be2ff6ea0`). The portfolio now offers The Last Ferry and Rehearsal Studio as standalone web experiences. They are separate from the local campaign and its source distribution. The Pages deployment publishes the website only. All release evidence must be collected against the new merge commit.
 
 ## Candidate release notes (draft)
 

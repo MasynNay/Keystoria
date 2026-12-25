@@ -1,0 +1,785 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BK1bZZlupnauR/+tKBXj1Gf0DK0fWQzMo962dPliFOQ='; style-src 'sha256-TMEuAQSWOU1jjPzq9jIkqZQldbkvOUiSESQ/h05SXHY='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Keystoria · Rehearsal Studio</title>
+<style>:root{color-scheme:dark;--bg:#111923;--surface:#1a2532;--raised:#233141;--border:#3c4e62;--ink:#eef4fa;--muted:#b7c7d7;--accent:#96e4cc;--accent-ink:#102b27;--danger:#ffb4b9;--warning:#f4d38e;--good:#a4ebbd;font-family:system-ui,sans-serif;font-size:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;overflow-wrap:anywhere}main{max-width:1560px;margin:auto;padding:clamp(12px,2.5vw,34px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,4vw,2.7rem);letter-spacing:-.045em;line-height:1.2}h2{font-size:1.2rem}h3{font-size:1rem}.brand{color:var(--accent);font-size:.8rem;letter-spacing:.07em;font-weight:700}.masthead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.masthead p{color:var(--muted);margin-top:5px;max-width:64ch}.toolbar,.order{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.summary{border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--surface);margin-bottom:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.summary p{color:var(--muted);font-size:.92rem}.summary p.error{color:var(--danger)}.summary p.good{color:var(--good)}.summary p.warn{color:var(--warning)}.file-status{max-width:50ch}.workspace{display:grid;grid-template-columns:minmax(165px,1fr) minmax(0,2.5fr) minmax(250px,1.65fr);gap:16px;align-items:start}.panel{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:16px;min-width:0}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.section-title span{color:var(--muted);font-size:.85rem}.library nav{display:grid;gap:6px;margin:14px 0}.library nav button{text-align:left;overflow-wrap:anywhere;width:100%}.library nav button[aria-current=true]{border-color:var(--accent);background:var(--raised);color:var(--accent)}button,input,select,textarea{font:inherit}button{min-height:44px;border:1px solid var(--border);color:var(--ink);background:var(--raised);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:650;line-height:1.35}button:hover:not(:disabled){border-color:var(--accent)}button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}button.secondary{width:100%;margin:0 0 8px}button.danger{color:var(--danger);width:100%;margin-top:8px}button:disabled{opacity:.55;cursor:not-allowed}.order button{flex:1;min-width:65px;font-size:.86rem;padding:6px}.editor h2,.preview h2{margin-bottom:12px}fieldset{border:1px solid var(--border);border-radius:10px;padding:12px;margin:0 0 14px;min-width:0}legend{padding:0 7px;font-weight:700;color:var(--accent)}.fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:4px;min-width:0;font-weight:600;font-size:.92rem}.field.full{grid-column:1/-1}.field small{font-size:.77rem;color:var(--muted);font-weight:400}input:not([type=checkbox]),select,textarea{width:100%;min-width:0;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:9px;min-height:44px}textarea{resize:vertical;min-height:78px}input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{border:2px solid var(--danger)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.choice{margin:0 0 12px;border:1px solid var(--border);padding:12px;border-radius:10px;background:var(--raised)}.choice h3{margin-bottom:5px}.choice .result{display:inline-block;font-size:.85rem;font-weight:750;border:1px solid currentColor;border-radius:6px;padding:1px 7px;margin:5px 0}.good{color:var(--good)}.warn{color:var(--warning)}.error{color:var(--danger)}.metric{margin-top:8px}.metric div{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}meter{display:block;width:100%;height:12px;accent-color:var(--accent)}.muted{color:var(--muted);font-size:.9rem}.diagnostics{border-top:1px solid var(--border);margin-top:15px;padding-top:12px}.diagnostics ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:7px}.diagnostics li{border:1px solid var(--border);border-radius:7px;padding:8px;font-size:.85rem}.diagnostics li button{min-height:44px;padding:6px;margin-top:6px;width:100%;text-align:left}.ack{display:flex;align-items:flex-start;gap:8px;font-size:.9rem;margin-top:12px;color:var(--warning)}[hidden]{display:none!important}.ack input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:3px}footer{font-size:.85rem;color:var(--muted);margin:20px 0}.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:12px;top:12px;background:var(--accent);color:var(--accent-ink);padding:8px;z-index:5}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+@media(max-width:1090px){.workspace{grid-template-columns:minmax(150px,1fr) minmax(0,3fr)}.preview{grid-column:2}.library{grid-row:span 2}}
+@media(max-width:640px){.workspace{grid-template-columns:minmax(0,1fr)}.preview,.library{grid-column:auto;grid-row:auto}.panel{padding:12px}.fields-grid{grid-template-columns:1fr}.toolbar{width:100%}.toolbar button{flex:1}.masthead{gap:12px}.summary{padding:12px}}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#eff4f5;--surface:#fff;--raised:#eaf1f4;--border:#aebfc7;--ink:#172c3b;--muted:#425968;--accent:#086a57;--accent-ink:#fff;--danger:#a3293a;--warning:#7a500d;--good:#17643d}}
+.ferry{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#101f37 32%,#234668 70%,#db8764 130%);color:#fff;border-radius:16px;margin-bottom:16px;padding:clamp(18px,3vw,36px);border:1px solid #476487}
+.ferry .brand,#trial-position{color:#9de6d4;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}
+.story-text{max-width:53%;position:relative;z-index:1}
+.story-text h2{font-size:clamp(1.85rem,4vw,3.1rem);font-family:Georgia,serif;font-weight:500;line-height:1.2;margin:5px 0 9px}
+.story-text p{color:#deebf9;max-width:50ch;margin-bottom:18px}
+.ferry button{background:#182d48;color:white;border-color:#8ca7c0;min-width:114px}.ferry button.primary{background:#9de6d4;color:#102b27;border-color:#9de6d4}
+.seascape,.seascape i{position:absolute;display:block;pointer-events:none}
+.seascape{inset:0 0 0 42%;background:linear-gradient(90deg,#182f4b 0%,transparent 36%),radial-gradient(ellipse at 68% 68%,#f4aa7b 0%,#b67c7e 19%,#576383 46%,#1d3855 80%);mask-image:linear-gradient(to right,transparent,#000 26%)}
+.moon{right:21%;width:20%;aspect-ratio:1;top:11%;border-radius:50%;background:linear-gradient(#fff9d9,#ffd5a5);box-shadow:0 0 48px #ffd8975e}
+.ridge{inset:30% 0 0;background:#203957;clip-path:polygon(0 20%,13% 5%,20% 23%,28% 12%,40% 36%,53% 46%,66% 40%,75% 50%,88% 34%,94% 16%,100% 4%,100% 100%,0 100%)}
+.water{inset:68% 0 0;background:repeating-linear-gradient(177deg,#192e47bb 0 2px,transparent 3px 10px),linear-gradient(90deg,#182d47 0%,#365271 45%,#b98b7c 67%,#31506b 83%,#1c354f)}
+.tower{left:35%;height:29%;bottom:32%;width:4%;background:linear-gradient(90deg,#14253e 0 60%,#e9ac81 61%);clip-path:polygon(50% 0,100% 13%,85% 15%,80% 35%,100% 100%,0 100%,20% 35%,15% 15%,0 13%)}
+.seascape:after{content:"";position:absolute;left:36%;bottom:54%;width:3%;height:4%;background:#fff1a7;box-shadow:0 0 24px 5px #ffd0818c}
+.boat{z-index:1;width:23%;height:18%;bottom:15%;right:17%;background:#14243a;clip-path:polygon(0 52%,17% 52%,17% 24%,40% 24%,40% 0,47% 0,47% 24%,78% 24%,78% 52%,100% 52%,84% 89%,10% 89%)}
+.boat:after{content:"";position:absolute;background:repeating-linear-gradient(90deg,#ffc58f 0 10%,transparent 10% 18%);inset:33% 24% 55% 22%}
+.map{margin-top:18px}.map summary,.journey summary{cursor:pointer;padding:9px 0;font-weight:600}.map ol{padding-left:1.4em;font-size:.85rem}.map li{margin:12px 0}.map p{color:var(--muted)}
+#file-status:empty{display:none}.field small.error{color:var(--danger)}
+#playtest{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:18px;padding:0;width:min(720px,94vw);max-width:94vw;max-height:94dvh;overflow:auto}
+#playtest::backdrop{background:rgba(6,14,28,.82)}
+.trial-head{background:#142944;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#stage{padding:clamp(14px,3vw,28px);display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#scene-title{font:500 clamp(1.65rem,4vw,2.3rem)/1.15 Georgia,serif;letter-spacing:-.02em}
+.stats{font-size:.95rem;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:650}.brief{line-height:1.65}
+.decisions{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.option{padding:16px;text-align:left;overflow-wrap:anywhere}.option span{display:block;margin-top:10px;font-weight:400}.option:hover,.option:focus-visible{border-color:var(--accent)}
+.target{border-radius:10px;background:var(--bg);font:600 clamp(1.12rem,3vw,1.5rem)/1.65 ui-monospace,monospace;padding:13px;overflow-wrap:anywhere;white-space:pre-wrap}.cursor{background:var(--accent);color:var(--accent-ink)}.mismatch{background:#982038;color:white}.trial-feedback{min-height:1.6em;color:var(--warning);margin:6px 0}.trial-form{min-width:0}.trial-form input{margin-top:5px}.journey{margin:0;padding-left:1.6em}.journey li{border-top:1px solid var(--border);padding:5px 0}.journey p{margin-bottom:8px}
+@media(max-width:680px){.story-text{max-width:100%}.ferry{padding-top:150px;background:#142944}.seascape{inset:0 0 auto 0;height:145px;mask-image:linear-gradient(to bottom,#000 80%,transparent)}.decisions{grid-template-columns:1fr}.trial-head{padding:8px 12px}.trial-head button{font-size:.9rem}#stage{gap:10px}.field input,.field textarea,.field select{font-size:16px}.summary .toolbar{width:100%}.option{padding:11px}.option span{margin-top:6px}}
+.player-home{min-height:100vh;display:grid;align-items:center;background:radial-gradient(ellipse at 12% 0%,#213859,transparent 55%),#0d1624;color:#eaf3fa}
+.player-home main{width:min(1100px,100%);min-width:0}
+.player-mast{display:flex;align-items:baseline;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:0 0 20px}
+.player-mast strong{font-size:1.45rem;letter-spacing:-.04em}
+.player-mast span,.instructions,.story-facts span{color:#b6c6d9;font-size:.94rem}
+.cover{padding:clamp(26px,5vw,64px) clamp(20px,4vw,48px)}
+.cover h1{font:500 clamp(2.6rem,6vw,4.8rem)/1.04 Georgia,serif;margin:14px 0 18px;letter-spacing:-.045em}
+.cover .story-text p{font-size:1.05rem;line-height:1.6;margin-bottom:24px}
+.cover .primary{padding:12px 24px}
+.story-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.story-facts div{display:grid;padding:8px 18px;border-left:2px solid #405573}
+.story-facts strong{font-size:clamp(1.3rem,3vw,2rem);color:#a6e9d4;font-variant-numeric:tabular-nums}
+.instructions{max-width:80ch;margin-top:22px}
+.journey .rewind{font-size:.9rem;margin:8px 0 4px}.journey summary{line-height:1.4}
+.option .explored{color:var(--accent);font-size:.78rem;font-weight:700}
+.explore-bar{height:10px;width:100%;accent-color:var(--accent)}
+.play-extra{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.route-size{color:var(--muted);font-size:.85rem;margin:7px 0}
+@media(max-width:680px){.cover{padding-top:170px}.cover .seascape{height:165px}.story-facts{gap:4px}.story-facts div{padding:4px 8px}.story-facts span{font-size:.8rem}.cover .story-text p{font-size:1rem}.story-facts strong{font-size:1.12rem}.player-mast{margin-bottom:12px}}
+.site-nav:not([hidden]){display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;padding:0 0 12px;margin-bottom:18px;border-bottom:1px solid var(--border)}
+.site-nav a{color:var(--accent);font-size:.9rem;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.site-nav a:last-child{margin-left:auto}
+.site-nav a:focus-visible{outline:3px solid var(--warning);outline-offset:2px}
+@media(max-width:520px){.site-nav a:last-child{margin-left:0}.site-nav:not([hidden]){gap:0 14px;margin-bottom:12px;padding-bottom:4px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#editor-title">Skip to scenario editor</a>
+<main>
+<nav class="site-nav" aria-label="Keystoria" hidden>
+<a href="../">← Home</a>
+<a href="../last-ferry/">Play The Last Ferry</a>
+<a href="index.html" download="Keystoria-Rehearsal-Studio.html">Download for offline use</a>
+</nav>
+<header class="masthead">
+ <div><span class="brand">Keystoria / Creator tools</span><h1>Rehearsal Studio</h1><p>Write a scenario, choose where each decision leads, and play through your story.</p></div>
+ <div class="toolbar"><button id="example" type="button">Load starter pack</button><button id="import" type="button">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden><button id="export" type="button" class="primary" disabled>Export pack</button><button id="share" type="button" disabled>Download playable HTML</button></div>
+</header>
+<section class="ferry" aria-labelledby="story-heading">
+ <div class="seascape" aria-hidden="true"><i class="moon"></i><i class="ridge"></i><i class="tower"></i><i class="boat"></i><i class="water"></i></div>
+ <div class="story-text"><span class="brand">Featured story · 4 stages per run</span>
+ <h2 id="story-heading">The Last Ferry</h2>
+ <p>A ferry has vanished in the fog. Take the ridge path or follow the sound of a bell across the river.</p>
+ <div class="toolbar"><button id="play-story" class="primary" type="button">Play story</button><button id="edit-story" type="button">Edit story</button></div></div>
+</section>
+<dialog id="playtest" aria-labelledby="scene-title">
+ <div class="trial-head"><strong id="trial-position"></strong><button type="button" id="leave">Exit playtest</button></div>
+ <div id="stage"></div>
+</dialog>
+<section class="summary" aria-labelledby="pack-title">
+ <div><h2 id="pack-title">Scenario pack</h2><p id="pack-state" role="status">Starting editor…</p></div>
+ <div class="toolbar"><button type="button" id="play-one" disabled>Test selected</button><button type="button" id="play-pack" class="primary" disabled>Play pack</button></div>
+ <p id="file-status" role="status" class="file-status"></p>
+</section>
+<div class="workspace">
+ <aside class="panel library" aria-labelledby="library-title">
+  <div class="section-title"><h2 id="library-title">Scenarios</h2><span id="count"></span></div>
+  <nav id="drill-list" aria-label="Select scenario"></nav>
+  <button id="add" type="button" class="secondary">+ Add scenario</button>
+  <div class="order" aria-label="Scenario order"><button type="button" id="up">Move up</button><button type="button" id="down">Move down</button></div>
+  <button id="remove" type="button" class="danger">Remove selected</button>
+  <details class="map"><summary>Route map</summary><p id="route-size" class="route-size"></p><ol id="routes"></ol></details>
+ </aside>
+ <section class="panel editor" aria-labelledby="editor-title">
+  <h2 id="editor-title" tabindex="-1">Edit scenario</h2>
+  <div id="fields"></div>
+ </section>
+ <section class="panel preview" aria-labelledby="preview-title">
+  <h2 id="preview-title">Outcome preview</h2>
+  <div id="preview"></div>
+  <div id="diagnostics" class="diagnostics"></div>
+  <label id="ack-label" class="ack" hidden><input id="ack" type="checkbox"> I reviewed the balance warnings and want to export anyway.</label>
+ </section>
+</div>
+<footer>Export JSON to keep your work. Runs stay in memory and leave your game progress unchanged.</footer>
+</main>
+<noscript>JavaScript is required. Open this local file in a browser with JavaScript enabled.</noscript>
+<script type="module">// All validated links go forward. Count decision sequences without enumerating paths.
+export function routeStats(pack,nextIndex){
+  const table=[];
+  for(let i=pack.drills.length-1;i>=0;i--){
+    const children=pack.drills[i].choices.map(c=>{
+      const n=nextIndex(pack,i,c);
+      return n===null?{min:0,max:0,sequences:1}:table[n];
+    });
+    table[i]={
+      min:1+Math.min(...children.map(c=>c.min)),
+      max:1+Math.max(...children.map(c=>c.max)),
+      sequences:children[0].sequences+children[1].sequences
+    };
+  }
+  return {...table[0],choices:pack.drills.length*2};
+}
+
+/** Standalone practice session. No draft, progress or input is written to the pack. */
+export function createPlaytest(source,mode,selected,{validatePack,nextIndex},visited=new Set()){
+  const pack=structuredClone(source);
+  const report=validatePack(pack);
+  if(!report.ok)throw Error('Resolve pack errors before playtesting.');
+  if(!['single','pack'].includes(mode)||!Number.isInteger(selected)||!pack.drills[selected])
+    throw Error('Invalid starting scenario or mode.');
+  const first=mode==='single'?selected:0;
+  let index=first,phase='choose',choice=null,corrections=0,hints=0;
+  const history=[];
+  const key=(i,j)=>i+'/'+j;
+  const explored=i=>pack.drills[i].choices.map((_,j)=>visited.has(key(i,j)));
+  // Work backwards so merged routes cost one visit per scene, even at the 32-stage limit.
+  function remaining(){
+    const scores=[];
+    for(let i=pack.drills.length-1;i>=0;i--){
+      scores[i]=pack.drills[i].choices.map((c,j)=>{
+        const next=mode==='single'?null:nextIndex(pack,i,c);
+        return (visited.has(key(i,j))?0:1)+(next===null?0:Math.max(...scores[next]));
+      });
+    }
+    return scores;
+  }
+  const current=()=>pack.drills[index];
+  const destination=()=>mode==='single'?null:nextIndex(pack,index,current().choices[choice]);
+  const result=()=>({index,choice,corrections,hints,title:current().title,meter:current().meter,
+    outcome:report.previews[index].choices[choice],note:current().choices[choice].note});
+  function view(){
+    const state={phase,mode,history,corrections,hints,explored:mode==='single'?explored(first).filter(Boolean).length:visited.size,
+      total:mode==='single'?2:pack.drills.length*2};
+    if(phase!=='finished'){
+      Object.assign(state,{index,drill:current(),choice,seen:explored(index)});
+      if(phase==='choose'){
+        const route=remaining()[index];
+        state.suggested=Math.max(...route)>0?route.indexOf(Math.max(...route)):null;
+      }
+      if(phase==='result'){
+        const next=destination();
+        state.result=result();
+        state.nextTitle=next===null?null:pack.drills[next].title;
+      }
+    }
+    return structuredClone(state);
+  }
+  function guard(expected){if(phase!==expected)throw Error('Action unavailable in this phase.');}
+  const normalize=value=>value.trim().replace(/\s+/gu,' ');
+  function response(value){
+    guard('type');
+    if(typeof value!=='string'||value.length>160)throw Error('Invalid practice input.');
+    const target=current().choices[choice].phrase.split(' ');
+    const typed=normalize(value).split(' ');
+    const position=target.findIndex((word,i)=>typed[i]!==word);
+    if(position!==-1)return {kind:'word',position:position+1,word:target[position],total:target.length};
+    return {kind:typed.length===target.length?'ready':'extra'};
+  }
+  return Object.freeze({
+    view,
+    choose(i){
+      guard('choose');if(i!==0&&i!==1)throw Error('Unknown choice.');
+      choice=i;phase='type';
+    },
+    hint(value){const guide=response(value);hints++;return guide;},
+    submit(value){
+      if(response(value).kind!=='ready'){corrections++;return false;}
+      phase='result';return true;
+    },
+    revise(){guard('type');choice=null;phase='choose';},
+    retry(){guard('result');choice=null;phase='choose';corrections=0;hints=0;},
+    advance(){
+      guard('result');const next=destination();
+      visited.add(key(index,choice));history.push(result());
+      phase=next===null?'finished':'choose';index=next;choice=null;corrections=0;hints=0;
+    },
+    rewind(position){
+      guard('finished');
+      if(!Number.isInteger(position)||position<0||position>=history.length)throw Error('Invalid review position.');
+      index=history[position].index;
+      history.length=position;
+      choice=null;phase='choose';corrections=0;hints=0;
+    },
+    restart(){history.length=0;index=first;choice=null;phase='choose';corrections=0;hints=0;}
+  });
+}
+
+/** Developer-only rehearsal pack validator and outcome preview. Never executes a phrase. */
+export const FORMAT = 'keystoria.rehearsal-pack.v1';
+export const ROUTED_FORMAT = 'keystoria.rehearsal-pack.v2';
+export const LIMITS = Object.freeze({ bytes: 128 * 1024, drills: 32, choices: 2 });
+const DRILL_KEYS = ['id','title','setting','meter','direction','warning','start','integrity','seconds','brief','choices'];
+const CHOICE_KEYS = ['id','label','effect','phrase','note'];
+const EFFECT_KEYS = ['meter','integrity','seconds'];
+const own = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);
+const plain = obj => obj !== null && typeof obj === 'object' && !Array.isArray(obj) &&
+  (Object.getPrototypeOf(obj) === Object.prototype || Object.getPrototypeOf(obj) === null);
+const bounded = (v,min,max) => Number.isSafeInteger(v) && v >= min && v <= max;
+const identifier = v => typeof v === 'string' && /^[a-z][a-z0-9-]{0,31}$/.test(v);
+const content = (v,max) => typeof v === 'string' && v.length >= 1 && v.length <= max &&
+  v.trim() === v && !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}<>]/u.test(v);
+const phrase = v => typeof v === 'string' && v.length >= 3 && v.length <= 160 &&
+  /^[a-z]+(?: [a-z]+)+$/.test(v);
+const clamp = (v,max=100) => Math.max(0,Math.min(max,v));
+const atRisk = (d,meter) => d.direction === 'high' ? meter >= d.warning : meter <= d.warning;
+function outcome(d,c) {
+  const meter = clamp(d.start+c.effect.meter);
+  const integrity = clamp(d.integrity+c.effect.integrity);
+  const seconds = clamp(d.seconds+c.effect.seconds,999);
+  const warning = atRisk(d,meter);
+  return { meter, integrity, seconds, warning, safe: !warning && integrity > 0 && seconds > 0 };
+}
+function compareVector(d,o) { return [d.direction === 'high' ? -o.meter : o.meter, o.integrity, o.seconds]; }
+function dominates(d,a,b) {
+  const left=compareVector(d,a),right=compareVector(d,b);
+  return left.every((v,i)=>v>=right[i]) && left.some((v,i)=>v>right[i]);
+}
+function equalOutcome(a,b) {return EFFECT_KEYS.every(k=>a[k]===b[k]);}
+
+/**
+ * Validate untrusted structured authoring input; errors have stable path/code. Warnings
+ * identify balancing concerns, not release criteria. No file I/O, storage or global state.
+ */
+export function validatePack(pack) {
+  const errors=[],warnings=[],previews=[];
+  const add=(list,path,code,message)=>list.push({path,code,message});
+  const err=(path,code,message)=>add(errors,path,code,message);
+  const warn=(path,code,message)=>add(warnings,path,code,message);
+  const keys=(value,allowed,path)=>{
+    if(!plain(value)){err(path,'type','Expected an object.');return false;}
+    for(const key of allowed) if(!own(value,key))err(path+'.'+key,'required','Required field is missing.');
+    // Do not echo arbitrary unknown keys (they may contain controls or private data).
+    if(Object.keys(value).some(k=>!allowed.includes(k)))err(path,'unknown-field','Unexpected field(s); use only the versioned schema.');
+    return true;
+  };
+  const check=(condition,path,code,message)=>{if(!condition)err(path,code,message);};
+  if(!keys(pack,['format','drills'],'$'))return {ok:false,errors,warnings,previews};
+  const routed=pack.format===ROUTED_FORMAT;
+  check(routed||pack.format===FORMAT,'$.format','version','Unsupported rehearsal pack format.');
+  if(!Array.isArray(pack.drills)||pack.drills.length<1||pack.drills.length>LIMITS.drills){
+    err('$.drills','length','Expected 1–32 drills.');return {ok:false,errors,warnings,previews};
+  }
+  const ids=new Set(),titles=new Set(),phrases=new Set();
+  for(let i=0;i<pack.drills.length;i++){
+    const d=pack.drills[i],path='$.drills['+i+']',before=errors.length;
+    if(!keys(d,DRILL_KEYS,path))continue;
+    check(identifier(d.id),path+'.id','id','Use a lowercase slug of 1–32 characters.');
+    if(identifier(d.id)){check(!ids.has(d.id),path+'.id','duplicate-id','Drill ID must be unique in this pack.');ids.add(d.id);}
+    for(const [k,max] of [['title',64],['setting',96],['meter',40],['brief',360]]){
+      check(content(d[k],max),path+'.'+k,'text','Use nonempty single-line plain text, at most '+max+' code units.');
+    }
+    if(content(d.title,64)){
+      const key=d.title.normalize('NFC').toLowerCase();
+      check(!titles.has(key),path+'.title','duplicate-title','Drill title must be distinct.');titles.add(key);
+    }
+    check(['high','low'].includes(d.direction),path+'.direction','direction','Use high (lower meter is safer) or low (higher is safer).');
+    for(const [k,min,max] of [['warning',1,99],['start',0,100],['integrity',1,100],['seconds',1,999]]){
+      check(bounded(d[k],min,max),path+'.'+k,'range','Expected an integer from '+min+' to '+max+'.');
+    }
+    if(!Array.isArray(d.choices)||d.choices.length!==LIMITS.choices){
+      err(path+'.choices','length','Version 1 requires exactly two choices.');continue;
+    }
+    const choiceIds=new Set(),labels=new Set();
+    for(let j=0;j<d.choices.length;j++){
+      const c=d.choices[j],p=path+'.choices['+j+']';
+      if(!keys(c,routed?[...CHOICE_KEYS,'next']:CHOICE_KEYS,p))continue;
+      if(routed)check(c.next==='end'||c.next==='next'||bounded(c.next,i+2,pack.drills.length),
+        p+'.next','route','Choose a later scenario, the next in order, or the end of the run.');
+      check(identifier(c.id),p+'.id','id','Use a lowercase slug of 1–32 characters.');
+      if(identifier(c.id)){check(!choiceIds.has(c.id),p+'.id','duplicate-choice','Choice ID must be distinct within its drill.');choiceIds.add(c.id);}
+      check(content(c.label,72),p+'.label','text','Use nonempty plain text, at most 72 code units.');
+      check(content(c.note,240),p+'.note','text','Use nonempty plain text, at most 240 code units.');
+      if(content(c.label,72)){
+        const key=c.label.normalize('NFC').toLowerCase();
+        check(!labels.has(key),p+'.label','duplicate-label','Choice labels must be distinct.');labels.add(key);
+      }
+      check(phrase(c.phrase),p+'.phrase','phrase','Use 2+ lowercase ASCII words, single spaces, at most 160 characters; fictional typing only.');
+      if(phrase(c.phrase)){check(!phrases.has(c.phrase),p+'.phrase','duplicate-phrase','Practice phrase must be distinct across the pack.');phrases.add(c.phrase);}
+      if(keys(c.effect,EFFECT_KEYS,p+'.effect')){
+        for(const k of EFFECT_KEYS)check(bounded(c.effect[k],k==='seconds'?-999:-100,k==='seconds'?999:100),p+'.effect.'+k,'range','Effect must be a bounded integer.');
+      }
+    }
+    if(errors.length!==before)continue;
+    const choices=d.choices.map(c=>({id:c.id,label:c.label,...outcome(d,c)}));
+    check(atRisk(d,d.start),path+'.start','initial-risk','A recovery drill must start at or beyond its warning threshold.');
+    check(choices.some(c=>c.safe),path+'.choices','no-recovery','At least one choice must lead to a stable meter and positive integrity/reserve.');
+    check(!equalOutcome(choices[0],choices[1]),path+'.choices','identical-outcomes','Choices must produce distinct outcomes after clamping.');
+    if(choices.some(c=>c.integrity===0||c.seconds===0))warn(path+'.choices','depleted','A choice exhausts integrity or reserve; review feedback before publishing.');
+    if(dominates(d,choices[0],choices[1])||dominates(d,choices[1],choices[0]))warn(path+'.choices','dominant-choice','One choice is at least as good on every metric and better on another; consider a meaningful trade-off.');
+    if(errors.length===before)previews.push({id:d.id,title:d.title,meter:d.meter,direction:d.direction,warning:d.warning,start:{meter:d.start,integrity:d.integrity,seconds:d.seconds},choices});
+  }
+  if(routed&&errors.length===0){
+    const reachable=new Set([0]);
+    for(const [i,d] of pack.drills.entries()){
+      if(!reachable.has(i)){
+        err('$.drills['+i+']','unreachable','No route reaches this scenario. Link it from an earlier choice.');
+        continue;
+      }
+      for(const c of d.choices){
+        const dest=nextIndex(pack,i,c);
+        if(dest!==null)reachable.add(dest);
+      }
+    }
+  }
+  // Fail closed: never provide a partial result as an accepted pack.
+  return {ok:errors.length===0,errors,warnings,previews:errors.length?[]:previews};
+}
+
+export function parsePack(bytes) {
+  if(!(bytes instanceof Uint8Array)||bytes.byteLength>LIMITS.bytes)throw new Error('Rehearsal JSON must be at most 128 KiB.');
+  let text;
+  try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{throw new Error('Rehearsal JSON must be valid UTF-8.');}
+  try{return JSON.parse(text);}catch{throw new Error('Rehearsal JSON could not be parsed.');}
+}
+
+// Validated destinations use one-based positions in files, zero-based positions in memory.
+export function nextIndex(pack,index,choice){
+  if(pack.format===FORMAT||choice.next==='next')return index+1<pack.drills.length?index+1:null;
+  return choice.next==='end'?null:choice.next-1;
+}
+
+const $=id=>document.getElementById(id);
+const make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
+function metric(parent,label,value,max,unit=''){
+  const wrapper=make('div',undefined,'metric'),row=make('div'),bar=make('meter');
+  row.append(make('span',label),make('strong',String(value)+(unit?' '+unit:'')+' / '+max+(unit?' '+unit:'')));
+  bar.min=0;bar.max=max;bar.value=value;bar.setAttribute('aria-label',label);bar.setAttribute('aria-valuetext',String(value)+(unit?' '+unit:'')+' of '+max);
+  wrapper.append(row,bar);parent.append(wrapper);
+}
+function outcomeCard(label,values,meterName,initial=false){
+  const panel=make('article',undefined,'choice');panel.append(make('h3',label));
+  if(!initial)panel.append(make('span',values.safe?'Stable outcome':'Warning outcome','result '+(values.safe?'good':'warn')));
+  metric(panel,meterName,values.meter,100);metric(panel,'Integrity',values.integrity,100);metric(panel,'Reserve',values.seconds,999,'s');
+  if(!initial&&!values.safe&&!values.warning)panel.append(make('p','Resource exhausted.','warn'));
+  return panel;
+}
+
+const siteNav=document.querySelector('.site-nav');
+if(siteNav&&['https:','http:'].includes(location.protocol))siteNav.hidden=false;
+
+/** In-memory authoring model. The caller supplies the shared validator; no browser/storage dependencies. */
+const DRILL_TEXT=['id','title','setting','meter','direction','brief'];
+const DRILL_NUMBER=['warning','start','integrity','seconds'];
+const CHOICE_TEXT=['id','label','phrase','note'];
+const EFFECT_NUMBER=['meter','integrity','seconds'];
+const copyPack=value=>structuredClone(value);
+const parseInteger=value=>typeof value==='string'&&/^-?\d+$/.test(value)&&Number.isSafeInteger(Number(value))?Number(value):null;
+
+export function createEditor(initial,{validatePack,parsePack,FORMAT,LIMITS,ROUTED_FORMAT='keystoria.rehearsal-pack.v2'}){
+  let pack=copyPack(initial),selected=0,acknowledged=false,baseline='';
+  const requireValid=candidate=>{const r=validatePack(candidate);if(!r.ok)throw Error('Pack rejected: '+r.errors[0].path+' — '+r.errors[0].message);};
+  requireValid(pack);
+  const fingerprint=()=>JSON.stringify(pack);
+  baseline=fingerprint();
+  const snapshot=()=>({pack:copyPack(pack),selected,dirty:fingerprint()!==baseline,acknowledged});
+  const change=()=>{acknowledged=false;};
+  // Keep numbered routes attached to the same scenario during moves. A deleted
+  // destination falls back to the order rule after the caller confirms removal.
+  const remap=before=>{
+    if(pack.format!==ROUTED_FORMAT)return;
+    for(const d of pack.drills)for(const c of d.choices){
+      if(Number.isInteger(c.next)){
+        const position=pack.drills.indexOf(before[c.next-1]);
+        c.next=position<0?'next':position+1;
+      }
+    }
+  };
+  const serialize=()=>{
+    const pretty=JSON.stringify(pack,null,2)+'\n';
+    if(new TextEncoder().encode(pretty).length<=LIMITS.bytes)return pretty;
+    const compact=JSON.stringify(pack)+'\n';
+    if(new TextEncoder().encode(compact).length>LIMITS.bytes)throw Error('Pack exceeds 128 KiB; shorten authored text.');
+    return compact;
+  };
+  const report=()=>{
+    const result=validatePack(pack);
+    if(result.ok){try{serialize();}catch(e){return {ok:false,errors:[{path:'$',code:'size',message:e.message}],warnings:result.warnings,previews:[]};}}
+    return result;
+  };
+  return Object.freeze({
+    snapshot,report,
+    select(index){if(!Number.isInteger(index)||index<0||index>=pack.drills.length)throw Error('Unknown drill.');selected=index;},
+    edit(group,key,value,choiceIndex){
+      if(typeof value!=='string')throw Error('Expected field text.');
+      const d=pack.drills[selected];
+      if(group==='drill'&&DRILL_TEXT.includes(key))d[key]=value;
+      else if(group==='drill'&&DRILL_NUMBER.includes(key))d[key]=parseInteger(value);
+      else if(Number.isInteger(choiceIndex)&&choiceIndex>=0&&choiceIndex<2&&group==='choice'&&CHOICE_TEXT.includes(key))d.choices[choiceIndex][key]=value;
+      else if(Number.isInteger(choiceIndex)&&choiceIndex>=0&&choiceIndex<2&&group==='effect'&&EFFECT_NUMBER.includes(key))d.choices[choiceIndex].effect[key]=parseInteger(value);
+      else throw Error('Unsupported field.');
+      change();
+    },
+    route(choiceIndex,value){
+      if(choiceIndex!==0&&choiceIndex!==1)throw Error('Unknown route.');
+      if(value!=='end'&&value!=='next'&&!(Number.isInteger(value)&&value>selected+1&&value<=pack.drills.length))
+        throw Error('Choose an existing later scenario.');
+      if(pack.format===FORMAT){
+        if(value==='next')return;
+        pack.format=ROUTED_FORMAT;
+        for(const d of pack.drills)for(const c of d.choices)c.next='next';
+      }
+      pack.drills[selected].choices[choiceIndex].next=value;
+      change();
+    },
+    add(){
+      if(pack.drills.length>=LIMITS.drills)throw Error('A pack can contain at most 32 drills.');
+      const choice=(id,label,effect)=>({id,label,effect,phrase:'',note:'',...(pack.format===ROUTED_FORMAT?{next:'next'}:{})});
+      pack.drills.push({id:'',title:'',setting:'',meter:'',direction:'high',warning:60,start:75,integrity:70,seconds:45,brief:'',choices:[
+        choice('restore','Restore reserve',{meter:-30,integrity:-8,seconds:-12}),
+        choice('reinforce','Reinforce system',{meter:-18,integrity:12,seconds:-5})
+      ]});
+      selected=pack.drills.length-1;change();
+    },
+    remove(){
+      if(pack.drills.length===1)throw Error('The pack needs at least one drill.');
+      const before=pack.drills.slice();pack.drills.splice(selected,1);remap(before);selected=Math.min(selected,pack.drills.length-1);change();
+    },
+    move(offset){
+      if(offset!==-1&&offset!==1)throw Error('Only adjacent moves are supported.');
+      const target=selected+offset;
+      if(target<0||target>=pack.drills.length)throw Error('Drill is already at this boundary.');
+      const before=pack.drills.slice();
+      [pack.drills[target],pack.drills[selected]]=[pack.drills[selected],pack.drills[target]];remap(before);selected=target;change();
+    },
+    replace(candidate){
+      const next=copyPack(candidate);requireValid(next);pack=next;selected=0;change();baseline=fingerprint();
+    },
+    parseImport(bytes){const next=parsePack(bytes);requireValid(next);return copyPack(next);},
+    acknowledge(value){acknowledged=value===true;},
+    exportText(){
+      const r=report();if(!r.ok)throw Error('Resolve validation errors before export.');
+      if(r.warnings.length&&!acknowledged)throw Error('Review and acknowledge balance warnings before export.');
+      return serialize();
+    },
+    markExported(text){if(text!==serialize())throw Error('The draft changed before export.');baseline=fingerprint();}
+  });
+}
+
+/** Insert a validated copy as inert data. The executable script stays identical for every story. */
+export function renderStoryFile(template,source,{validatePack,LIMITS}){
+  const marker='@@STORY_DATA@@';
+  if(template.split(marker).length!==2)throw Error('Invalid story template.');
+  const pack=JSON.parse(JSON.stringify(source));
+  if(!validatePack(pack).ok)throw Error('Fix validation errors before creating a playable story.');
+  const raw=JSON.stringify(pack);
+  if(new TextEncoder().encode(raw).length>LIMITS.bytes)throw Error('Story exceeds 128 KiB.');
+  const encoded=raw.replace(/[<>&]/gu,c=>'\\u'+c.charCodeAt(0).toString(16).padStart(4,'0'));
+  return template.replace(marker,()=>encoded);
+}
+
+const EXAMPLE_PACK = {"format":"keystoria.rehearsal-pack.v1","drills":[{"id":"frost","title":"Frostline refuge","setting":"Arctic shelter simulator","meter":"Cold exposure","direction":"high","warning":65,"start":86,"integrity":68,"seconds":52,"brief":"The shelter is cooling too quickly. Decide whether to recover warmth aggressively or stabilize its failing shell first.","choices":[{"id":"thermal-bank","label":"Activate thermal bank","effect":{"meter":-42,"integrity":-8,"seconds":-18},"phrase":"activate the practice thermal bank","note":"The thermal bank restores a comfortable margin, but the shell and reserve take a hit."},{"id":"vestibule","label":"Seal the vestibule","effect":{"meter":-24,"integrity":18,"seconds":-5},"phrase":"seal the training vestibule","note":"The vestibule takes less time and reinforces the shell, with a smaller safety margin."}]},{"id":"archive","title":"Memory vault","setting":"Deep archive simulator","meter":"Data continuity","direction":"low","warning":39,"start":23,"integrity":77,"seconds":47,"brief":"The fictional vault is losing continuity. Restore the archive before the equipment or reserve is exhausted.","choices":[{"id":"mirror","label":"Rebuild from mirror","effect":{"meter":45,"integrity":-9,"seconds":-17},"phrase":"rebuild from the training mirror","note":"The mirror provides a large continuity recovery while stressing the equipment."},{"id":"buffer","label":"Stabilize buffer","effect":{"meter":21,"integrity":9,"seconds":-6},"phrase":"stabilize the practice buffer","note":"The buffer protects hardware and reserve but leaves less continuity margin."}]},{"id":"canopy","title":"Canopy lanterns","setting":"Forest observatory simulator","meter":"Lantern balance","direction":"high","warning":58,"start":74,"integrity":62,"seconds":35,"brief":"The fictional canopy lantern network has become uneven. Reduce imbalance or reinforce the support structure.","choices":[{"id":"balance","label":"Cycle lantern banks","effect":{"meter":-35,"integrity":-5,"seconds":-14},"phrase":"cycle the training lantern banks","note":"Cycling restores balance at the cost of reserve and a little structural integrity."},{"id":"anchor","label":"Anchor the canopy frame","effect":{"meter":-12,"integrity":24,"seconds":-4},"phrase":"anchor the practice canopy frame","note":"The frame is reinforced, but lantern imbalance remains beyond its warning threshold."}]},{"id":"harbor","title":"Starlight harbor","setting":"Orbital harbor simulator","meter":"Navigation reserve","direction":"low","warning":32,"start":14,"integrity":84,"seconds":44,"brief":"The harbor's imaginary navigation beacons have lost reserve. Compare a larger recovery with a more conservative plan.","choices":[{"id":"reserve","label":"Connect navigation reserve","effect":{"meter":51,"integrity":-11,"seconds":-20},"phrase":"connect the practice navigation reserve","note":"The reserve makes navigation much safer but draws heavily on the remaining resources."},{"id":"beacon","label":"Synchronize beacon chain","effect":{"meter":27,"integrity":4,"seconds":-7},"phrase":"synchronize the training beacon chain","note":"The beacon chain recovers a smaller safe reserve while preserving equipment and time."}]}]};
+const FERRY_PACK = {"format":"keystoria.rehearsal-pack.v2","drills":[{"id":"pier","title":"The last ferry","setting":"Glasswater • West pier","meter":"Fog density","direction":"high","warning":60,"start":83,"integrity":81,"seconds":85,"brief":"A ferry carrying the island choir has missed its landing. Through the fog, Mira hears a bell where the old rail bridge used to be. Pick a search route before the tide changes.","choices":[{"id":"ridge","label":"Light the ridge path","phrase":"light the ridge lanterns","note":"A string of amber lights picks out the ridge. The first lookout waves you uphill.","effect":{"meter":-38,"integrity":-6,"seconds":-19},"next":2},{"id":"river","label":"Follow the bell by boat","phrase":"follow the bell across the river","note":"The fog holds, but the bell is easier to hear from the water. Mira takes the tiller.","effect":{"meter":-17,"integrity":5,"seconds":-9},"next":3}]},{"id":"lookout","title":"The glass lookout","setting":"Glasswater • North ridge","meter":"Signal strength","direction":"low","warning":40,"start":19,"integrity":65,"seconds":44,"brief":"From the lookout you spot the ferry wedged against a sandbar. The cracked signal mirror can reach either the crane keeper or the lock house. Who should answer first?","choices":[{"id":"crane","label":"Signal the crane keeper","phrase":"turn the mirror toward the crane","note":"A blue lamp blinks twice from the salvage quay. The keeper is already on the platform.","effect":{"meter":43,"integrity":-8,"seconds":-15},"next":4},{"id":"lock","label":"Call the lock house","phrase":"send a flash to the lock house","note":"A thin beam reaches the lock house. You see its gate wheel begin to turn.","effect":{"meter":24,"integrity":10,"seconds":-6},"next":5}]},{"id":"echo","title":"Under the arches","setting":"Glasswater • River approach","meter":"Hull strain","direction":"high","warning":58,"start":77,"integrity":68,"seconds":53,"brief":"Behind a broken arch, the ferry is rocking against a sandbar. The captain points to a trailing line. You can tow it to the crane or ask the lock house for more water.","choices":[{"id":"tow","label":"Tow the line to the quay","phrase":"carry the line to the quay","note":"The ferry shudders as the line catches. The crane keeper waves for more slack.","effect":{"meter":-14,"integrity":12,"seconds":-7},"next":4},{"id":"water","label":"Request a higher water level","phrase":"ring the lock house bell","note":"Two bells answer. The clerk is ready to raise the channel.","effect":{"meter":-34,"integrity":-4,"seconds":-17},"next":5}]},{"id":"crane","title":"A line in the dark","setting":"Glasswater • Salvage quay","meter":"Cable tension","direction":"high","warning":70,"start":92,"integrity":63,"seconds":49,"brief":"The quay crane takes the ferry's weight. The old cable sings a high note as the keel starts to lift. The keeper needs a decision.","choices":[{"id":"payout","label":"Ease the cable slowly","phrase":"ease the cable one turn","note":"The high note fades and the ferry rolls gently off the bank. The harbor pilot signals for a light.","effect":{"meter":-42,"integrity":-3,"seconds":-20},"next":6},{"id":"brace","label":"Brace the winch","phrase":"brace the winch against the rail","note":"The brace holds. The ferry clears the sand with little room to spare. The pilot turns for the harbor.","effect":{"meter":-25,"integrity":17,"seconds":-8},"next":6}]},{"id":"lock","title":"The rising channel","setting":"Glasswater • Lock house","meter":"Channel depth","direction":"low","warning":36,"start":16,"integrity":74,"seconds":60,"brief":"The first rush of water barely reaches the sandbar. The clerk can draw from the upper pool or wait for the tide and open a smaller gate.","choices":[{"id":"pool","label":"Release the upper pool","phrase":"release the upper pool","note":"A long wave lifts the vessel clear. The harbor pilot needs help finding the west pier.","effect":{"meter":48,"integrity":-13,"seconds":-6},"next":6},{"id":"tide","label":"Time the gate with the tide","phrase":"open the gate with the tide","note":"The tide takes its time. By the time the ferry floats, the fog has reached the harbor.","effect":{"meter":28,"integrity":8,"seconds":-25},"next":6}]},{"id":"home","title":"One light left","setting":"Glasswater • West pier","meter":"Beacon charge","direction":"low","warning":32,"start":15,"integrity":72,"seconds":36,"brief":"The ferry is free. Its pilot can hear the crowd, but only one lantern on the pier still works. Choose how to guide the last turn.","choices":[{"id":"arc","label":"Power the full beacon","phrase":"bring the harbor beacon to life","note":"The beacon paints a silver path to the pier. As the gangway drops, the choir finishes the song the fog interrupted.","effect":{"meter":52,"integrity":-12,"seconds":-17},"next":"end"},{"id":"pulse","label":"Pulse the lantern in time","phrase":"pulse the lantern with the bells","note":"The choir sings back in time with the flashes. Mira catches the bow line on the first throw. Everyone is home.","effect":{"meter":23,"integrity":6,"seconds":-4},"next":"end"}]}]};
+const PLAYER_TEMPLATE = "\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'sha256-GDQ1iiRP7QQRHfUsxXfMMVhwUQWET9jjXpS1+CnohIQ='; style-src 'sha256-TMEuAQSWOU1jjPzq9jIkqZQldbkvOUiSESQ/h05SXHY='; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'\">\n\u003ctitle>Keystoria · Interactive story\u003c/title>\n\u003cstyle>:root{color-scheme:dark;--bg:#111923;--surface:#1a2532;--raised:#233141;--border:#3c4e62;--ink:#eef4fa;--muted:#b7c7d7;--accent:#96e4cc;--accent-ink:#102b27;--danger:#ffb4b9;--warning:#f4d38e;--good:#a4ebbd;font-family:system-ui,sans-serif;font-size:16px}\n*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;overflow-wrap:anywhere}main{max-width:1560px;margin:auto;padding:clamp(12px,2.5vw,34px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.85rem,4vw,2.7rem);letter-spacing:-.045em;line-height:1.2}h2{font-size:1.2rem}h3{font-size:1rem}.brand{color:var(--accent);font-size:.8rem;letter-spacing:.07em;font-weight:700}.masthead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.masthead p{color:var(--muted);margin-top:5px;max-width:64ch}.toolbar,.order{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.summary{border:1px solid var(--border);border-radius:12px;padding:14px 18px;background:var(--surface);margin-bottom:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}.summary p{color:var(--muted);font-size:.92rem}.summary p.error{color:var(--danger)}.summary p.good{color:var(--good)}.summary p.warn{color:var(--warning)}.file-status{max-width:50ch}.workspace{display:grid;grid-template-columns:minmax(165px,1fr) minmax(0,2.5fr) minmax(250px,1.65fr);gap:16px;align-items:start}.panel{border:1px solid var(--border);background:var(--surface);border-radius:14px;padding:16px;min-width:0}.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px}.section-title span{color:var(--muted);font-size:.85rem}.library nav{display:grid;gap:6px;margin:14px 0}.library nav button{text-align:left;overflow-wrap:anywhere;width:100%}.library nav button[aria-current=true]{border-color:var(--accent);background:var(--raised);color:var(--accent)}button,input,select,textarea{font:inherit}button{min-height:44px;border:1px solid var(--border);color:var(--ink);background:var(--raised);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:650;line-height:1.35}button:hover:not(:disabled){border-color:var(--accent)}button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}button.secondary{width:100%;margin:0 0 8px}button.danger{color:var(--danger);width:100%;margin-top:8px}button:disabled{opacity:.55;cursor:not-allowed}.order button{flex:1;min-width:65px;font-size:.86rem;padding:6px}.editor h2,.preview h2{margin-bottom:12px}fieldset{border:1px solid var(--border);border-radius:10px;padding:12px;margin:0 0 14px;min-width:0}legend{padding:0 7px;font-weight:700;color:var(--accent)}.fields-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:4px;min-width:0;font-weight:600;font-size:.92rem}.field.full{grid-column:1/-1}.field small{font-size:.77rem;color:var(--muted);font-weight:400}input:not([type=checkbox]),select,textarea{width:100%;min-width:0;color:var(--ink);background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:9px;min-height:44px}textarea{resize:vertical;min-height:78px}input[aria-invalid=true],select[aria-invalid=true],textarea[aria-invalid=true]{border:2px solid var(--danger)}:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.choice{margin:0 0 12px;border:1px solid var(--border);padding:12px;border-radius:10px;background:var(--raised)}.choice h3{margin-bottom:5px}.choice .result{display:inline-block;font-size:.85rem;font-weight:750;border:1px solid currentColor;border-radius:6px;padding:1px 7px;margin:5px 0}.good{color:var(--good)}.warn{color:var(--warning)}.error{color:var(--danger)}.metric{margin-top:8px}.metric div{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}meter{display:block;width:100%;height:12px;accent-color:var(--accent)}.muted{color:var(--muted);font-size:.9rem}.diagnostics{border-top:1px solid var(--border);margin-top:15px;padding-top:12px}.diagnostics ul{list-style:none;margin:8px 0;padding:0;display:grid;gap:7px}.diagnostics li{border:1px solid var(--border);border-radius:7px;padding:8px;font-size:.85rem}.diagnostics li button{min-height:44px;padding:6px;margin-top:6px;width:100%;text-align:left}.ack{display:flex;align-items:flex-start;gap:8px;font-size:.9rem;margin-top:12px;color:var(--warning)}[hidden]{display:none!important}.ack input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin-top:3px}footer{font-size:.85rem;color:var(--muted);margin:20px 0}.skip{position:absolute;left:-9999px;top:0}.skip:focus{left:12px;top:12px;background:var(--accent);color:var(--accent-ink);padding:8px;z-index:5}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}\n@media(max-width:1090px){.workspace{grid-template-columns:minmax(150px,1fr) minmax(0,3fr)}.preview{grid-column:2}.library{grid-row:span 2}}\n@media(max-width:640px){.workspace{grid-template-columns:minmax(0,1fr)}.preview,.library{grid-column:auto;grid-row:auto}.panel{padding:12px}.fields-grid{grid-template-columns:1fr}.toolbar{width:100%}.toolbar button{flex:1}.masthead{gap:12px}.summary{padding:12px}}\n@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#eff4f5;--surface:#fff;--raised:#eaf1f4;--border:#aebfc7;--ink:#172c3b;--muted:#425968;--accent:#086a57;--accent-ink:#fff;--danger:#a3293a;--warning:#7a500d;--good:#17643d}}\n.ferry{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#101f37 32%,#234668 70%,#db8764 130%);color:#fff;border-radius:16px;margin-bottom:16px;padding:clamp(18px,3vw,36px);border:1px solid #476487}\n.ferry .brand,#trial-position{color:#9de6d4;letter-spacing:.08em;text-transform:uppercase;font-size:.75rem}\n.story-text{max-width:53%;position:relative;z-index:1}\n.story-text h2{font-size:clamp(1.85rem,4vw,3.1rem);font-family:Georgia,serif;font-weight:500;line-height:1.2;margin:5px 0 9px}\n.story-text p{color:#deebf9;max-width:50ch;margin-bottom:18px}\n.ferry button{background:#182d48;color:white;border-color:#8ca7c0;min-width:114px}.ferry button.primary{background:#9de6d4;color:#102b27;border-color:#9de6d4}\n.seascape,.seascape i{position:absolute;display:block;pointer-events:none}\n.seascape{inset:0 0 0 42%;background:linear-gradient(90deg,#182f4b 0%,transparent 36%),radial-gradient(ellipse at 68% 68%,#f4aa7b 0%,#b67c7e 19%,#576383 46%,#1d3855 80%);mask-image:linear-gradient(to right,transparent,#000 26%)}\n.moon{right:21%;width:20%;aspect-ratio:1;top:11%;border-radius:50%;background:linear-gradient(#fff9d9,#ffd5a5);box-shadow:0 0 48px #ffd8975e}\n.ridge{inset:30% 0 0;background:#203957;clip-path:polygon(0 20%,13% 5%,20% 23%,28% 12%,40% 36%,53% 46%,66% 40%,75% 50%,88% 34%,94% 16%,100% 4%,100% 100%,0 100%)}\n.water{inset:68% 0 0;background:repeating-linear-gradient(177deg,#192e47bb 0 2px,transparent 3px 10px),linear-gradient(90deg,#182d47 0%,#365271 45%,#b98b7c 67%,#31506b 83%,#1c354f)}\n.tower{left:35%;height:29%;bottom:32%;width:4%;background:linear-gradient(90deg,#14253e 0 60%,#e9ac81 61%);clip-path:polygon(50% 0,100% 13%,85% 15%,80% 35%,100% 100%,0 100%,20% 35%,15% 15%,0 13%)}\n.seascape:after{content:\"\";position:absolute;left:36%;bottom:54%;width:3%;height:4%;background:#fff1a7;box-shadow:0 0 24px 5px #ffd0818c}\n.boat{z-index:1;width:23%;height:18%;bottom:15%;right:17%;background:#14243a;clip-path:polygon(0 52%,17% 52%,17% 24%,40% 24%,40% 0,47% 0,47% 24%,78% 24%,78% 52%,100% 52%,84% 89%,10% 89%)}\n.boat:after{content:\"\";position:absolute;background:repeating-linear-gradient(90deg,#ffc58f 0 10%,transparent 10% 18%);inset:33% 24% 55% 22%}\n.map{margin-top:18px}.map summary,.journey summary{cursor:pointer;padding:9px 0;font-weight:600}.map ol{padding-left:1.4em;font-size:.85rem}.map li{margin:12px 0}.map p{color:var(--muted)}\n#file-status:empty{display:none}.field small.error{color:var(--danger)}\n#playtest{background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:18px;padding:0;width:min(720px,94vw);max-width:94vw;max-height:94dvh;overflow:auto}\n#playtest::backdrop{background:rgba(6,14,28,.82)}\n.trial-head{background:#142944;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}\n#stage{padding:clamp(14px,3vw,28px);display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}\n#scene-title{font:500 clamp(1.65rem,4vw,2.3rem)/1.15 Georgia,serif;letter-spacing:-.02em}\n.stats{font-size:.95rem;font-variant-numeric:tabular-nums;color:var(--accent);font-weight:650}.brief{line-height:1.65}\n.decisions{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.option{padding:16px;text-align:left;overflow-wrap:anywhere}.option span{display:block;margin-top:10px;font-weight:400}.option:hover,.option:focus-visible{border-color:var(--accent)}\n.target{border-radius:10px;background:var(--bg);font:600 clamp(1.12rem,3vw,1.5rem)/1.65 ui-monospace,monospace;padding:13px;overflow-wrap:anywhere;white-space:pre-wrap}.cursor{background:var(--accent);color:var(--accent-ink)}.mismatch{background:#982038;color:white}.trial-feedback{min-height:1.6em;color:var(--warning);margin:6px 0}.trial-form{min-width:0}.trial-form input{margin-top:5px}.journey{margin:0;padding-left:1.6em}.journey li{border-top:1px solid var(--border);padding:5px 0}.journey p{margin-bottom:8px}\n@media(max-width:680px){.story-text{max-width:100%}.ferry{padding-top:150px;background:#142944}.seascape{inset:0 0 auto 0;height:145px;mask-image:linear-gradient(to bottom,#000 80%,transparent)}.decisions{grid-template-columns:1fr}.trial-head{padding:8px 12px}.trial-head button{font-size:.9rem}#stage{gap:10px}.field input,.field textarea,.field select{font-size:16px}.summary .toolbar{width:100%}.option{padding:11px}.option span{margin-top:6px}}\n.player-home{min-height:100vh;display:grid;align-items:center;background:radial-gradient(ellipse at 12% 0%,#213859,transparent 55%),#0d1624;color:#eaf3fa}\n.player-home main{width:min(1100px,100%);min-width:0}\n.player-mast{display:flex;align-items:baseline;gap:10px;justify-content:space-between;flex-wrap:wrap;margin:0 0 20px}\n.player-mast strong{font-size:1.45rem;letter-spacing:-.04em}\n.player-mast span,.instructions,.story-facts span{color:#b6c6d9;font-size:.94rem}\n.cover{padding:clamp(26px,5vw,64px) clamp(20px,4vw,48px)}\n.cover h1{font:500 clamp(2.6rem,6vw,4.8rem)/1.04 Georgia,serif;margin:14px 0 18px;letter-spacing:-.045em}\n.cover .story-text p{font-size:1.05rem;line-height:1.6;margin-bottom:24px}\n.cover .primary{padding:12px 24px}\n.story-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}\n.story-facts div{display:grid;padding:8px 18px;border-left:2px solid #405573}\n.story-facts strong{font-size:clamp(1.3rem,3vw,2rem);color:#a6e9d4;font-variant-numeric:tabular-nums}\n.instructions{max-width:80ch;margin-top:22px}\n.journey .rewind{font-size:.9rem;margin:8px 0 4px}.journey summary{line-height:1.4}\n.option .explored{color:var(--accent);font-size:.78rem;font-weight:700}\n.explore-bar{height:10px;width:100%;accent-color:var(--accent)}\n.play-extra{display:flex;flex-wrap:wrap;gap:8px;align-items:center}\n.route-size{color:var(--muted);font-size:.85rem;margin:7px 0}\n@media(max-width:680px){.cover{padding-top:170px}.cover .seascape{height:165px}.story-facts{gap:4px}.story-facts div{padding:4px 8px}.story-facts span{font-size:.8rem}.cover .story-text p{font-size:1rem}.story-facts strong{font-size:1.12rem}.player-mast{margin-bottom:12px}}\n.site-nav:not([hidden]){display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;padding:0 0 12px;margin-bottom:18px;border-bottom:1px solid var(--border)}\n.site-nav a{color:var(--accent);font-size:.9rem;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}\n.site-nav a:last-child{margin-left:auto}\n.site-nav a:focus-visible{outline:3px solid var(--warning);outline-offset:2px}\n@media(max-width:520px){.site-nav a:last-child{margin-left:0}.site-nav:not([hidden]){gap:0 14px;margin-bottom:12px;padding-bottom:4px}}\n\u003c/style>\n\u003c/head>\n\u003cbody class=\"player-home\">\n\u003cmain>\n\u003cheader class=\"player-mast\">\u003cstrong>Keystoria\u003c/strong>\u003cspan>Interactive typing adventure\u003c/span>\u003c/header>\n\u003csection class=\"ferry cover\" aria-labelledby=\"book-title\">\n \u003cdiv class=\"seascape\" aria-hidden=\"true\">\u003ci class=\"moon\">\u003c/i>\u003ci class=\"ridge\">\u003c/i>\u003ci class=\"tower\">\u003c/i>\u003ci class=\"boat\">\u003c/i>\u003ci class=\"water\">\u003c/i>\u003c/div>\n \u003cdiv class=\"story-text\">\u003cspan class=\"brand\" id=\"world\">\u003c/span>\u003ch1 id=\"book-title\">Opening story…\u003c/h1>\n \u003cp id=\"intro\">\u003c/p>\n \u003cdiv class=\"toolbar\">\u003cbutton id=\"play-story\" type=\"button\" class=\"primary\" disabled>Start story\u003c/button>\u003c/div>\u003c/div>\n\u003c/section>\n\u003csection class=\"story-facts\" aria-label=\"Story overview\">\n \u003cdiv>\u003cstrong id=\"length\">—\u003c/strong>\u003cspan>Stages per run\u003c/span>\u003c/div>\n \u003cdiv>\u003cstrong id=\"sequences\">—\u003c/strong>\u003cspan>Decision sequences\u003c/span>\u003c/div>\n \u003cdiv>\u003cstrong id=\"coverage\">—\u003c/strong>\u003cspan>Choices explored\u003c/span>\u003c/div>\n\u003c/section>\n\u003cp class=\"instructions\" id=\"instructions\" role=\"status\">Choose a path, type the highlighted phrase and press Enter. You can use hints or try another path after the ending. Your progress lasts until you close or reload this page.\u003c/p>\n\u003cdialog id=\"playtest\" aria-labelledby=\"scene-title\">\n \u003cdiv class=\"trial-head\">\u003cstrong id=\"trial-position\">\u003c/strong>\u003cbutton type=\"button\" id=\"leave\">Return to title\u003c/button>\u003c/div>\n \u003cdiv id=\"stage\">\u003c/div>\n\u003c/dialog>\n\u003c/main>\n\u003cnoscript>Open this file in a browser with JavaScript enabled to play.\u003c/noscript>\n\u003cscript type=\"application/json\" id=\"story-data\">@@STORY_DATA@@\u003c/script>\n\u003cscript type=\"module\">// All validated links go forward. Count decision sequences without enumerating paths.\nexport function routeStats(pack,nextIndex){\n  const table=[];\n  for(let i=pack.drills.length-1;i>=0;i--){\n    const children=pack.drills[i].choices.map(c=>{\n      const n=nextIndex(pack,i,c);\n      return n===null?{min:0,max:0,sequences:1}:table[n];\n    });\n    table[i]={\n      min:1+Math.min(...children.map(c=>c.min)),\n      max:1+Math.max(...children.map(c=>c.max)),\n      sequences:children[0].sequences+children[1].sequences\n    };\n  }\n  return {...table[0],choices:pack.drills.length*2};\n}\n\n/** Standalone practice session. No draft, progress or input is written to the pack. */\nexport function createPlaytest(source,mode,selected,{validatePack,nextIndex},visited=new Set()){\n  const pack=structuredClone(source);\n  const report=validatePack(pack);\n  if(!report.ok)throw Error('Resolve pack errors before playtesting.');\n  if(!['single','pack'].includes(mode)||!Number.isInteger(selected)||!pack.drills[selected])\n    throw Error('Invalid starting scenario or mode.');\n  const first=mode==='single'?selected:0;\n  let index=first,phase='choose',choice=null,corrections=0,hints=0;\n  const history=[];\n  const key=(i,j)=>i+'/'+j;\n  const explored=i=>pack.drills[i].choices.map((_,j)=>visited.has(key(i,j)));\n  // Work backwards so merged routes cost one visit per scene, even at the 32-stage limit.\n  function remaining(){\n    const scores=[];\n    for(let i=pack.drills.length-1;i>=0;i--){\n      scores[i]=pack.drills[i].choices.map((c,j)=>{\n        const next=mode==='single'?null:nextIndex(pack,i,c);\n        return (visited.has(key(i,j))?0:1)+(next===null?0:Math.max(...scores[next]));\n      });\n    }\n    return scores;\n  }\n  const current=()=>pack.drills[index];\n  const destination=()=>mode==='single'?null:nextIndex(pack,index,current().choices[choice]);\n  const result=()=>({index,choice,corrections,hints,title:current().title,meter:current().meter,\n    outcome:report.previews[index].choices[choice],note:current().choices[choice].note});\n  function view(){\n    const state={phase,mode,history,corrections,hints,explored:mode==='single'?explored(first).filter(Boolean).length:visited.size,\n      total:mode==='single'?2:pack.drills.length*2};\n    if(phase!=='finished'){\n      Object.assign(state,{index,drill:current(),choice,seen:explored(index)});\n      if(phase==='choose'){\n        const route=remaining()[index];\n        state.suggested=Math.max(...route)>0?route.indexOf(Math.max(...route)):null;\n      }\n      if(phase==='result'){\n        const next=destination();\n        state.result=result();\n        state.nextTitle=next===null?null:pack.drills[next].title;\n      }\n    }\n    return structuredClone(state);\n  }\n  function guard(expected){if(phase!==expected)throw Error('Action unavailable in this phase.');}\n  const normalize=value=>value.trim().replace(/\\s+/gu,' ');\n  function response(value){\n    guard('type');\n    if(typeof value!=='string'||value.length>160)throw Error('Invalid practice input.');\n    const target=current().choices[choice].phrase.split(' ');\n    const typed=normalize(value).split(' ');\n    const position=target.findIndex((word,i)=>typed[i]!==word);\n    if(position!==-1)return {kind:'word',position:position+1,word:target[position],total:target.length};\n    return {kind:typed.length===target.length?'ready':'extra'};\n  }\n  return Object.freeze({\n    view,\n    choose(i){\n      guard('choose');if(i!==0&&i!==1)throw Error('Unknown choice.');\n      choice=i;phase='type';\n    },\n    hint(value){const guide=response(value);hints++;return guide;},\n    submit(value){\n      if(response(value).kind!=='ready'){corrections++;return false;}\n      phase='result';return true;\n    },\n    revise(){guard('type');choice=null;phase='choose';},\n    retry(){guard('result');choice=null;phase='choose';corrections=0;hints=0;},\n    advance(){\n      guard('result');const next=destination();\n      visited.add(key(index,choice));history.push(result());\n      phase=next===null?'finished':'choose';index=next;choice=null;corrections=0;hints=0;\n    },\n    rewind(position){\n      guard('finished');\n      if(!Number.isInteger(position)||position\u003c0||position>=history.length)throw Error('Invalid review position.');\n      index=history[position].index;\n      history.length=position;\n      choice=null;phase='choose';corrections=0;hints=0;\n    },\n    restart(){history.length=0;index=first;choice=null;phase='choose';corrections=0;hints=0;}\n  });\n}\n\n/** Developer-only rehearsal pack validator and outcome preview. Never executes a phrase. */\nexport const FORMAT = 'keystoria.rehearsal-pack.v1';\nexport const ROUTED_FORMAT = 'keystoria.rehearsal-pack.v2';\nexport const LIMITS = Object.freeze({ bytes: 128 * 1024, drills: 32, choices: 2 });\nconst DRILL_KEYS = ['id','title','setting','meter','direction','warning','start','integrity','seconds','brief','choices'];\nconst CHOICE_KEYS = ['id','label','effect','phrase','note'];\nconst EFFECT_KEYS = ['meter','integrity','seconds'];\nconst own = (obj,key) => Object.prototype.hasOwnProperty.call(obj,key);\nconst plain = obj => obj !== null && typeof obj === 'object' && !Array.isArray(obj) &&\n  (Object.getPrototypeOf(obj) === Object.prototype || Object.getPrototypeOf(obj) === null);\nconst bounded = (v,min,max) => Number.isSafeInteger(v) && v >= min && v \u003c= max;\nconst identifier = v => typeof v === 'string' && /^[a-z][a-z0-9-]{0,31}$/.test(v);\nconst content = (v,max) => typeof v === 'string' && v.length >= 1 && v.length \u003c= max &&\n  v.trim() === v && !/[\\p{Cc}\\p{Cf}\\p{Zl}\\p{Zp}\u003c>]/u.test(v);\nconst phrase = v => typeof v === 'string' && v.length >= 3 && v.length \u003c= 160 &&\n  /^[a-z]+(?: [a-z]+)+$/.test(v);\nconst clamp = (v,max=100) => Math.max(0,Math.min(max,v));\nconst atRisk = (d,meter) => d.direction === 'high' ? meter >= d.warning : meter \u003c= d.warning;\nfunction outcome(d,c) {\n  const meter = clamp(d.start+c.effect.meter);\n  const integrity = clamp(d.integrity+c.effect.integrity);\n  const seconds = clamp(d.seconds+c.effect.seconds,999);\n  const warning = atRisk(d,meter);\n  return { meter, integrity, seconds, warning, safe: !warning && integrity > 0 && seconds > 0 };\n}\nfunction compareVector(d,o) { return [d.direction === 'high' ? -o.meter : o.meter, o.integrity, o.seconds]; }\nfunction dominates(d,a,b) {\n  const left=compareVector(d,a),right=compareVector(d,b);\n  return left.every((v,i)=>v>=right[i]) && left.some((v,i)=>v>right[i]);\n}\nfunction equalOutcome(a,b) {return EFFECT_KEYS.every(k=>a[k]===b[k]);}\n\n/**\n * Validate untrusted structured authoring input; errors have stable path/code. Warnings\n * identify balancing concerns, not release criteria. No file I/O, storage or global state.\n */\nexport function validatePack(pack) {\n  const errors=[],warnings=[],previews=[];\n  const add=(list,path,code,message)=>list.push({path,code,message});\n  const err=(path,code,message)=>add(errors,path,code,message);\n  const warn=(path,code,message)=>add(warnings,path,code,message);\n  const keys=(value,allowed,path)=>{\n    if(!plain(value)){err(path,'type','Expected an object.');return false;}\n    for(const key of allowed) if(!own(value,key))err(path+'.'+key,'required','Required field is missing.');\n    // Do not echo arbitrary unknown keys (they may contain controls or private data).\n    if(Object.keys(value).some(k=>!allowed.includes(k)))err(path,'unknown-field','Unexpected field(s); use only the versioned schema.');\n    return true;\n  };\n  const check=(condition,path,code,message)=>{if(!condition)err(path,code,message);};\n  if(!keys(pack,['format','drills'],'$'))return {ok:false,errors,warnings,previews};\n  const routed=pack.format===ROUTED_FORMAT;\n  check(routed||pack.format===FORMAT,'$.format','version','Unsupported rehearsal pack format.');\n  if(!Array.isArray(pack.drills)||pack.drills.length\u003c1||pack.drills.length>LIMITS.drills){\n    err('$.drills','length','Expected 1–32 drills.');return {ok:false,errors,warnings,previews};\n  }\n  const ids=new Set(),titles=new Set(),phrases=new Set();\n  for(let i=0;i\u003cpack.drills.length;i++){\n    const d=pack.drills[i],path='$.drills['+i+']',before=errors.length;\n    if(!keys(d,DRILL_KEYS,path))continue;\n    check(identifier(d.id),path+'.id','id','Use a lowercase slug of 1–32 characters.');\n    if(identifier(d.id)){check(!ids.has(d.id),path+'.id','duplicate-id','Drill ID must be unique in this pack.');ids.add(d.id);}\n    for(const [k,max] of [['title',64],['setting',96],['meter',40],['brief',360]]){\n      check(content(d[k],max),path+'.'+k,'text','Use nonempty single-line plain text, at most '+max+' code units.');\n    }\n    if(content(d.title,64)){\n      const key=d.title.normalize('NFC').toLowerCase();\n      check(!titles.has(key),path+'.title','duplicate-title','Drill title must be distinct.');titles.add(key);\n    }\n    check(['high','low'].includes(d.direction),path+'.direction','direction','Use high (lower meter is safer) or low (higher is safer).');\n    for(const [k,min,max] of [['warning',1,99],['start',0,100],['integrity',1,100],['seconds',1,999]]){\n      check(bounded(d[k],min,max),path+'.'+k,'range','Expected an integer from '+min+' to '+max+'.');\n    }\n    if(!Array.isArray(d.choices)||d.choices.length!==LIMITS.choices){\n      err(path+'.choices','length','Version 1 requires exactly two choices.');continue;\n    }\n    const choiceIds=new Set(),labels=new Set();\n    for(let j=0;j\u003cd.choices.length;j++){\n      const c=d.choices[j],p=path+'.choices['+j+']';\n      if(!keys(c,routed?[...CHOICE_KEYS,'next']:CHOICE_KEYS,p))continue;\n      if(routed)check(c.next==='end'||c.next==='next'||bounded(c.next,i+2,pack.drills.length),\n        p+'.next','route','Choose a later scenario, the next in order, or the end of the run.');\n      check(identifier(c.id),p+'.id','id','Use a lowercase slug of 1–32 characters.');\n      if(identifier(c.id)){check(!choiceIds.has(c.id),p+'.id','duplicate-choice','Choice ID must be distinct within its drill.');choiceIds.add(c.id);}\n      check(content(c.label,72),p+'.label','text','Use nonempty plain text, at most 72 code units.');\n      check(content(c.note,240),p+'.note','text','Use nonempty plain text, at most 240 code units.');\n      if(content(c.label,72)){\n        const key=c.label.normalize('NFC').toLowerCase();\n        check(!labels.has(key),p+'.label','duplicate-label','Choice labels must be distinct.');labels.add(key);\n      }\n      check(phrase(c.phrase),p+'.phrase','phrase','Use 2+ lowercase ASCII words, single spaces, at most 160 characters; fictional typing only.');\n      if(phrase(c.phrase)){check(!phrases.has(c.phrase),p+'.phrase','duplicate-phrase','Practice phrase must be distinct across the pack.');phrases.add(c.phrase);}\n      if(keys(c.effect,EFFECT_KEYS,p+'.effect')){\n        for(const k of EFFECT_KEYS)check(bounded(c.effect[k],k==='seconds'?-999:-100,k==='seconds'?999:100),p+'.effect.'+k,'range','Effect must be a bounded integer.');\n      }\n    }\n    if(errors.length!==before)continue;\n    const choices=d.choices.map(c=>({id:c.id,label:c.label,...outcome(d,c)}));\n    check(atRisk(d,d.start),path+'.start','initial-risk','A recovery drill must start at or beyond its warning threshold.');\n    check(choices.some(c=>c.safe),path+'.choices','no-recovery','At least one choice must lead to a stable meter and positive integrity/reserve.');\n    check(!equalOutcome(choices[0],choices[1]),path+'.choices','identical-outcomes','Choices must produce distinct outcomes after clamping.');\n    if(choices.some(c=>c.integrity===0||c.seconds===0))warn(path+'.choices','depleted','A choice exhausts integrity or reserve; review feedback before publishing.');\n    if(dominates(d,choices[0],choices[1])||dominates(d,choices[1],choices[0]))warn(path+'.choices','dominant-choice','One choice is at least as good on every metric and better on another; consider a meaningful trade-off.');\n    if(errors.length===before)previews.push({id:d.id,title:d.title,meter:d.meter,direction:d.direction,warning:d.warning,start:{meter:d.start,integrity:d.integrity,seconds:d.seconds},choices});\n  }\n  if(routed&&errors.length===0){\n    const reachable=new Set([0]);\n    for(const [i,d] of pack.drills.entries()){\n      if(!reachable.has(i)){\n        err('$.drills['+i+']','unreachable','No route reaches this scenario. Link it from an earlier choice.');\n        continue;\n      }\n      for(const c of d.choices){\n        const dest=nextIndex(pack,i,c);\n        if(dest!==null)reachable.add(dest);\n      }\n    }\n  }\n  // Fail closed: never provide a partial result as an accepted pack.\n  return {ok:errors.length===0,errors,warnings,previews:errors.length?[]:previews};\n}\n\nexport function parsePack(bytes) {\n  if(!(bytes instanceof Uint8Array)||bytes.byteLength>LIMITS.bytes)throw new Error('Rehearsal JSON must be at most 128 KiB.');\n  let text;\n  try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}catch{throw new Error('Rehearsal JSON must be valid UTF-8.');}\n  try{return JSON.parse(text);}catch{throw new Error('Rehearsal JSON could not be parsed.');}\n}\n\n// Validated destinations use one-based positions in files, zero-based positions in memory.\nexport function nextIndex(pack,index,choice){\n  if(pack.format===FORMAT||choice.next==='next')return index+1\u003cpack.drills.length?index+1:null;\n  return choice.next==='end'?null:choice.next-1;\n}\n\nconst $=id=>document.getElementById(id);\nconst make=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};\nfunction metric(parent,label,value,max,unit=''){\n  const wrapper=make('div',undefined,'metric'),row=make('div'),bar=make('meter');\n  row.append(make('span',label),make('strong',String(value)+(unit?' '+unit:'')+' / '+max+(unit?' '+unit:'')));\n  bar.min=0;bar.max=max;bar.value=value;bar.setAttribute('aria-label',label);bar.setAttribute('aria-valuetext',String(value)+(unit?' '+unit:'')+' of '+max);\n  wrapper.append(row,bar);parent.append(wrapper);\n}\nfunction outcomeCard(label,values,meterName,initial=false){\n  const panel=make('article',undefined,'choice');panel.append(make('h3',label));\n  if(!initial)panel.append(make('span',values.safe?'Stable outcome':'Warning outcome','result '+(values.safe?'good':'warn')));\n  metric(panel,meterName,values.meter,100);metric(panel,'Integrity',values.integrity,100);metric(panel,'Reserve',values.seconds,999,'s');\n  if(!initial&&!values.safe&&!values.warning)panel.append(make('p','Resource exhausted.','warn'));\n  return panel;\n}\n\nconst siteNav=document.querySelector('.site-nav');\nif(siteNav&&['https:','http:'].includes(location.protocol))siteNav.hidden=false;\n\nconst STANDALONE=true;\n// The modal owns a disposable copy. Editing stays inert until the player closes.\nconst stage=$('stage'),dialog=$('playtest');\nlet session=null,openingButton=null,importRequest=0;\nfunction launchPlaytest(source,mode,index,button,visited){\n  const run=createPlaytest(source,mode,index,{validatePack,nextIndex},visited);\n  ++importRequest;\n  openingButton=button;session=run;dialog.showModal();drawStage();\n}\nfunction action(label,handler,cls){\n  const b=make('button',label,cls);b.type='button';\n  b.addEventListener('click',()=>{if(session&&stage.contains(b))handler();});\n  return b;\n}\nfunction stepButton(label,handler,cls){return action(label,()=>{handler();drawStage();},cls);}\nfunction announceStage(title){\n  const h=make('h2',title);h.id='scene-title';h.tabIndex=-1;\n  stage.append(h);return h;\n}\nfunction rollup(history,key){return history.reduce((sum,r)=>sum+r[key],0);}\nfunction drawReview(s){\n  const h=announceStage('Run complete');\n  const stable=s.history.filter(x=>x.outcome.safe).length;\n  stage.append(make('p',stable+' of '+s.history.length+' outcomes stable · '+rollup(s.history,'corrections')+' corrections · '+rollup(s.history,'hints')+' hints','stats'));\n  const list=make('ol',undefined,'journey');\n  const progress=make('progress',undefined,'explore-bar');progress.max=s.total;progress.value=s.explored;\n  progress.setAttribute('aria-label','Choices explored');\n  stage.append(progress,make('p',s.explored+' of '+s.total+' choices explored. Open a stage to replay from that decision.','muted'));\n  for(const [position,r] of s.history.entries()){\n    const row=make('li'),detail=make('details');\n    detail.append(make('summary',r.title+' — '+r.outcome.label+' · '+(r.outcome.safe?'Stable':'Warning')),\n      make('p',r.note),make('p',r.meter+' '+r.outcome.meter+' · Integrity '+r.outcome.integrity+' · Reserve '+r.outcome.seconds+' s','muted'),\n      make('p',r.corrections+' corrections · '+r.hints+' hints','muted'));\n    detail.append(stepButton('Replay from here',()=>session.rewind(position),'rewind'));\n    row.append(detail);list.append(row);\n  }\n  const actions=make('div',undefined,'toolbar');\n  actions.append(stepButton('Play again',session.restart,'primary'),action(STANDALONE?'Return to title screen':'Back to Studio',()=>dialog.close()));\n  stage.append(list,actions);h.focus();\n}\nfunction drawDecision(s){\n  const d=s.drill;\n  stage.append(make('p',d.brief,'brief'),make('p',d.meter+' '+d.start+' / 100 · Integrity '+d.integrity+' / 100 · Reserve '+d.seconds+' s','stats'),\n    make('p',(d.direction==='high'?'Lower is safer. Warning at '+d.warning+' or above.':'Higher is safer. Warning at '+d.warning+' or below.')+' Reserve is untimed.','muted'));\n  const choices=make('div',undefined,'decisions');\n  d.choices.forEach((choice,i)=>{\n    const label=choice.label,change=n=>n>0?'+'+n:String(n);\n    const b=stepButton(label,()=>session.choose(i),'option');\n    b.append(make('span',d.meter+' '+change(choice.effect.meter)+' · Integrity '+change(choice.effect.integrity)+' · Reserve '+change(choice.effect.seconds)+' s','muted'));\n    if(s.explored>0){\n      const label=s.seen[i]?'Explored':'New choice';\n      b.append(make('span',label+(s.suggested===i?' · Suggested route':''),'explored'));\n    }\n    choices.append(b);\n  });\n  stage.append(choices);\n}\nfunction drawTyping(s){\n  const choice=s.drill.choices[s.choice];\n  const target=make('code',undefined,'target');target.setAttribute('aria-hidden','true');\n  const spoken=make('p','Type exactly, including letter case. Extra spaces are allowed. '+choice.phrase,'sr');spoken.id='spoken-target';\n  const input=make('input');input.id='trial-input';input.maxLength=160;input.type='text';\n  input.autocapitalize='off';input.autocomplete='off';input.spellcheck=false;input.setAttribute('autocorrect','off');\n  input.setAttribute('aria-describedby','spoken-target');\n  const label=make('label','Practice command');label.htmlFor=input.id;\n  const feedback=make('p','','trial-feedback');feedback.setAttribute('role','status');\n  function updateTarget(){\n    const value=input.value.trimStart().replace(/\\s+/gu,' ');\n    const expected=choice.phrase;\n    let k=0;while(k\u003cexpected.length&&value[k]===expected[k])k++;\n    target.replaceChildren(make('span',expected.slice(0,k),'good'));\n    if(k\u003cexpected.length){\n      const mark=make('span',expected[k]===' '?'␣':expected[k],k\u003cvalue.length?'mismatch':'cursor');\n      target.append(mark,document.createTextNode(expected.slice(k+1)));\n    }else if(value.trimEnd().length>k)target.append(make('span',' + extra text','mismatch'));\n    input.removeAttribute('aria-invalid');\n  }\n  input.addEventListener('input',()=>{updateTarget();feedback.textContent='';});\n  let composing=false;\n  input.addEventListener('compositionstart',()=>{composing=true;});\n  input.addEventListener('compositionend',()=>{composing=false;updateTarget();});\n  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||composing))e.preventDefault();});\n  const form=make('form',undefined,'trial-form');\n  const send=make('button','Confirm command','primary');send.type='submit';\n  const hint=action('Word hint',()=>{\n    const tip=session.hint(input.value);\n    feedback.textContent=tip.kind==='ready'?'Ready. Press Enter to confirm.':tip.kind==='extra'?'Remove the extra words.':'Word '+tip.position+' of '+tip.total+' is “'+tip.word+'”.';\n    input.focus();\n  });\n  form.addEventListener('submit',event=>{\n    event.preventDefault();if(composing||!stage.contains(form))return;\n    if(session.submit(input.value)){drawStage();return;}\n    input.setAttribute('aria-invalid','true');\n    feedback.textContent='Check the highlighted character or extra text. Corrections so far: '+session.view().corrections+'.';\n    input.focus();\n  });\n  const actions=make('div',undefined,'toolbar');\n  actions.append(send,hint,stepButton('Change choice',session.revise));\n  form.append(label,input,feedback,actions);\n  stage.append(make('h3',choice.label),target,spoken,form);updateTarget();input.focus();\n}\nfunction drawResult(s){\n  const r=s.result;\n  stage.append(make('p',r.note,'brief'),outcomeCard(r.outcome.label,r.outcome,r.meter),\n    make('p',r.corrections+' corrections · '+r.hints+' hints','muted'));\n  const actions=make('div',undefined,'toolbar');\n  actions.append(stepButton(s.nextTitle===null?'Finish run':'Continue to '+s.nextTitle,session.advance,'primary'),\n    stepButton('Retry scenario',session.retry));\n  stage.append(actions);\n}\nfunction drawStage(){\n  const s=session.view();\n  stage.replaceChildren();\n  $('trial-position').textContent=s.phase==='finished'?'Route review':s.mode==='single'?'Single scenario':'Stage '+(s.history.length+1);\n  if(s.phase==='finished'){drawReview(s);dialog.scrollTop=0;return;}\n  stage.append(make('p',s.drill.setting,'brand'));\n  const heading=announceStage(s.drill.title);\n  if(s.phase==='choose')drawDecision(s);\n  if(s.phase==='type')drawTyping(s);\n  if(s.phase==='result')drawResult(s);\n  if(s.phase!=='type')heading.focus();\n  if(s.phase!=='type')dialog.scrollTop=0;\n}\n$('leave').addEventListener('click',()=>dialog.close());\ndialog.addEventListener('close',()=>{stage.replaceChildren();session=null;openingButton?.focus();openingButton=null;});\n\nconst packData=JSON.parse($('story-data').textContent);\nif(!validatePack(packData).ok){\n  $('book-title').textContent='Unable to open story';\n  $('instructions').textContent='The story failed validation. Export a fresh copy from Rehearsal Studio.';\n}else{\n  const first=packData.drills[0],stats=routeStats(packData,nextIndex);\n  const visited=new Set();\n  document.title=first.title+' · Keystoria';\n  $('book-title').textContent=first.title;\n  $('world').textContent=first.setting;\n  $('intro').textContent=first.brief;\n  $('length').textContent=stats.min===stats.max?String(stats.min):stats.min+'–'+stats.max;\n  $('sequences').textContent=stats.sequences.toLocaleString('en-US');\n  const updateCoverage=()=>{$('coverage').textContent=visited.size+' / '+stats.choices;};\n  updateCoverage();\n  $('play-story').disabled=false;\n  $('play-story').addEventListener('click',e=>launchPlaytest(packData,'pack',0,e.currentTarget,visited));\n  dialog.addEventListener('close',()=>{updateCoverage();$('play-story').textContent='Start story';});\n}\n\u003c/script>\n\u003c/body>\n\u003c/html>\n";
+const STANDALONE=false;
+// The modal owns a disposable copy. Editing stays inert until the player closes.
+const stage=$('stage'),dialog=$('playtest');
+let session=null,openingButton=null,importRequest=0;
+function launchPlaytest(source,mode,index,button,visited){
+  const run=createPlaytest(source,mode,index,{validatePack,nextIndex},visited);
+  ++importRequest;
+  openingButton=button;session=run;dialog.showModal();drawStage();
+}
+function action(label,handler,cls){
+  const b=make('button',label,cls);b.type='button';
+  b.addEventListener('click',()=>{if(session&&stage.contains(b))handler();});
+  return b;
+}
+function stepButton(label,handler,cls){return action(label,()=>{handler();drawStage();},cls);}
+function announceStage(title){
+  const h=make('h2',title);h.id='scene-title';h.tabIndex=-1;
+  stage.append(h);return h;
+}
+function rollup(history,key){return history.reduce((sum,r)=>sum+r[key],0);}
+function drawReview(s){
+  const h=announceStage('Run complete');
+  const stable=s.history.filter(x=>x.outcome.safe).length;
+  stage.append(make('p',stable+' of '+s.history.length+' outcomes stable · '+rollup(s.history,'corrections')+' corrections · '+rollup(s.history,'hints')+' hints','stats'));
+  const list=make('ol',undefined,'journey');
+  const progress=make('progress',undefined,'explore-bar');progress.max=s.total;progress.value=s.explored;
+  progress.setAttribute('aria-label','Choices explored');
+  stage.append(progress,make('p',s.explored+' of '+s.total+' choices explored. Open a stage to replay from that decision.','muted'));
+  for(const [position,r] of s.history.entries()){
+    const row=make('li'),detail=make('details');
+    detail.append(make('summary',r.title+' — '+r.outcome.label+' · '+(r.outcome.safe?'Stable':'Warning')),
+      make('p',r.note),make('p',r.meter+' '+r.outcome.meter+' · Integrity '+r.outcome.integrity+' · Reserve '+r.outcome.seconds+' s','muted'),
+      make('p',r.corrections+' corrections · '+r.hints+' hints','muted'));
+    detail.append(stepButton('Replay from here',()=>session.rewind(position),'rewind'));
+    row.append(detail);list.append(row);
+  }
+  const actions=make('div',undefined,'toolbar');
+  actions.append(stepButton('Play again',session.restart,'primary'),action(STANDALONE?'Return to title screen':'Back to Studio',()=>dialog.close()));
+  stage.append(list,actions);h.focus();
+}
+function drawDecision(s){
+  const d=s.drill;
+  stage.append(make('p',d.brief,'brief'),make('p',d.meter+' '+d.start+' / 100 · Integrity '+d.integrity+' / 100 · Reserve '+d.seconds+' s','stats'),
+    make('p',(d.direction==='high'?'Lower is safer. Warning at '+d.warning+' or above.':'Higher is safer. Warning at '+d.warning+' or below.')+' Reserve is untimed.','muted'));
+  const choices=make('div',undefined,'decisions');
+  d.choices.forEach((choice,i)=>{
+    const label=choice.label,change=n=>n>0?'+'+n:String(n);
+    const b=stepButton(label,()=>session.choose(i),'option');
+    b.append(make('span',d.meter+' '+change(choice.effect.meter)+' · Integrity '+change(choice.effect.integrity)+' · Reserve '+change(choice.effect.seconds)+' s','muted'));
+    if(s.explored>0){
+      const label=s.seen[i]?'Explored':'New choice';
+      b.append(make('span',label+(s.suggested===i?' · Suggested route':''),'explored'));
+    }
+    choices.append(b);
+  });
+  stage.append(choices);
+}
+function drawTyping(s){
+  const choice=s.drill.choices[s.choice];
+  const target=make('code',undefined,'target');target.setAttribute('aria-hidden','true');
+  const spoken=make('p','Type exactly, including letter case. Extra spaces are allowed. '+choice.phrase,'sr');spoken.id='spoken-target';
+  const input=make('input');input.id='trial-input';input.maxLength=160;input.type='text';
+  input.autocapitalize='off';input.autocomplete='off';input.spellcheck=false;input.setAttribute('autocorrect','off');
+  input.setAttribute('aria-describedby','spoken-target');
+  const label=make('label','Practice command');label.htmlFor=input.id;
+  const feedback=make('p','','trial-feedback');feedback.setAttribute('role','status');
+  function updateTarget(){
+    const value=input.value.trimStart().replace(/\s+/gu,' ');
+    const expected=choice.phrase;
+    let k=0;while(k<expected.length&&value[k]===expected[k])k++;
+    target.replaceChildren(make('span',expected.slice(0,k),'good'));
+    if(k<expected.length){
+      const mark=make('span',expected[k]===' '?'␣':expected[k],k<value.length?'mismatch':'cursor');
+      target.append(mark,document.createTextNode(expected.slice(k+1)));
+    }else if(value.trimEnd().length>k)target.append(make('span',' + extra text','mismatch'));
+    input.removeAttribute('aria-invalid');
+  }
+  input.addEventListener('input',()=>{updateTarget();feedback.textContent='';});
+  let composing=false;
+  input.addEventListener('compositionstart',()=>{composing=true;});
+  input.addEventListener('compositionend',()=>{composing=false;updateTarget();});
+  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.isComposing||composing))e.preventDefault();});
+  const form=make('form',undefined,'trial-form');
+  const send=make('button','Confirm command','primary');send.type='submit';
+  const hint=action('Word hint',()=>{
+    const tip=session.hint(input.value);
+    feedback.textContent=tip.kind==='ready'?'Ready. Press Enter to confirm.':tip.kind==='extra'?'Remove the extra words.':'Word '+tip.position+' of '+tip.total+' is “'+tip.word+'”.';
+    input.focus();
+  });
+  form.addEventListener('submit',event=>{
+    event.preventDefault();if(composing||!stage.contains(form))return;
+    if(session.submit(input.value)){drawStage();return;}
+    input.setAttribute('aria-invalid','true');
+    feedback.textContent='Check the highlighted character or extra text. Corrections so far: '+session.view().corrections+'.';
+    input.focus();
+  });
+  const actions=make('div',undefined,'toolbar');
+  actions.append(send,hint,stepButton('Change choice',session.revise));
+  form.append(label,input,feedback,actions);
+  stage.append(make('h3',choice.label),target,spoken,form);updateTarget();input.focus();
+}
+function drawResult(s){
+  const r=s.result;
+  stage.append(make('p',r.note,'brief'),outcomeCard(r.outcome.label,r.outcome,r.meter),
+    make('p',r.corrections+' corrections · '+r.hints+' hints','muted'));
+  const actions=make('div',undefined,'toolbar');
+  actions.append(stepButton(s.nextTitle===null?'Finish run':'Continue to '+s.nextTitle,session.advance,'primary'),
+    stepButton('Retry scenario',session.retry));
+  stage.append(actions);
+}
+function drawStage(){
+  const s=session.view();
+  stage.replaceChildren();
+  $('trial-position').textContent=s.phase==='finished'?'Route review':s.mode==='single'?'Single scenario':'Stage '+(s.history.length+1);
+  if(s.phase==='finished'){drawReview(s);dialog.scrollTop=0;return;}
+  stage.append(make('p',s.drill.setting,'brand'));
+  const heading=announceStage(s.drill.title);
+  if(s.phase==='choose')drawDecision(s);
+  if(s.phase==='type')drawTyping(s);
+  if(s.phase==='result')drawResult(s);
+  if(s.phase!=='type')heading.focus();
+  if(s.phase!=='type')dialog.scrollTop=0;
+}
+$('leave').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>{stage.replaceChildren();session=null;openingButton?.focus();openingButton=null;});
+
+// Bundled after the shared validator and editor model by build-rehearsal-editor.mjs.
+const editor=createEditor(EXAMPLE_PACK,{validatePack,parsePack,FORMAT,LIMITS,ROUTED_FORMAT});
+const setText=(node,text)=>{if(node.textContent!==text)node.textContent=text;};
+const controls=new Map();
+let navButtons=[];
+const titleOf=d=>d.title.trim()||'Untitled scenario';
+function message(text,tone=''){setText($('file-status'),text);$('file-status').className='file-status '+tone;}
+function attempt(fn){try{fn();}catch(error){message(error.message,'error');}}
+function field(parent,label,key,value,options={}){
+  const {group='drill',choiceIndex,number,select,max,full=false,hint}=options;
+  const wrap=make('div',undefined,'field'+(full?' full':''));
+  const input=make(select?'select':key==='brief'||key==='note'?'textarea':'input');
+  const id='field-'+group+'-'+(choiceIndex??'d')+'-'+key;
+  const help=make('small',hint??'');help.id=id+'-help';
+  const error=make('small','','error');error.id=id+'-error';error.hidden=true;
+  input.id=id;
+  input.setAttribute('aria-describedby',help.id+' '+error.id);
+  if(select){for(const [v,t] of select){const option=make('option',t);option.value=v;input.append(option);}}
+  else if(number){input.type='number';input.min=number[0];input.max=number[1];input.step='1';input.inputMode='numeric';}
+  else{if(input.tagName==='INPUT')input.type='text';input.maxLength=max;input.autocomplete='off';}
+  if(key==='phrase'||key==='id'){input.autocapitalize='off';input.spellcheck=false;}
+  input.value=value??'';
+  const labelNode=make('label',label);labelNode.htmlFor=id;
+  wrap.append(labelNode,input,help,error);parent.append(wrap);
+  const base='$.drills['+editor.snapshot().selected+']';
+  const path=group==='drill'?base+'.'+key:base+'.choices['+choiceIndex+']'+(group==='effect'?'.effect':'')+'.'+key;
+  controls.set(path,{input,error});
+  input.addEventListener('input',()=>{editor.edit(group,key,input.value,choiceIndex);refresh();});
+  return input;
+}
+function section(label){const fs=make('fieldset');fs.append(make('legend',label));const grid=make('div',undefined,'fields-grid');fs.append(grid);$('fields').append(fs);return grid;}
+function renderFields(focus=false){
+  const {pack,selected}=editor.snapshot(),d=pack.drills[selected];controls.clear();$('fields').replaceChildren();
+  const identity=section('Scenario details');
+  field(identity,'Scenario title','title',d.title,{max:64,full:true});
+  field(identity,'Scenario ID','id',d.id,{max:32,hint:'Lowercase letters, digits and hyphens.'});
+  field(identity,'Setting','setting',d.setting,{max:96});
+  field(identity,'Scenario brief','brief',d.brief,{max:360,full:true});
+  const setup=section('Initial conditions');
+  field(setup,'Meter name','meter',d.meter,{max:40});
+  field(setup,'Warning direction','direction',d.direction,{select:[['high','High values warn'],['low','Low values warn']]});
+  field(setup,'Warning threshold','warning',d.warning,{number:[1,99]});
+  field(setup,'Starting meter','start',d.start,{number:[0,100]});
+  field(setup,'Starting integrity','integrity',d.integrity,{number:[1,100]});
+  field(setup,'Reserve (seconds)','seconds',d.seconds,{number:[1,999]});
+  for(let i=0;i<d.choices.length;i++){
+    const c=d.choices[i],group=section('Choice '+(i===0?'A':'B')),choiceIndex=i;
+    const opt={group:'choice',choiceIndex};
+    field(group,'Choice label','label',c.label,{...opt,max:72,full:true});
+    field(group,'Choice ID','id',c.id,{...opt,max:32});
+    field(group,'Practice phrase','phrase',c.phrase,{...opt,max:160,hint:'Lowercase words separated by single spaces.',full:true});
+    for(const [k,label,min,max] of [['meter','Meter change',-100,100],['integrity','Integrity change',-100,100],['seconds','Reserve change (seconds)',-999,999]])
+      field(group,label,k,c.effect[k],{group:'effect',choiceIndex,number:[min,max]});
+    field(group,'Outcome explanation','note',c.note,{...opt,max:240,full:true});
+    const route=make('select'),label=make('label','After choice '+(i===0?'A':'B'));
+    route.id='route-'+i;label.htmlFor=route.id;
+    const wrap=make('div',undefined,'field full');
+    const destination=c.next??'next';
+    const options=[['next','Next in order'],['end','End the run']];
+    if(Number.isInteger(destination)&&destination<=selected+1)options.push([String(destination),'Choose another destination']);
+    for(let j=selected+1;j<pack.drills.length;j++)options.push([String(j+1),(j+1)+' · '+titleOf(pack.drills[j])]);
+    for(const [value,text] of options){const o=make('option',text);o.value=value;route.append(o);}
+    route.value=String(destination);
+    route.addEventListener('change',()=>{editor.route(i,/^\d+$/.test(route.value)?Number(route.value):route.value);refresh();});
+    const problem=make('small','','error');problem.id='route-error-'+i;problem.hidden=true;route.setAttribute('aria-describedby',problem.id);
+    wrap.append(label,route,problem);group.append(wrap);
+    controls.set('$.drills['+selected+'].choices['+i+'].next',{input:route,error:problem});
+  }
+  if(focus)$('editor-title').focus();
+}
+function renderNavigation(){
+  $('drill-list').replaceChildren();navButtons=[];
+  editor.snapshot().pack.drills.forEach((d,i)=>{
+    const b=make('button',titleOf(d));b.type='button';b.addEventListener('click',()=>selectDrill(i));$('drill-list').append(b);navButtons.push(b);
+  });
+}
+function selectDrill(index,path){
+  editor.select(index);renderFields(!path);refresh();
+  if(path){const entry=controls.get(path);if(entry)entry.input.focus();else $('editor-title').focus();}
+}
+function renderPreview(result,selected){
+  const root=$('preview');root.replaceChildren();
+  if(!result.ok){root.append(make('p','Preview unavailable until the entire pack is valid. Resolve the issues below.','muted'));return;}
+  const p=result.previews[selected];if(!p)return;
+  root.append(make('p',p.meter+' warns at '+p.warning+(p.direction==='high'?' or above.':' or below.'),'muted'));
+  root.append(outcomeCard('Initial conditions',p.start,p.meter,true));
+  p.choices.forEach((c,i)=>root.append(outcomeCard((i===0?'A · ':'B · ')+c.label,c,p.meter)));
+}
+function renderDiagnostics(r){
+  const root=$('diagnostics');root.replaceChildren();
+  root.append(make('h3','Validation'));
+  if(!r.errors.length&&!r.warnings.length){root.append(make('p','No validation issues.','good'));return;}
+  const list=make('ul');
+  for(const [items,tone] of [[r.errors,'error'],[r.warnings,'warn']]){
+    for(const issue of items){
+      const row=make('li',undefined,tone);row.append(make('strong',issue.code),make('p',issue.message));
+      const match=/^\$\.drills\[(\d+)\]/.exec(issue.path);
+      if(match){const i=Number(match[1]),b=make('button','Review scenario '+(i+1));b.type='button';b.addEventListener('click',()=>selectDrill(i,issue.path));row.append(b);}
+      list.append(row);
+    }
+  }
+  root.append(list);
+}
+function refresh(){
+  const state=editor.snapshot(),r=editor.report(),n=state.pack.drills.length;
+  state.pack.drills.forEach((d,i)=>{setText(navButtons[i],titleOf(d));navButtons[i].setAttribute('aria-current',i===state.selected?'true':'false');});
+  setText($('count'),n+' / '+LIMITS.drills);
+  $('add').disabled=n>=LIMITS.drills;$('remove').disabled=n===1;$('up').disabled=state.selected===0;$('down').disabled=state.selected===n-1;
+  const tone=!r.ok?'error':r.warnings.length?'warn':'good';
+  const summary=!r.ok?r.errors.length+' validation issue(s)':r.warnings.length?r.warnings.length+' balance warning(s)':'Valid pack · '+n+' scenarios';
+  setText($('pack-state'),summary+(state.dirty?' · Unsaved changes':''));$('pack-state').className=tone;
+  for(const [path,{input,error}] of controls){
+    const problem=r.errors.find(e=>e.path===path);input.setAttribute('aria-invalid',problem?'true':'false');error.hidden=!problem;setText(error,problem?.message??'');
+  }
+  renderPreview(r,state.selected);renderDiagnostics(r);
+  $('ack-label').hidden=!r.ok||!r.warnings.length;$('ack').checked=state.acknowledged;
+  $('play-pack').disabled=$('play-one').disabled=!r.ok;
+  const routes=$('routes');routes.replaceChildren();
+  for(const [i,d] of state.pack.drills.entries()){
+    const text=d.choices.map((c,j)=>{
+      const n=nextIndex(state.pack,i,c);
+      return (j===0?'A':'B')+' → '+(n===null?'End':(n+1)+' · '+titleOf(state.pack.drills[n]));
+    });
+    const row=make('li');row.append(make('strong',titleOf(d)),make('p',text[0]),make('p',text[1]));routes.append(row);
+  }
+  const stats=r.ok?routeStats(state.pack,nextIndex):null;
+  setText($('route-size'),stats?(stats.min===stats.max?stats.min:stats.min+'–'+stats.max)+' stages per run · '+stats.sequences.toLocaleString('en-US')+' decision sequences':'Check the routes below.');
+  $('share').disabled=$('export').disabled=!r.ok||Boolean(r.warnings.length&&!state.acknowledged);
+}
+function rebuild(focus=true){renderNavigation();renderFields(focus);refresh();}
+$('add').addEventListener('click',()=>attempt(()=>{editor.add();rebuild();controls.get('$.drills['+editor.snapshot().selected+'].title')?.input.focus();}));
+$('remove').addEventListener('click',()=>attempt(()=>{if(window.confirm('Remove this scenario? Choices pointing to it will follow the next scenario in order.')){editor.remove();rebuild();}}));
+for(const [id,delta] of [['up',-1],['down',1]])$(id).addEventListener('click',()=>attempt(()=>{editor.move(delta);rebuild();}));
+$('ack').addEventListener('change',()=>{editor.acknowledge($('ack').checked);refresh();});
+function canReplace(){return !editor.snapshot().dirty||window.confirm('Replace the current draft? Unexported changes will be lost.');}
+$('example').addEventListener('click',()=>attempt(()=>{if(canReplace()){++importRequest;editor.replace(EXAMPLE_PACK);rebuild();message('Example pack loaded.','good');}}));
+$('import').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',async()=>{
+  const file=$('file').files?.[0],request=++importRequest;$('file').value='';if(!file)return;
+  try{
+    if(file.size>LIMITS.bytes)throw Error('Import exceeds 128 KiB.');
+    const next=editor.parseImport(new Uint8Array(await file.arrayBuffer()));
+    if(request!==importRequest||!canReplace())return;
+    editor.replace(next);rebuild();message('Imported valid scenario pack.','good');
+  }catch(e){if(request===importRequest)message(e.message,'error');}
+});
+$('export').addEventListener('click',()=>attempt(()=>{
+  const content=editor.exportText(),url=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+  const anchor=make('a');anchor.href=url;anchor.download='keystoria-rehearsal-pack.json';document.body.append(anchor);
+  try{anchor.click();editor.markExported(content);refresh();message('Download requested. Confirm the JSON file was saved before closing.','good');}
+  finally{anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}));
+$('share').addEventListener('click',()=>attempt(()=>{
+  const pack=JSON.parse(editor.exportText());
+  const page=renderStoryFile(PLAYER_TEMPLATE,pack,{validatePack,LIMITS});
+  const url=URL.createObjectURL(new Blob([page],{type:'text/html;charset=utf-8'}));
+  const link=make('a');link.href=url;link.download='keystoria-'+pack.drills[0].id+'.html';document.body.append(link);
+  try{link.click();message('Playable story requested. Export JSON separately to save an editable copy.','good');}
+  finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+}));
+window.addEventListener('beforeunload',e=>{if(editor.snapshot().dirty){e.preventDefault();e.returnValue='';}});
+rebuild(false);
+
+$('play-story').addEventListener('click',e=>launchPlaytest(FERRY_PACK,'pack',0,e.currentTarget));
+$('edit-story').addEventListener('click',()=>attempt(()=>{
+  if(canReplace()){++importRequest;editor.replace(FERRY_PACK);rebuild();message('The Last Ferry is ready to edit.','good');}
+}));
+for(const [id,mode] of [['play-one','single'],['play-pack','pack']]){
+  $(id).addEventListener('click',e=>attempt(()=>{
+    const state=editor.snapshot();
+    if(!editor.report().ok)throw Error('Resolve pack errors before playtesting.');
+    launchPlaytest(state.pack,mode,state.selected,e.currentTarget);
+  }));
+}
+</script>
+</body>
+</html>

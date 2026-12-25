@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{SCRIPT_HASH}}'; style-src 'sha256-{{STYLE_HASH}}'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Keystoria · Rehearsal Studio</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<a class="skip" href="#editor-title">Skip to scenario editor</a>
+<main>
+<header class="masthead">
+ <div><span class="brand">Keystoria / Creator tools</span><h1>Rehearsal Studio</h1><p>Write a scenario, choose where each decision leads, and play through your story.</p></div>
+ <div class="toolbar"><button id="example" type="button">Load starter pack</button><button id="import" type="button">Import JSON</button><input id="file" type="file" accept=".json,application/json" hidden><button id="export" type="button" class="primary" disabled>Export pack</button><button id="share" type="button" disabled>Download playable HTML</button></div>
+</header>
+<section class="ferry" aria-labelledby="story-heading">
+ <div class="seascape" aria-hidden="true"><i class="moon"></i><i class="ridge"></i><i class="tower"></i><i class="boat"></i><i class="water"></i></div>
+ <div class="story-text"><span class="brand">Featured story · 4 stages per run</span>
+ <h2 id="story-heading">The Last Ferry</h2>
+ <p>A ferry has vanished in the fog. Take the ridge path or follow the sound of a bell across the river.</p>
+ <div class="toolbar"><button id="play-story" class="primary" type="button">Play story</button><button id="edit-story" type="button">Edit story</button></div></div>
+</section>
+<dialog id="playtest" aria-labelledby="scene-title">
+ <div class="trial-head"><strong id="trial-position"></strong><button type="button" id="leave">Exit playtest</button></div>
+ <div id="stage"></div>
+</dialog>
+<section class="summary" aria-labelledby="pack-title">
+ <div><h2 id="pack-title">Scenario pack</h2><p id="pack-state" role="status">Starting editor…</p></div>
+ <div class="toolbar"><button type="button" id="play-one" disabled>Test selected</button><button type="button" id="play-pack" class="primary" disabled>Play pack</button></div>
+ <p id="file-status" role="status" class="file-status"></p>
+</section>
+<div class="workspace">
+ <aside class="panel library" aria-labelledby="library-title">
+  <div class="section-title"><h2 id="library-title">Scenarios</h2><span id="count"></span></div>
+  <nav id="drill-list" aria-label="Select scenario"></nav>
+  <button id="add" type="button" class="secondary">+ Add scenario</button>
+  <div class="order" aria-label="Scenario order"><button type="button" id="up">Move up</button><button type="button" id="down">Move down</button></div>
+  <button id="remove" type="button" class="danger">Remove selected</button>
+  <details class="map"><summary>Route map</summary><p id="route-size" class="route-size"></p><ol id="routes"></ol></details>
+ </aside>
+ <section class="panel editor" aria-labelledby="editor-title">
+  <h2 id="editor-title" tabindex="-1">Edit scenario</h2>
+  <div id="fields"></div>
+ </section>
+ <section class="panel preview" aria-labelledby="preview-title">
+  <h2 id="preview-title">Outcome preview</h2>
+  <div id="preview"></div>
+  <div id="diagnostics" class="diagnostics"></div>
+  <label id="ack-label" class="ack" hidden><input id="ack" type="checkbox"> I reviewed the balance warnings and want to export anyway.</label>
+ </section>
+</div>
+<footer>Export JSON to keep your work. Runs stay in memory and leave your game progress unchanged.</footer>
+</main>
+<noscript>JavaScript is required. Open this local file in a browser with JavaScript enabled.</noscript>
+<script type="module">{{SCRIPT}}</script>
+</body>
+</html>

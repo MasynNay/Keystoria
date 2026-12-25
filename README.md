@@ -10,7 +10,7 @@ A story-driven typing game where every keystroke moves the adventure forward.
 
 **30 cooperative adventures · Lyric Lab · Speed Lab · Field Academy · Incident Command · Virtual Shift Queue · Skills Passport**
 
-[Portfolio website](https://keystoria.masynnay.com/) · [Play in browser](https://keystoria.masynnay.com/play/) · [Roadmap](docs/ROADMAP.md) · [Features](#features) · [Get started](#get-started) · [How it works](#how-it-works)
+[Portfolio website](https://keystoria.masynnay.com/) · [Play in browser](https://keystoria.masynnay.com/play/) · [The Last Ferry](https://keystoria.masynnay.com/last-ferry/) · [Rehearsal Studio](https://keystoria.masynnay.com/studio/) · [Roadmap](docs/ROADMAP.md) · [Features](#features) · [Get started](#get-started) · [How it works](#how-it-works)
 
 </div>
 
@@ -130,6 +130,10 @@ python -m server.app
 ```
 
 Then open **http://127.0.0.1:8080** in your browser.
+
+### Branching typing stories
+
+Play **The Last Ferry** in your browser. Four decisions take you through a rescue on Glasswater. Reopen a decision at the end to explore a different path. Use **Rehearsal Studio** to edit the story, create scenarios and save a playable HTML file. Both web tools can be downloaded for offline use. See [authoring and rebuilding the pages](docs/REHEARSAL-AUTHORING.md).
 
 ### Publish the portfolio
 
