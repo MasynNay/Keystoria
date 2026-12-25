@@ -13,3 +13,6 @@ function outcomeCard(label,values,meterName,initial=false){
   if(!initial&&!values.safe&&!values.warning)panel.append(make('p','Resource exhausted.','warn'));
   return panel;
 }
+
+const siteNav=document.querySelector('.site-nav');
+if(siteNav&&['https:','http:'].includes(location.protocol))siteNav.hidden=false;

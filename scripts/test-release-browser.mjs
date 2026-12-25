@@ -5,6 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import {testStoryPages} from './test-rehearsal-pages.mjs';
 
 const base='http://127.0.0.1:8765';
 const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
@@ -122,6 +123,7 @@ async function playAt(width){
 
 try {
  for(const width of [390,1440])await playAt(width);
+ if(!negativeControl)for(const width of [390,1440])await testStoryPages(browser,base,width);
  assert.deepEqual(errors,[],'all three browser practice modes must be free of uncaught errors');
  assert.deepEqual(socketUrls,[],'the Pages edition must never open the local story WebSocket');
  console.log('PASS: portfolio navigation, no hosted co-op, Speed/Numpad, original Lyric demo, Academy and mobile/desktop layout with external services blocked');

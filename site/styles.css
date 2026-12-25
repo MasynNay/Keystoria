@@ -11,3 +11,20 @@
 .roadmap-card--priority .roadmap-state{border-color:#718c95;color:#e0f3f0}
 .roadmap-card--priority p{max-width:840px}
 @media(max-width:760px){.roadmap-card--priority{grid-column:auto;min-height:0}}
+
+/* Glasswater feature */
+#stories{padding-top:clamp(42px,6vw,84px)}
+.ferry-panel{position:relative;isolation:isolate;overflow:hidden;padding:clamp(24px,4vw,56px);border:1px solid #44536d;border-radius:18px;background:linear-gradient(115deg,#141d32 20%,#1a3750 67%,#466985)}
+.ferry-panel>div:first-child{max-width:56%}
+.ferry-panel h2{margin:12px 0 16px;font:500 clamp(38px,5vw,70px)/1.06 Georgia,serif;letter-spacing:-.04em}
+.ferry-panel .eyebrow{color:var(--mint)}
+.ferry-intro,.ferry-info{line-height:1.65;color:#dce6f5;max-width:58ch}
+.ferry-info{font-size:14px;color:#c4d3e3}
+.ferry-panel .hero-buttons{margin:24px 0 16px}
+.ferry-art{position:absolute;inset:0 0 0 54%;z-index:-1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 30%);background:radial-gradient(circle at 71% 32%,#fff9d7 0 9%,#ffedba42 9.4%,transparent 28%),linear-gradient(#263954,#7999af 70%,#25435c 71%)}
+.ferry-art:before,.ferry-art:after,.ferry-art i,.ferry-art b{content:"";position:absolute;inset:0}
+.ferry-art:before{background:#203951;clip-path:polygon(0 55%,25% 40%,68% 69%,94% 54%,100% 60%,100% 75%,0 75%)}
+.ferry-art:after{top:74%;background:repeating-linear-gradient(177deg,transparent 0 9px,#cce7ff29 10px,transparent 11px 17px),linear-gradient(100deg,#112640 20%,#416780 64%,#96a8a9 71%,#36546f 80%)}
+.ferry-art i{background:#101f30;clip-path:polygon(0 63%,28% 69%,38% 67%,40% 43%,39% 43%,39% 37%,38% 37%,42% 32%,46% 37%,45% 37%,45% 43%,44% 43%,46% 68%,57% 73%,100% 72%,100% 76%,0 76%)}
+.ferry-art b{background:linear-gradient(90deg,#fff2b8 42%,#fff2b800);clip-path:polygon(40% 38%,44% 38%,100% 25%,100% 52%,44% 41%,40% 41%)}
+@media(max-width:850px){.ferry-panel>div:first-child{max-width:none}.ferry-panel{padding-top:202px;background:#141d32}.ferry-art{inset:0 0 auto;height:185px;mask-image:linear-gradient(#000 80%,transparent)}}

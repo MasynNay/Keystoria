@@ -1,6 +1,12 @@
-# Tactical Rehearsal authoring lab (post-1.0 proposal)
+# Tactical Rehearsal authoring lab
 
-This branch contains the offline Rehearsal Studio and a separate story player. It does **not** enable community uploads, import new drills into either player edition, modify campaign missions, add scoring, or access player profiles. RC1 stays frozen pending manual acceptance.
+Keystoria includes the offline Rehearsal Studio and a separate story player. It does **not** enable community uploads, import new drills into either player edition, modify campaign missions, add scoring, or access player profiles. These web tools are separate from the local release candidate.
+
+## Published web pages
+
+Play [The Last Ferry](https://keystoria.masynnay.com/last-ferry/) or open [Rehearsal Studio](https://keystoria.masynnay.com/studio/). **Download for offline use** saves the published version. Use **Download playable HTML** in Studio to save a player containing the current draft. Editing a draft never uploads it.
+
+After changing the examples, validator, editor or player, run `node scripts/build-rehearsal-pages.mjs` to refresh the two generated index files in `site/`. Run it with `--check` to detect drift. The public browser regression also checks both pages before deployment.
 
 ## Run the authoring checks
 
@@ -43,7 +49,7 @@ Invalid packs produce no approved previews, even if only one entry is invalid. E
 
 The illustrative pack includes four original fictional scenarios: Frostline refuge, Memory vault, Canopy lanterns, and Starlight harbor, with eight alternatives. Both high-risk and low-risk directions are included. This pack is **not** loaded by the game or release archive. Use Studio to play these scenarios independently.
 
-## Visual creator (draft branch)
+## Visual creator
 
 Build the standalone local **Rehearsal Studio** without dependencies:
 
