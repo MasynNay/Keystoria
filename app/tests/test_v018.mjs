@@ -8,14 +8,14 @@ globalThis.localStorage={getItem:()=>null,setItem:()=>null};
 const {createViews}=await import('../web/ui/views.js');
 const views=createViews({online:true,selectedMission:'station',nickname:'TEST',modal:null,preferences:{}});
 
-test('all 24 mission cards and cover art have unique palettes, including six new chapters',()=>{
+test('all 30 mission cards and cover art have unique palettes, including the newest chapters',()=>{
   const ids=Object.keys(MISSIONS);
-  assert.equal(ids.length,24);
-  assert.equal(Object.keys(MISSION_COLORS).length,24);
+  assert.equal(ids.length,30);
+  assert.equal(Object.keys(MISSION_COLORS).length,30);
   assert.equal(new Set(ids.map(id=>MISSION_COLORS[id][0])).size,24);
   for(const id of ids){assert.ok(MISSION_COLORS[id],id);assert.match(missionColorStyle(id),/--mission-glow:/);}
   const html=views.homeTemplate();
-  assert.match(html,/TWENTY-FOUR STORIES/);
+  assert.match(html,/THIRTY STORIES/);
   for(const id of ids)assert.match(html,new RegExp('data-mission="'+id+'"'));
   for(const id of ['mirrorfall','four_winds','dawnforge','glass_trials','wildbond','stardoor'])assert.match(html,new RegExp('data-mission-mark="'+id+'"'));
   assert.match(html,/lyric-open/);
@@ -66,7 +66,7 @@ test('LRCLIB client reads timed results without files and ignores unsynced/instr
 
 test('LRCLIB rate limiting and failures are surfaced instead of silently failing',async()=>{
  await assert.rejects(searchTimedLyrics('test',{fetcher:async()=>({ok:false,status:429,headers:{get:()=>15}})}),/15 seconds/);
- await assert.rejects(searchTimedLyrics('test',{fetcher:async()=>({ok:false,status:503})}),/could not be reached/);
+ await assert.rejects(searchTimedLyrics('test',{fetcher:async()=>({ok:false,status:503})}),/unavailable/);
 });
 
 test('Lyric Lab is a separate mode without affecting the mission engine',()=>{
