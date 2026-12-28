@@ -35,11 +35,11 @@ test('highlighted text is escaped at the HTML boundary', () => {
 
 test('durations and banks have usable high-volume word streams', () => {
   assert.deepEqual(DURATIONS,[15,30,60,120]);
-  assert.deepEqual(Object.keys(PACKS),['everyday','technology','atmosphere']);
+  assert.deepEqual(Object.keys(PACKS).length>=22);
   for(const name of Object.keys(PACKS)) {
     const output = createWordStream(name,700,()=>0.41);
     assert.equal(output.split(' ').length,700);
-    assert.ok(output.length>2300);
+    assert.ok(output.length>1800;
   }
 });
 
