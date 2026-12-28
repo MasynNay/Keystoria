@@ -17,17 +17,18 @@ const {createViews}=await import('../web/ui/views.js');
 test('every OS course shuffles all fourteen unique commands, without reference corruption', () => {
   for (const os of Object.keys(LESSONS)) {
     const order = randomizedCourseOrder(os, () => 0);
-    assert.equal(order.length,14);
-    assert.equal(new Set(order).size,14);
-    assert.deepEqual([...order].sort((a,b)=>a-b),Array.from({length:14},(_,i)=>i));
-    assert.notDeepEqual(order, Array.from({length:14},(_,i)=>i));
+    const count=LESSONS[os].commands.length;
+    assert.equal(order.length,count);
+    assert.equal(new Set(order).size,count);
+    assert.deepEqual([...order].sort((a,b)=>a-b),Array.from({length:count},(_,i)=>i));
+    assert.notDeepEqual(order, Array.from({length:count},(_,i)=>i));
     const state = {os, order, index:0, completed:false, answered:false, draft:'', errors:0, review:false};
     const expected = LESSONS[os].commands[activeCommandIndex(state)];
     const html=trainingTemplate(state, () => '<header></header>');
     assert.ok(html.includes(safe(expected.title)));
     assert.match(html,/YOUR NEXT COMMAND/);
     assert.match(html, /RANDOMIZED PRACTICE ORDER/);
-    assert.equal((html.match(/class="glossary-line/g)||[]).length,14);
+    assert.equal((html.match(/class="glossary-line/g)||[]).length,count);
   }
 });
 
