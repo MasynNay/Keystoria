@@ -11,7 +11,7 @@ from server.objectives import STORY_PATHS, STEP_DESCRIPTIONS
 class LegendChapterTests(unittest.TestCase):
     def test_exactly_six_original_chapters_with_authored_throughlines(self):
         self.assertEqual(6, len(ADVENTURES))
-        self.assertEqual(24, len(MISSIONS))
+        self.assertEqual(30, len(MISSIONS))
         self.assertEqual(len(MISSIONS),len(set(MISSIONS)))
         for key, story in ADVENTURES.items():
             with self.subTest(mission=key):
