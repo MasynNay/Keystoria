@@ -11,8 +11,8 @@ from server.field_operations import FIELD_OPERATIONS
 
 class FrontierCampaignTests(unittest.TestCase):
     def test_complete_chapters_and_both_roles(self):
-        self.assertEqual(24,len(MISSIONS))
-        self.assertEqual(6,len(STORIES))
+        self.assertEqual(30,len(MISSIONS))
+        self.assertEqual(12,len(STORIES))
         for id, story in STORIES.items():
             with self.subTest(id=id):
                 self.assertEqual(tuple(map(len,STORY_PATHS[id])),(5,6))
