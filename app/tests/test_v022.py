@@ -1,4 +1,4 @@
-"""Mission 19-24 story contracts and the best-effort no-key video path."""
+"""Expanded story contracts and the best-effort no-key video path."""
 from __future__ import annotations
 import asyncio
 import unittest
@@ -13,8 +13,8 @@ from server.video_match import VideoResolver
 
 class FrontierStoryTests(unittest.TestCase):
     def test_six_new_missions_have_authored_dual_operator_arcs(self):
-        self.assertEqual(len(MISSIONS), 24)
-        self.assertEqual(len(STORIES), 6)
+        self.assertEqual(len(MISSIONS), 30)
+        self.assertEqual(len(STORIES), 12)
         for mission, authoring in STORIES.items():
             with self.subTest(mission=mission):
                 spec=MISSIONS[mission]
