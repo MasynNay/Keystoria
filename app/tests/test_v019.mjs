@@ -29,16 +29,16 @@ test('speed choices move deterministically and respect player-supported rates',(
  assert.equal(nextPlaybackRate(1,-1,[.5,1,1.5,2]),.5);
 });
 
-test('campaign defaults to a 3-card preview and reveals all 24 on expansion',()=>{
+test('campaign defaults to a 3-card preview and reveals all 30 on expansion',()=>{
  const state={online:true,selectedMission:'station',missionsExpanded:false,modal:null,preferences:{}};
  const views=createViews(state);
  let html=views.homeTemplate();
- assert.match(html,/SHOW FEWER MISSIONS|VIEW ALL 24 MISSIONS/);
+ assert.match(html,/SHOW FEWER MISSIONS|VIEW ALL 30 MISSIONS/);
  assert.match(html,/aria-expanded="false"/);
- assert.equal((html.match(/data-action="choose-mission"/g)||[]).length,24);
- assert.equal((html.match(/hidden class="mission-card/g)||[]).length,21);
+ assert.equal((html.match(/data-action="choose-mission"/g)||[]).length,30);
+ assert.equal((html.match(/hidden class="mission-card/g)||[]).length,27);
  state.selectedMission='stardoor';html=views.homeTemplate();
- assert.equal((html.match(/hidden class="mission-card/g)||[]).length,20);
+ assert.equal((html.match(/hidden class="mission-card/g)||[]).length,26);
  state.missionsExpanded=true;html=views.homeTemplate();
  assert.match(html,/aria-expanded="true"/);
  assert.equal((html.match(/hidden class="mission-card/g)||[]).length,0);
