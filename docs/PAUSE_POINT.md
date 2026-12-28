@@ -2,7 +2,7 @@
 
 **Checkpoint:** December 27, 2026 (America/Denver)  
 **Repository:** [MasynNay/Keystoria](https://github.com/MasynNay/Keystoria)  
-**Checkpoint revision:** [`407786b`](https://github.com/MasynNay/Keystoria/commit/407786b9108a600c14e6b8b8df5da16be2ff6ea0)  
+**Stabilization baseline:** [`c543158`](https://github.com/MasynNay/Keystoria/commit/c54315823eb2179c5d8dbac4249af2745a82401f) (built from reviewed main revision `407786b`)  
 **Website:** <https://keystoria.masynnay.com/>  
 **Playable browser edition:** <https://keystoria.masynnay.com/play/>
 
@@ -27,7 +27,7 @@ cd app
 make check
 ```
 
-That check compiled the Python server and passed Node syntax checks across the application modules. It does **not** replace the GitHub Actions release gates, a clean-install run, physical-device testing or manual accessibility review.
+That check compiled the Python server and passed Node syntax checks across the application modules. The complete `make test` target also passed locally: 156 Python tests and 302 Node tests. These local results do **not** replace the GitHub Actions release gates, a clean-install run, physical-device testing or manual accessibility review.
 
 ## Known limits to keep honest
 
