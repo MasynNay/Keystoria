@@ -56,14 +56,14 @@ test('corrupt or unavailable storage gracefully falls back to empty progression'
 
 test('accessibility settings are validated and independently applied', () => {
   const local = storage();
-  assert.deepEqual(loadPreferences(local), { largerType: false, highContrast: false, reducedMotion: false });
+  assert.deepEqual(loadPreferences(local), { largerType: false, highContrast: false, reducedMotion: false, theme: 'signal' });
   savePreferences({ largerType: true, highContrast: true, untrusted: 'x' }, local);
   const saved = loadPreferences(local);
   assert.equal(saved.largerType, true);
   assert.equal(saved.reducedMotion, false);
   assert.equal('untrusted' in saved, false);
   const classes = new Map();
-  applyPreferences(saved, { classList: { toggle(key, value) { classes.set(key, value); } } });
+  applyPreferences(saved, { dataset: {}, classList: { toggle(key, value) { classes.set(key, value); } } });
   assert.equal(classes.get('larger-type'), true);
   assert.equal(classes.get('reduce-motion'), false);
 });
