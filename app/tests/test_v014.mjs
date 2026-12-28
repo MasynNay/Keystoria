@@ -13,11 +13,11 @@ const views=createViews({online:true,selectedMission:'station',nickname:'NOVA',p
 
 test('all twelve mission icons share identical framing and geometry but retain unique pictograms',()=>{
  const symbols=ids.map(id=>missionIcon(id));
- assert.equal(symbols.length,24);
+ assert.equal(symbols.length,30);
  for(const svg of symbols){assert.match(svg,/viewBox="0 0 80 80"/);assert.match(svg,/mission-mark-art/);assert.match(svg,/<circle cx="40" cy="40" r="36"/);}
- assert.equal(new Set(symbols.map(s=>s.replace(/data-mission-mark="[^"]+"/,'data-mission-mark=""'))).size,24);
+ assert.equal(new Set(symbols.map(s=>s.replace(/data-mission-mark="[^"]+"/,'data-mission-mark=""'))).size,30);
  const home=views.homeTemplate();
- assert.equal((home.match(/mission-crest-art/g)||[]).length,24);
+ assert.equal((home.match(/mission-crest-art/g)||[]).length,30);
  assert.equal((home.match(/mission-cover-mark/g)||[]).length,24);
 });
 
