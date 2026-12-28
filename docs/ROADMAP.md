@@ -1,3 +1,11 @@
+## Temporary pause — December 27, 2026
+
+Keystoria is intentionally paused at a stable, documented stopping point while life and other priorities take precedence. The authoritative resume instructions are in [PAUSE_POINT.md](PAUSE_POINT.md). Begin there instead of treating older entries below as current status.
+
+The next phase is verification and release evidence, not another feature sprint: exact-revision CI, candidate artifact retention, desktop launcher checks, real iPhone/Android keyboard testing, accessibility review, representative solo/co-op play and a final known-limit/release-notes pass. Story co-op remains local-only. No 1.0 claim should be made until automated and manual evidence agree on one commit.
+
+When work resumes, select one unresolved acceptance item, record its evidence, and only then choose a post-1.0 proposal such as bounded local progression, a spoiler-safe field journal, accessible replay practice, scenario authoring or a reviewed hosting path. Preserve save compatibility, existing artwork and the separation between practice and professional certification.
+
 ## 1.0 candidate validation freeze
 
 PRs #151 and #152 merged after all six workflows passed on each, including full browser backup transfer. Candidate marker activates all nine required automated workflows on one reviewed main revision; regression guards the trigger contract. Draft candidate release notes and manual acceptance remain separate from actual release authorization. Prioritize closing candidate failures, recording real hardware acceptance and final distribution review rather than adding features.
