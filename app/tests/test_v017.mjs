@@ -20,7 +20,7 @@ const sample=(mission,step=0,role='hacker',text='decode the distress recording')
 });
 
 test('all eighteen missions have a complete illustrated campaign identity',()=>{
-  assert.equal(Object.keys(MISSIONS).length,24);
+  assert.equal(Object.keys(MISSIONS).length,30);
   assert.deepEqual([...MISSION_ICON_IDS].sort(),Object.keys(MISSIONS).sort());
   const uniqueMarks=new Set();
   for(const id of Object.keys(MISSIONS)){
@@ -29,7 +29,7 @@ test('all eighteen missions have a complete illustrated campaign identity',()=>{
     assert.equal(STORYBOARDS[id].dialogue.length,11,id);
     uniqueMarks.add(missionIcon(id).replace(`data-mission-mark="${id}"`,'data-mission-mark=""'));
   }
-  assert.equal(uniqueMarks.size,24);
+  assert.equal(uniqueMarks.size,30);
 });
 
 test('new worlds are different backdrops with different action objects at every stage',()=>{
