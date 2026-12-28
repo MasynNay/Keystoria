@@ -1,3 +1,7 @@
+# Current pause notice — December 27, 2026
+
+Start with the repository-level [temporary pause point](../docs/PAUSE_POINT.md). It supersedes the older dated handoff entries below and records the verified stopping state, known limits and the ordered resume plan. The historical notes remain below for provenance; do not treat their older checkpoints as current.
+
 # Keystoria — current development handoff
 
 **Checkpoint:** December 2, 2026 (America/Denver) — main is at `c602a5b` after screenshot refresh; story mastery/replay PR #128 merged as `4fad008`; post-merge Pages, Mobile, Themes, Security and screenshot workflows all passed; physical mobile hardware evidence remains the primary release blocker.  
