@@ -9,12 +9,12 @@ import { STORYBOARDS } from '../web/ui/cinematic-storyboards.js';
 import { FRONTIER_WORLD_IDS,renderFrontierScene } from '../web/ui/scene-frontier.js';
 import { renderSceneSVG } from '../web/ui/scene-illustrations.js';
 import { missionScene,roleStoryShot } from '../web/ui/mission-scenes.js';
-const NEW=['clockfall','nightmarket','emberwing','deepvault','aurora_arc','inkbound'];
+const NEW=[...FRONTIER_WORLD_IDS];
 const make=(mission,step=0,role='hacker')=>({mission,role,stage:step<5?1:2,progress:step<5?step:step-5,fieldOps:{history:[]},ambient:19,worldWarning:false,crisisActive:false,world:{label:'DANGER'},target:{id:`${mission}:${step}`,text:'trace the protected escape route',explanation:'Recover the missing people and protect the team before the next hazard.'},objectivesComplete:step,objectivesTotal:11,overallProgress:Math.round(step*100/11)});
-test('24 chapters include six new independent covers, palettes, narrative beats and dialogue',()=>{
- assert.equal(Object.keys(MISSIONS).length,24);
- assert.equal(Object.keys(MISSION_COLORS).length,24);
- assert.equal(new Set(Object.values(MISSION_COLORS).map(x=>x[0])).size,24);
+test('30 chapters include the latest independent covers, palettes, narrative beats and dialogue',()=>{
+ assert.equal(Object.keys(MISSIONS).length,30);
+ assert.equal(Object.keys(MISSION_COLORS).length,30);
+ assert.equal(new Set(Object.values(MISSION_COLORS).map(x=>x[0])).size,30);
  assert.deepEqual([...FRONTIER_WORLD_IDS].sort(),[...NEW].sort());
  assert.deepEqual([...MISSION_ICON_IDS].sort(),Object.keys(MISSIONS).sort());
  const arts=[];
@@ -26,7 +26,7 @@ test('24 chapters include six new independent covers, palettes, narrative beats 
    assert.match(missionIcon(mission),new RegExp('data-mission-mark="'+mission+'"'));
    arts.push(renderFrontierScene(make(mission),0,false));
  }
- assert.equal(new Set(arts).size,6);
+ assert.equal(new Set(arts).size,NEW.length);
 });
 test('all six environments show meaningful confirmed story milestones, remain isolated in scene, and handle danger',()=>{
  for(const mission of NEW){
