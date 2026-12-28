@@ -8,6 +8,8 @@
 
 This is the authoritative handoff for the temporary development break. The project is intentionally being paused at a stable, documented point rather than expanded with another feature. Older entries in `docs/ROADMAP.md` and `app/CONTINUE_HERE.md` are preserved as history; use this document first when work resumes.
 
+At this boundary, the nine required automated candidate gates passed on the recorded main revision, but the candidate archive has expired and all eight manual acceptance records remain pending. There is no stable 1.0 tag or release. Open PR [#154](https://github.com/MasynNay/Keystoria/pull/154) (The Last Ferry and Rehearsal Studio) is separate, unmerged work and is deliberately parked while the project is paused.
+
 ## What is in a good stopping state
 
 - The public portfolio and browser edition are established and linked from the README.
@@ -67,6 +69,7 @@ Use player feedback to choose among the existing proposals: a bounded local prog
 - Do not deploy a public WebSocket/co-op service without a written threat model, origin policy, room limits, expiration, monitoring and cost decision.
 - Do not rename legacy storage keys or change backup schemas without an explicit migration plan.
 - Do not claim “mobile ready,” “accessible,” “certified,” or “stable 1.0” from automated browser results alone.
+- Do not resume PR #154 by default; first decide whether its standalone story/editor scope belongs in the next milestone and rerun its cancelled macOS installation check if it is revived.
 
 ## First small task when returning
 
