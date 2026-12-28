@@ -31,7 +31,7 @@ test('homepage puts single-player first and offers a readable welcome guide',()=
 
 test('all twelve story stages contain unique action artwork at multiple narrative beats',()=>{
  const ids=Object.keys(MISSIONS);
- assert.equal(ids.length,24);
+ assert.equal(ids.length,30);
  const firstShots=[];
  for(const id of ids){
   const first=renderActionStage(snapshot(id),0);
