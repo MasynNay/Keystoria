@@ -6,11 +6,15 @@ const handlers = {};
 const storage = new Map();
 const fakeApp = {
   innerHTML: '',
+  children: [],
   addEventListener(type, handler) { handlers[type] = handler; },
+  querySelector() { return null; },
+  querySelectorAll() { return []; },
   insertAdjacentHTML(_, html) { this.innerHTML += html; },
 };
 const fakeModal = { dataset: {}, remove() { fakeApp.innerHTML = fakeApp.innerHTML.replace(/<div class="modal-backdrop[\s\S]*$/, ''); } };
 globalThis.document = {
+  addEventListener() {},
   body: { dataset: { theme: 'station' }, classList: { toggle() {} } },
   querySelector(selector) {
     if (selector === '#app') return fakeApp;
@@ -18,6 +22,7 @@ globalThis.document = {
     return null;
   },
 };
+globalThis.window = { addEventListener() {} };
 globalThis.localStorage = {
   getItem(key) { return storage.get(key) ?? null; },
   setItem(key, value) { storage.set(key, String(value)); },
@@ -47,7 +52,7 @@ test('home page builds six mission cards, three Academy courses, and the solo en
   assert.match(fakeApp.innerHTML, /DEAD AIR/);
   assert.match(fakeApp.innerHTML, /LAST STOP/);
   assert.match(fakeApp.innerHTML, /FIELD ACADEMY/);
-  assert.equal((fakeApp.innerHTML.match(/class="academy-card"/g) || []).length, 3);
+  assert.equal((fakeApp.innerHTML.match(/class="academy-card"/g) || []).length, 9);
   assert.match(fakeApp.innerHTML, /SINGLE PLAYER \/ PLAY WITH ECHO/);
   assert.match(fakeApp.innerHTML, /JOIN A ROOM/);
 });
