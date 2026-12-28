@@ -191,15 +191,15 @@ STORIES['rift_lanterns'] = {
   ],
   "notes": [
     "Follow the remaining lights to locate the broken guidance network.",
-    "Recover the survey showing which crossings are stable.",
+    "Recover the survey showing which crossings are stable for the rescue convoy.",
     "Restore the eastern lantern so stranded crews can recognize their dock.",
     "Compare the original survey with the altered chart to identify the false route.",
     "Open the protected dock so the rescue convoy can turn around.",
-    "Guide the first gondola onto the verified safe crossing.",
-    "Recover the original map and expose the forged route.",
+    "Guide the first gondola onto the verified safe crossing before the route shifts.",
+    "Recover the original map and expose the forged route to the waiting crews.",
     "Seal the unstable crystal gate before its fragments reach the rescue path.",
     "Synchronize every surviving lantern to mark the sheltered route.",
-    "Escort the final convoy to the far-side shelter.",
+    "Escort the final convoy to the far-side shelter before the canyon closes.",
     "Light the shelter beacon once every gondola has reached safety."
   ],
   "defense": [
@@ -365,13 +365,13 @@ STORIES['tide_archive'] = {
     "Recover the schematics showing the pressure isolation system.",
     "Restore the eastern airlock so caretakers can reach refuge.",
     "Compare evacuation records to identify the deliberate closure.",
-    "Open the refuge chamber before the next surge.",
-    "Escort the first archive capsule into the ascent channel.",
+    "Open the refuge chamber before the next surge reaches the archive.",
+    "Escort the first archive capsule into the marked ascent channel safely.",
     "Expose the original order that sealed the evacuation path.",
-    "Release the jammed pressure gate to restore the route.",
-    "Synchronize pumps to hold the remaining air pockets.",
+    "Release the jammed pressure gate to restore the evacuation route.",
+    "Synchronize pumps to hold the remaining air pockets during the ascent.",
     "Guide the final caretaker through the verified ascent channel.",
-    "Signal the recovery crew once everyone is safe."
+    "Signal the recovery crew once everyone is safe inside the refuge."
   ],
   "defense": [
     "brace the eastern pressure seal",
@@ -532,17 +532,17 @@ STORIES['sunward_observatory'] = {
     ]
   ],
   "notes": [
-    "Locate the surviving reference signal beyond the glare.",
-    "Recover the plates establishing the true alignment.",
+    "Locate the surviving reference signal beyond the glare and dust.",
+    "Recover the plates establishing the true alignment for the walker.",
     "Restore the western cooling loop before the next heat wave.",
-    "Compare the measured heading against the original plates.",
-    "Open the shaded service bay so the crew can work safely.",
+    "Compare the measured heading against the original plates before turning.",
+    "Open the shaded service bay so the crew can work safely from cover.",
     "Guide the walker along the verified route between the dunes.",
-    "Expose the altered navigation record.",
-    "Release the seized mount to restore the sky compass.",
-    "Synchronize the radiators so heat escapes evenly.",
+    "Expose the altered navigation record and restore the trustworthy route.",
+    "Release the seized mount to restore the sky compass before noon.",
+    "Synchronize the radiators so heat escapes evenly across the walker.",
     "Escort the remaining crew through the shaded relay entrance.",
-    "Activate the beacon once the crew reaches safety."
+    "Activate the beacon once the crew reaches safety beneath the relay."
   ],
   "defense": [
     "shade the western radiator",
@@ -579,7 +579,7 @@ STORIES['sunward_observatory'] = {
   "chapter": "CHAPTER 27 / THE STAR BEYOND THE SAND",
   "opening": "The Meridian Walker carries Sahri's last working star atlas across glass dunes. Luma finds the compass pointing away from shelter. Tarek must keep the cooling system alive while Luma restores the true heading.",
   "hacker": "As navigator, recover the reference plates, expose the altered heading and guide the observatory to shelter.",
-  "defender": "As mechanic, protect the walker and cooling loops against the heat.",
+  "defender": "As mechanic, protect the walker and cooling loops against the heat while the route is restored.",
   "stakes": "If integrity collapses, thermal load reaches 100, or time expires, the observatory halts before the crew reaches the relay.",
   "stageObjectives": [
     "Recover the reference plates and open the shaded bay",
@@ -704,11 +704,11 @@ STORIES['stormglass_relay'] = {
   ],
   "notes": [
     "Locate the ridge transmitter using the last verified survey.",
-    "Recover the survey to identify the remaining relay sites.",
-    "Restore protected power to the ridge network.",
+    "Recover the survey to identify the remaining relay sites on the ridge.",
+    "Restore protected power to the ridge network before the storm returns.",
     "Verify the valley distress signal against independent reports.",
-    "Open a dedicated emergency channel for the settlements.",
-    "Align the antenna array toward the verified receiver.",
+    "Open a dedicated emergency channel for the isolated settlements.",
+    "Align the antenna array toward the verified receiver across the pass.",
     "Relay the isolated village reports to the response station.",
     "Clear the frozen switching mast to recover the backup path.",
     "Synchronize the surviving transmitters to restore redundancy.",
@@ -874,17 +874,17 @@ STORIES['verdant_sanctuary'] = {
     ]
   ],
   "notes": [
-    "Locate the last functioning greenhouse signal.",
+    "Locate the last functioning greenhouse signal beneath the canopy.",
     "Recover the catalogue so viable specimens can be identified.",
-    "Restore circulation to the eastern greenhouse.",
+    "Restore circulation to the eastern greenhouse before the plants fail.",
     "Verify sensor readings against the protected reference instruments.",
-    "Open the nursery chamber to protect the first specimens.",
-    "Transfer the first viable seed capsule into the nursery.",
+    "Open the nursery chamber to protect the first surviving specimens.",
+    "Transfer the first viable seed capsule into the protected nursery.",
     "Recover the damaged control record to identify the circulation fault.",
-    "Release the jammed valve so irrigation can resume.",
+    "Release the jammed valve so irrigation can resume across the sanctuary.",
     "Synchronize the surviving habitats to restore balanced conditions.",
     "Escort the last viable specimens to the protected nursery.",
-    "Activate the renewal beacon once the sanctuary is stable."
+    "Activate the renewal beacon once the sanctuary is stable and supplied."
   ],
   "defense": [
     "shield the nursery chamber",
@@ -1050,9 +1050,9 @@ STORIES['concord_beacon'] = {
     "Reconnect the Vela Canyon lantern channel and its verified crossing report.",
     "Confirm the Neris Basin archive transmission against the recovery report.",
     "Restore the Sahri Expanse navigation link to the common station.",
-    "Synchronize the Stormglass Ridge emergency channel.",
-    "Connect the Oriel Basin habitat recovery signal.",
-    "Release the jammed coupler linking the common channels.",
+    "Synchronize the Stormglass Ridge emergency channel with Concord.",
+    "Connect the Oriel Basin habitat recovery signal to the shared beacon.",
+    "Release the jammed coupler linking the common channels safely.",
     "Align the five channels without losing their independent fallback paths.",
     "Confirm each rescue station has acknowledged the shared channel.",
     "Activate the Concord Beacon only after all five confirmations."
@@ -1092,7 +1092,7 @@ STORIES['concord_beacon'] = {
   "chapter": "CHAPTER 30 / THE LIGHT THAT CONNECTS US",
   "opening": "A common emergency station links five expedition worlds. Iona and Sol receive reports from the canyon, archive, observatory, mountain relay and sanctuary, but the shared channel is breaking up. Restore the links while preserving independent fallback routes. This mission can be played without completing any earlier world.",
   "hacker": "As coordinator, verify the reports, reconnect the five worlds and confirm the common channel.",
-  "defender": "As engineer, protect the receivers, coupler and independent fallback paths.",
+  "defender": "As engineer, protect the receivers, coupler and independent fallback paths while every world reconnects.",
   "stakes": "If integrity collapses, channel desynchronization reaches 100, or time expires, Concord Station loses its shared emergency channel before every world answers.",
   "stageObjectives": [
     "Recover reports and reconnect the canyon, archive and observatory",
