@@ -1,4 +1,4 @@
-"""Campaign coverage for the nine storybooks and non-repeating defense deck."""
+"""Campaign coverage for all storybooks and the non-repeating defense deck."""
 import unittest
 
 from server.content import MISSIONS
@@ -16,7 +16,7 @@ class FixedClock:
 
 class CinematicCampaignTests(unittest.TestCase):
     def test_nine_authored_chapters_have_unique_steps_and_balanced_systems(self):
-        self.assertEqual(24, len(MISSIONS))
+        self.assertEqual(30, len(MISSIONS))
         for mission, info in MISSIONS.items():
             with self.subTest(mission=mission):
                 steps = list(STORY_PATHS[mission][0] + STORY_PATHS[mission][1])
@@ -50,7 +50,7 @@ class CinematicCampaignTests(unittest.TestCase):
                 self.assertEqual([],room.threat_bag)
                 self.assertEqual('',room.last_normal_threat)
 
-    def test_all_nine_briefings_describe_real_consequences(self):
+    def test_all_briefings_describe_real_consequences(self):
         for mission, content in MISSIONS.items():
             with self.subTest(mission=mission):
                 b=content['briefing']
