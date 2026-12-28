@@ -9,7 +9,7 @@ from server.objectives import STORY_PATHS, STEP_DESCRIPTIONS
 
 class NewMissionTests(unittest.TestCase):
     def test_nine_missions_each_have_two_clear_acts_and_full_explanations(self):
-        self.assertEqual(24,len(MISSIONS))
+        self.assertEqual(30,len(MISSIONS))
         self.assertEqual(set(WORLD_RULES),set(MISSIONS))
         for key in ("dead_air", "last_stop"):
             spec=MISSIONS[key]
