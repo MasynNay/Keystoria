@@ -64,8 +64,9 @@ test('field controls preserve exclusive choice once selected and escape server s
 test('all three Academy courses shuffle complete unique command decks',()=>{
  for(const os of Object.keys(LESSONS)) {
    const order=randomizedCourseOrder(os,()=>.32);
-   assert.equal(order.length,14);
-   assert.equal(new Set(order).size,14);
-   assert.deepEqual([...order].sort((a,b)=>a-b),Array.from({length:14},(_,i)=>i));
+   const count=LESSONS[os].commands.length;
+   assert.equal(order.length,count);
+   assert.equal(new Set(order).size,count);
+   assert.deepEqual([...order].sort((a,b)=>a-b),Array.from({length:count},(_,i)=>i));
  }
 });
