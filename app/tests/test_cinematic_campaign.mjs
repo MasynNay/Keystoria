@@ -9,7 +9,7 @@ import { renderSceneSVG } from '../web/ui/scene-illustrations.js';
 const ids = Object.keys(MISSIONS);
 
 test('nine chapters have eleven directed shots with actual character dialogue', () => {
-  assert.equal(ids.length,24);
+  assert.equal(ids.length,30);
   for (const id of ids) {
     const script = STORYBOARDS[id];
     assert.ok(script,`missing ${id}`);
