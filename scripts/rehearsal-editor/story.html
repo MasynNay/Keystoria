@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{SCRIPT_HASH}}'; style-src 'sha256-{{STYLE_HASH}}'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Keystoria · Interactive story</title>
+<style>{{STYLE}}</style>
+</head>
+<body class="player-home">
+<main>
+<header class="player-mast"><strong>Keystoria</strong><span>Interactive typing adventure</span></header>
+<section class="ferry cover" aria-labelledby="book-title">
+ <div class="seascape" aria-hidden="true"><i class="moon"></i><i class="ridge"></i><i class="tower"></i><i class="boat"></i><i class="water"></i></div>
+ <div class="story-text"><span class="brand" id="world"></span><h1 id="book-title">Opening story…</h1>
+ <p id="intro"></p>
+ <div class="toolbar"><button id="play-story" type="button" class="primary" disabled>Start story</button></div></div>
+</section>
+<section class="story-facts" aria-label="Story overview">
+ <div><strong id="length">—</strong><span>Stages per run</span></div>
+ <div><strong id="sequences">—</strong><span>Decision sequences</span></div>
+ <div><strong id="coverage">—</strong><span>Choices explored</span></div>
+</section>
+<p class="instructions" id="instructions" role="status">Choose a path, type the highlighted phrase and press Enter. You can use hints or try another path after the ending. Your progress lasts until you close or reload this page.</p>
+<dialog id="playtest" aria-labelledby="scene-title">
+ <div class="trial-head"><strong id="trial-position"></strong><button type="button" id="leave">Return to title</button></div>
+ <div id="stage"></div>
+</dialog>
+</main>
+<noscript>Open this file in a browser with JavaScript enabled to play.</noscript>
+<script type="application/json" id="story-data">@@STORY_DATA@@</script>
+<script type="module">{{SCRIPT}}</script>
+</body>
+</html>
